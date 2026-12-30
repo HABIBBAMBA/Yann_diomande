@@ -62,6 +62,12 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: {
+    canonical: './',
+  },
+  verification: {
+    google: 'cAkoFw157FWlreiiLSZTxXhmarVuN-3TKnkKIdAOsP8',
+  },
 };
 
 export const dynamic = 'force-dynamic';
