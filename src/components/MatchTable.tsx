@@ -1,0 +1,290 @@
+import { CalendarX2 } from 'lucide-react';
+import type { FixtureRow, PlayerMatchStatsRow } from '@/types/database';
+import {
+  COMPETITION_LABELS,
+  formatDateFr,
+  formatFixtureKickoffFr,
+  formatFixtureMatchup,
+} from '@/lib/stats/rating';
+import { RatingBadge } from './RatingBadge';
+
+interface MatchTableProps {
+  matches: PlayerMatchStatsRow[];
+  emptyMessage?: string;
+  nextFixture?: FixtureRow | null;
+}
+
+function buildCompactStatChips(m: PlayerMatchStatsRow): string[] {
+  const chips: string[] = [];
+  if (typeof m.minutes_played === 'number') chips.push(`${m.minutes_played}'`);
+  if (typeof m.goals === 'number' && m.goals > 0) {
+    chips.push(`${m.goals} ${m.goals > 1 ? 'buts' : 'but'}`);
+  }
+  if (typeof m.assists === 'number' && m.assists > 0) {
+    chips.push(`${m.assists} PD`);
+  }
+  return chips;
+}
+
+export function MatchTable({
+  matches,
+  emptyMessage = 'Aucun match',
+  nextFixture,
+}: MatchTableProps) {
+  if (matches.length === 0) {
+    return (
+      <div
+        className="flex flex-col items-center justify-center rounded-xl border px-6 py-12 text-center"
+        style={{
+          backgroundColor: 'var(--surface-raised)',
+          borderColor: 'var(--border-subtle)',
+        }}
+      >
+        <CalendarX2
+          className="mb-3 h-7 w-7"
+          strokeWidth={1.5}
+          style={{ color: 'var(--text-muted)' }}
+        />
+        <p
+          className="text-base font-semibold"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {emptyMessage}
+        </p>
+        {nextFixture ? (
+          <p
+            className="mt-2 text-sm tabular-nums"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            Prochain rendez-vous :{' '}
+            <strong style={{ color: 'var(--text-primary)' }}>
+              {formatFixtureMatchup(nextFixture)}
+            </strong>{' '}
+            · {formatFixtureKickoffFr(nextFixture.kickoff_at, nextFixture.raw_payload)} ({nextFixture.competition_name})
+          </p>
+        ) : (
+          <p
+            className="mt-2 text-sm"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Prochain rendez-vous à confirmer
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="overflow-hidden rounded-xl border"
+      style={{
+        backgroundColor: 'var(--surface-raised)',
+        borderColor: 'var(--border-subtle)',
+      }}
+    >
+      {/* Vue tableau bureau */}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-start text-sm">
+          <thead>
+            <tr
+              className="border-b font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em]"
+              style={{
+                backgroundColor: 'var(--surface-base)',
+                borderColor: 'rgba(255, 255, 255, 0.06)',
+                color: 'var(--text-faint)',
+              }}
+            >
+              <th className="px-4 py-3 text-start">Date</th>
+              <th className="px-4 py-3 text-start">Équipe & Adversaire</th>
+              <th className="px-4 py-3 text-start">Compétition</th>
+              <th className="px-3 py-3 text-end">Score</th>
+              <th className="px-3 py-3 text-end">Min</th>
+              <th className="px-3 py-3 text-end">Buts</th>
+              <th className="px-3 py-3 text-end">PD</th>
+              <th className="px-3 py-3 text-end">TC</th>
+              <th className="px-3 py-3 text-end">PC</th>
+              <th className="px-3 py-3 text-end">Drib.</th>
+              <th className="px-3 py-3 text-end">Duels</th>
+              <th className="px-3 py-3 text-end">Cart.</th>
+              <th className="px-4 py-3 text-end">Note</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/[0.06] tabular-nums">
+            {matches.map((m, idx) => (
+              <tr
+                key={m.id}
+                className="h-14 transition-colors hover:bg-white/[0.03]"
+                style={
+                  idx === 0
+                    ? {
+                        backgroundColor: 'var(--accent-soft)',
+                        boxShadow: 'inset 3px 0 0 var(--theme-gold)',
+                      }
+                    : undefined
+                }
+              >
+                <td
+                  className="whitespace-nowrap px-4 py-3 text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {formatDateFr(m.match_date)}
+                </td>
+                <td className="px-4 py-3">
+                  <div
+                    className="font-medium"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {formatFixtureMatchup(m)}
+                  </div>
+                </td>
+                <td
+                  className="px-4 py-3 text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {COMPETITION_LABELS[m.competition_category]}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end font-[family-name:var(--font-mono)] font-medium"
+                  style={{ color: m.score_display ? 'var(--text-primary)' : 'var(--text-faint)' }}
+                >
+                  {m.score_display ?? '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.minutes_played === 'number'
+                    ? `${m.minutes_played}'`
+                    : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end font-semibold"
+                  style={{
+                    color:
+                      typeof m.goals === 'number' && m.goals > 0
+                        ? 'var(--text-primary)'
+                        : 'var(--text-muted)',
+                  }}
+                >
+                  {typeof m.goals === 'number' ? m.goals : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.assists === 'number' ? m.assists : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.shots_on_target === 'number' ? m.shots_on_target : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.key_passes === 'number' ? m.key_passes : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.dribbles_success === 'number' ? m.dribbles_success : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.duels_won === 'number' ? m.duels_won : '—'}
+                </td>
+                <td
+                  className="whitespace-nowrap px-3 py-3 text-end text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {typeof m.yellow_cards === 'number' ||
+                  typeof m.red_cards === 'number'
+                    ? `${m.yellow_cards ?? 0}J / ${m.red_cards ?? 0}R`
+                    : '—'}
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-end">
+                  {typeof m.rating === 'number' ? (
+                    <RatingBadge
+                      rating={m.rating}
+                      source={m.rating_source}
+                      size="sm"
+                    />
+                  ) : (
+                    <span className="text-xs" style={{ color: 'var(--text-faint)' }}>
+                      —
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Vue liste épurée mobile (2 lignes max, zéro répétition « En attente ») */}
+      <ul className="divide-y divide-white/[0.06] md:hidden">
+        {matches.map((m) => {
+          const chips = buildCompactStatChips(m);
+          return (
+            <li key={m.id} className="px-4 py-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <p
+                  className="min-w-0 truncate text-[0.92rem] font-semibold"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {formatFixtureMatchup(m)}
+                </p>
+                <div className="flex shrink-0 items-center gap-2">
+                  {m.score_display && (
+                    <span
+                      className="rounded-md px-2 py-0.5 font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums"
+                      style={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      {m.score_display}
+                    </span>
+                  )}
+                  {typeof m.rating === 'number' && (
+                    <RatingBadge rating={m.rating} source={m.rating_source} size="sm" />
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-1.5 flex items-center justify-between gap-3 text-xs tabular-nums">
+                <span style={{ color: 'var(--text-muted)' }}>
+                  {formatDateFr(m.match_date)} · {COMPETITION_LABELS[m.competition_category]}
+                </span>
+                {chips.length > 0 && (
+                  <span
+                    className="shrink-0 font-[family-name:var(--font-mono)] font-medium"
+                    style={{ color: 'var(--theme-gold)' }}
+                  >
+                    {chips.join(' · ')}
+                  </span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div
+        className="hidden border-t px-4 py-2 text-[0.7rem] md:block"
+        style={{
+          backgroundColor: 'var(--surface-base)',
+          borderColor: 'var(--border-subtle)',
+          color: 'var(--text-faint)',
+        }}
+      >
+        PD : passes déc. · TC : tirs cadrés · PC : passes clés · Drib. : dribbles réussis · Duels : duels gagnés
+      </div>
+    </div>
+  );
+}

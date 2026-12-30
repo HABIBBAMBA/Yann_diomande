@@ -1,0 +1,122 @@
+/* ============================================================================
+ * Design Tokens — Éditorial Luxe / Vitrine de club (Yann Diomandé)
+ * Toutes les couleurs, ombres, courbes, rayons et échelles partent d'ici.
+ * ============================================================================ */
+
+:root {
+  /* ── Encre / fonds ─────────────────────────────── */
+  --ink-950: #06070B;
+  --ink-900: #0A0C12;
+  --ink-850: #0E1119;
+  --ink-800: #131826;
+  --ink-700: #1B2233;
+  --ink-600: #26304A;
+
+  /* ── Textes (neutre chaud) ─────────────────────── */
+  --text-primary:   #F5F2EA;
+  --text-secondary: rgba(245, 242, 234, 0.78);
+  --text-muted:     rgba(245, 242, 234, 0.56);
+  --text-faint:     rgba(245, 242, 234, 0.36);
+
+  /* ── Or « lumière » commun ─────────────────────── */
+  --gold-300: #F7E7B4;
+  --gold-400: #EFD28C;
+  --gold-500: #E0B865;
+  --gold-600: #C79A45;
+  --gold-700: #9C7429;
+
+  /* ── Thème dynamique actif (surchargé par KitThemeProvider) ─ */
+  --theme-bg:           #0A0B10;
+  --theme-bg-alt:       #06070B;
+  --theme-surface:      #12141D;
+  --theme-surface-card: #1A1D29;
+  --theme-surface-tint: rgba(242, 199, 92, 0.14);
+  --theme-accent:       #F2C75C;
+  --theme-accent-2:     #FFFFFF;
+  --theme-gold:         #E0B865;
+  --theme-on-accent:    #0A0B10;
+  --theme-border:       rgba(245, 242, 234, 0.10);
+  --theme-border-strong: rgba(224, 184, 101, 0.42);
+
+  /* Alias universels */
+  --accent:        var(--theme-accent);
+  --accent-soft:   color-mix(in srgb, var(--theme-accent) 16%, transparent);
+  --gold-accent:   var(--theme-gold);
+  --gold-soft:     var(--gold-300);
+
+  --surface-sunken: var(--theme-bg-alt);
+  --surface-base:   var(--theme-surface);
+  --surface-raised: var(--theme-surface-card);
+  --surface-overlay: var(--theme-surface-tint);
+
+  --border-subtle:  var(--theme-border);
+  --border-default: rgba(245, 242, 234, 0.14);
+  --border-strong:  var(--theme-border-strong);
+
+  --kit-primary:   #FFFFFF;
+  --kit-secondary: #FEBE10;
+  --kit-accent:    #111113;
+
+  /* ── Dégradés signature ────────────────────────── */
+  --grad-gold:      linear-gradient(112deg, #9C7429 0%, #E0B865 34%, #F7E7B4 50%, #E0B865 66%, #9C7429 100%);
+  --grad-gold-text: linear-gradient(180deg, #F7E7B4 0%, #E0B865 55%, #C79A45 100%);
+  --grad-surface:   linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.008) 100%);
+
+  /* ── Notes /10 premium ─────────────────────────── */
+  --rating-red:           #FF6B5E;
+  --rating-red-bg:        #231012;
+  --rating-red-border:    #5C2420;
+  --rating-red-glow:      0 0 24px -6px rgba(255, 107, 94, 0.45);
+
+  --rating-orange:        #FFA24C;
+  --rating-orange-bg:     #241607;
+  --rating-orange-border: #5F3A12;
+  --rating-orange-glow:   0 0 24px -6px rgba(255, 162, 76, 0.45);
+
+  --rating-green:         #38D68F;
+  --rating-green-bg:      #0A2118;
+  --rating-green-border:  #1B5B3D;
+  --rating-green-glow:    0 0 24px -6px rgba(56, 214, 143, 0.45);
+
+  --rating-gold:          #F3D27A;
+  --rating-gold-bg:       #221B08;
+  --rating-gold-border:   #6E5A1B;
+  --rating-gold-glow:     0 0 32px -6px rgba(243, 210, 122, 0.55);
+
+  /* ── Rayons ────────────────────────────────────── */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   32px;
+  --radius-pill: 999px;
+
+  /* ── Ombres / halos ────────────────────────────── */
+  --shadow-card:  0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  --shadow-float: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+  --glow-accent:  0 0 0 1px color-mix(in srgb, var(--theme-accent) 32%, transparent), 0 18px 60px -18px color-mix(in srgb, var(--theme-accent) 42%, transparent);
+  --glow-gold:    0 0 0 1px rgba(224, 184, 101, 0.28), 0 18px 60px -18px rgba(224, 184, 101, 0.38);
+
+  /* ── Courbes & durées ──────────────────────────── */
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast:  180ms;
+  --dur-base:  320ms;
+  --dur-slow:  620ms;
+  --dur-theme: 650ms;
+
+  /* ── Layout ────────────────────────────────────── */
+  --container-max:    1320px;
+  --container-narrow: 880px;
+  --navbar-h:         64px;
+
+  /* ── Typographie ───────────────────────────────── */
+  --tracking-mono:    0.18em;
+  --tracking-display: -0.025em;
+  --text-display:     clamp(2.6rem, 9.5vw, 7.6rem);
+  --text-h1:          clamp(1.95rem, 5.2vw, 4.5rem);
+  --text-h2:          clamp(1.55rem, 3.5vw, 3rem);
+  --text-h3:          clamp(1.2rem, 2.2vw, 1.85rem);
+}

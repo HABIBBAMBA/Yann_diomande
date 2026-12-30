@@ -1,0 +1,43 @@
+{
+  "name": "yan-diomande-3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site 3D immersif (non officiel) dédié à Yan Diomandé — Real Madrid & Côte d'Ivoire",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "sync:discover": "tsx --env-file-if-exists=.env.local scripts/discover-ids.ts",
+    "sync:test": "tsx --env-file-if-exists=.env.local scripts/test-sync.ts",
+    "sync:run": "tsx --env-file-if-exists=.env.local scripts/run-sync.ts",
+    "sync:serpapi": "tsx --env-file-if-exists=.env.local scripts/run-sync.ts serpapi_fixtures",
+    "test:unit": "tsx --test tests/etape1.test.ts tests/etape2.test.ts tests/theatre.test.ts tests/etape4.test.ts tests/serpapi.test.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.50.0",
+    "@theatre/core": "^0.7.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "next": "^15.3.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.188.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.188.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

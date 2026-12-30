@@ -1,0 +1,472 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--theme-bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    scroll-behavior: smooth;
+    transition: background-color var(--dur-theme) var(--ease-out-quint);
+  }
+
+  select,
+  input[type="date"],
+  input[type="month"] {
+    color-scheme: dark;
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--theme-surface, #12141d);
+    color: var(--text-primary, #f5f2ea);
+  }
+
+  body {
+    position: relative;
+    min-height: 100dvh;
+    background-color: var(--theme-bg);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition:
+      background-color var(--dur-theme) var(--ease-out-quint),
+      color 400ms ease;
+  }
+
+  a,
+  button,
+  [role="tab"],
+  [role="radio"],
+  [role="slider"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--theme-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Lien d'évitement clavier (WCAG 2.4.1) */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--grad-gold);
+  color: var(--ink-950);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+}
+
+/* Feedback tactile instantané au pointer-down (Apple HIG) */
+.press-scale {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.press-scale:active {
+  transform: scale(0.97);
+  transition-duration: 75ms;
+}
+
+/* Matériau translucide vibrant (blur + saturate + bord lumineux supérieur) */
+.glass-material {
+  background-color: rgba(12, 14, 22, 0.56);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Outline pur blanc 10 % pour images de contenu en thème sombre */
+.img-outline {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+/* ── Dégradé texte or ───────────────────────────────────────────── */
+.text-grad-gold {
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Filet lumineux 1px ─────────────────────────────────────────── */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--theme-gold), transparent);
+  opacity: 0.55;
+}
+
+.rule-accent {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--theme-accent), transparent);
+  opacity: 0.55;
+}
+
+/* ── Filigrane monumental en contour (composite-only) ───────────── */
+@keyframes watermarkDrift {
+  0%   { transform: translate3d(-2%, 0, 0); }
+  100% { transform: translate3d(2%, 0, 0); }
+}
+
+.outline-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 242, 234, 0.10);
+  user-select: none;
+  pointer-events: none;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  animation: watermarkDrift 24s ease-in-out infinite alternate;
+}
+
+/* ── Grain fin CSS pur (non interactif) ─────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ── Lueurs ambiantes radiales pilotées par le thème actif ──────── */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 520px at 85% -10%, color-mix(in srgb, var(--theme-accent) 13%, transparent), transparent 70%),
+    radial-gradient(760px 480px at 8% 110%, color-mix(in srgb, var(--theme-accent) 10%, transparent), transparent 70%),
+    radial-gradient(600px 400px at 50% 45%, rgba(224, 184, 101, 0.04), transparent 72%);
+  transition: opacity var(--dur-theme) var(--ease-out-quint);
+}
+
+/* ── Vague lumineuse lors d'un changement de maillot (composite) ── */
+@keyframes themeWave {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.theme-wave {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--theme-accent) 34%, transparent), transparent 58%);
+  animation: themeWave 540ms var(--ease-out-expo) forwards;
+}
+
+/* ── Surfaces glass / cartes luxe (translucent sur photo de fond) ─ */
+.surface-card,
+.paper-card {
+  background-image: var(--grad-surface);
+  background-color: color-mix(in srgb, var(--theme-surface-card) 82%, transparent);
+  border: 1px solid var(--theme-border);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color var(--dur-theme) var(--ease-out-quint),
+    border-color var(--dur-base) ease,
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.surface-panel {
+  background-color: color-mix(in srgb, var(--theme-surface) 76%, transparent);
+  border: 1px solid var(--theme-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color var(--dur-theme) var(--ease-out-quint),
+    border-color var(--dur-base) ease;
+}
+
+.theme-scope,
+.theme-transition {
+  transition:
+    background-color var(--dur-theme) var(--ease-out-quint),
+    border-color var(--dur-slow) ease,
+    color 400ms ease;
+}
+
+/* ── Grille Blueprint architecturale semi-translucide ───────────── */
+.blueprint-grid {
+  background-color: color-mix(in srgb, var(--theme-bg) 72%, transparent);
+  background-image:
+    linear-gradient(to right, rgba(224, 184, 101, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 184, 101, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transition: background-color var(--dur-theme) var(--ease-out-quint);
+}
+
+/* ── Animations 3D fluides des silhouettes (composite-only) ─────── */
+@keyframes kitImageEnter {
+  0% {
+    opacity: 0;
+    transform: scale(1.05) translate3d(0, 14px, 0) rotateY(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0) rotateY(0deg);
+  }
+}
+
+@keyframes kitImageIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -5px, 0) scale(1.012); }
+}
+
+.kit-image-enter {
+  animation: kitImageEnter 540ms var(--ease-out-expo) forwards;
+}
+
+.kit-image-idle {
+  animation: kitImageIdle 5.2s ease-in-out infinite;
+}
+
+/* ── Reflet lumineux balayant les cartes maillot au survol ──────── */
+@keyframes cardShine {
+  0%   { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.card-shine-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine-host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.085), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .card-shine-host:hover::after {
+    animation: cardShine 720ms var(--ease-out-expo);
+  }
+}
+
+/* ── Vitrine Trophées 3D CSS (composite-only) ───────────────────── */
+@keyframes trophyFloatActive {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(-10deg) scale(1.02); }
+  50%      { transform: translate3d(0, -10px, 0) rotateY(10deg) scale(1.045); }
+}
+
+@keyframes trophyFloatIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(-6deg); }
+  50%      { transform: translate3d(0, -4px, 0) rotateY(6deg); }
+}
+
+.trophy-float-active {
+  animation: trophyFloatActive 4.6s ease-in-out infinite;
+}
+
+.trophy-float-idle {
+  animation: trophyFloatIdle 5.8s ease-in-out infinite;
+}
+
+/* ── Halo pulsant note >= 8 & poignée (composite opacity uniquement) ─ */
+@keyframes goldPulseOpacity {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.92; }
+}
+
+.pulse-gold {
+  position: relative;
+  isolation: isolate;
+}
+
+.pulse-gold::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  box-shadow: 0 0 38px -2px rgba(243, 210, 122, 0.58);
+  animation: goldPulseOpacity 2.8s ease-in-out infinite;
+}
+
+@keyframes arrowNudgeLeft {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-3px); }
+}
+
+@keyframes arrowNudgeRight {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(3px); }
+}
+
+.nudge-left  { animation: arrowNudgeLeft 1.6s ease-in-out infinite; }
+.nudge-right { animation: arrowNudgeRight 1.6s ease-in-out infinite; }
+
+/* ── Indicateur de scroll héro (composite-only) ─────────────────── */
+@keyframes scrollDot {
+  0%   { transform: translate3d(-50%, 0, 0); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translate3d(-50%, 42px, 0); opacity: 0; }
+}
+
+.scroll-dot {
+  animation: scrollDot 2s var(--ease-in-out) infinite;
+}
+
+/* ── Filet footer doré pulsant ──────────────────────────────────── */
+@keyframes footerShimmer {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.68; }
+}
+
+.footer-rule-glow {
+  animation: footerShimmer 6s ease-in-out infinite;
+}
+
+/* ── Soulignement lien navbar (hover-capable uniquement) ────────── */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--grad-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .nav-link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Révélation au scroll (composite-only : opacity + transform) ── */
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 580ms var(--ease-out-expo),
+    transform 580ms var(--ease-out-expo);
+}
+
+/* ── Poussière d'or en suspension (Trophy Room, composite-only) ─── */
+@keyframes goldMoteFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0.72;
+  }
+}
+
+.gold-mote {
+  animation: goldMoteFloat var(--mote-dur, 7s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* ── Respect strict de prefers-reduced-motion ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain-overlay,
+  .theme-wave,
+  .gold-mote {
+    display: none !important;
+  }
+  .outline-watermark,
+  .kit-image-idle,
+  .trophy-float-active,
+  .trophy-float-idle,
+  .pulse-gold::before,
+  .nudge-left,
+  .nudge-right,
+  .scroll-dot,
+  .footer-rule-glow {
+    animation: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Respect strict de prefers-reduced-transparency (Apple Design §14) ── */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-material,
+  .surface-card,
+  .paper-card,
+  .surface-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--theme-surface-card) !important;
+  }
+}
+
+/* ── Respect strict de prefers-contrast: more (Apple Design §14) ─────── */
+@media (prefers-contrast: more) {
+  .surface-card,
+  .paper-card,
+  .surface-panel,
+  .glass-material {
+    background-color: var(--ink-950) !important;
+    border-color: rgba(245, 242, 234, 0.55) !important;
+  }
+}
