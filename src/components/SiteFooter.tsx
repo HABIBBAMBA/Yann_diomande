@@ -97,10 +97,11 @@ export function SiteFooter({ lastSyncAt, dbError }: SiteFooterProps) {
             <p>
               <Link
                 href="/admin"
+                rel="nofollow"
                 className="font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-[0.14em] transition-colors hover:text-[var(--theme-gold)]"
                 style={{ color: 'var(--text-faint)' }}
               >
-                Administration →
+                Espace privé →
               </Link>
             </p>
           </div>

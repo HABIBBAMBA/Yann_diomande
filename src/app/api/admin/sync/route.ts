@@ -30,8 +30,11 @@ const syncBodySchema = z.object({
  */
 export async function GET() {
   const session = await checkAdminSession();
-  if (!session.isAuthenticated || !session.isAdmin) {
-    return NextResponse.json({ error: 'Accès refusé.' }, { status: 401 });
+  if (!session.isAuthenticated) {
+    return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 });
+  }
+  if (!session.isAdmin) {
+    return NextResponse.json({ error: 'Accès refusé.' }, { status: 403 });
   }
 
   const supabase = createSupabaseAdminClient();
@@ -67,8 +70,11 @@ export async function GET() {
  */
 export async function POST(request: NextRequest) {
   const session = await checkAdminSession();
-  if (!session.isAuthenticated || !session.isAdmin) {
-    return NextResponse.json({ error: 'Accès refusé.' }, { status: 401 });
+  if (!session.isAuthenticated) {
+    return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 });
+  }
+  if (!session.isAdmin) {
+    return NextResponse.json({ error: 'Accès refusé.' }, { status: 403 });
   }
 
   let mode: SyncMode = 'auto';
@@ -91,8 +97,7 @@ export async function POST(request: NextRequest) {
       .select('*')
       .order('job_name');
     return NextResponse.json({ report, jobs: statusRows ?? [] }, { status: 200 });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Erreur serveur.';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Erreur serveur.' }, { status: 500 });
   }
 }

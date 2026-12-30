@@ -1,8 +1,21 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, CheckCircle2, Lock, LogOut, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Lock,
+  LogOut,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { formatDateTimeFr } from '@/lib/stats/rating';
 import type {
@@ -50,6 +63,8 @@ export function AdminConsole({
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
   const [authError, setAuthError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -123,17 +138,27 @@ export function AdminConsole({
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
+    if (failedAttempts >= 5) {
+      setAuthError('Trop de tentatives. Veuillez patienter quelques instants avant de réessayer.');
+      return;
+    }
     setBusy(true);
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
       if (error) {
-        setAuthError(error.message);
+        setFailedAttempts((n) => n + 1);
+        setAuthError('Identifiants invalides. Vérifiez votre saisie et réessayez.');
       } else {
+        setFailedAttempts(0);
         router.refresh();
       }
-    } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Erreur de connexion.');
+    } catch {
+      setFailedAttempts((n) => n + 1);
+      setAuthError('Connexion impossible pour le moment. Réessayez dans un instant.');
     } finally {
       setBusy(false);
     }
@@ -251,105 +276,205 @@ export function AdminConsole({
     }
   };
 
-  // 1. Non connecté -> formulaire Supabase Auth
+  // 1. Non connecté -> écran d'accès privé sobre (aucune info technique ni nom de table exposé)
   if (!isAuthenticated) {
     return (
-      <div className="surface-card mx-auto max-w-md rounded-3xl p-8">
-        <div className="flex items-center gap-2.5" style={{ color: 'var(--theme-accent)' }}>
-          <Lock className="h-5 w-5" />
-          <span className="text-xs font-semibold uppercase tracking-[0.16em]">
-            Supabase Auth
-          </span>
-        </div>
-        <h2 className="font-display mt-2 text-3xl font-semibold">
-          Connexion administrateur
-        </h2>
-        <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Accès strictement réservé à l’email enregistré dans{' '}
-          <code>public.admin_allowlist</code>.
-        </p>
-
-        <form onSubmit={handleLogin} className="mt-6 space-y-4">
-          <div className="space-y-1.5">
-            <label htmlFor="admin-email" className="block text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-              Email
-            </label>
-            <input
-              id="admin-email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="min-h-11 w-full rounded-xl border px-3.5 text-sm"
-              style={{
-                backgroundColor: 'var(--theme-bg-alt)',
-                borderColor: 'var(--theme-border)',
-                color: 'var(--text-primary)',
-              }}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="admin-password" className="block text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-              Mot de passe
-            </label>
-            <input
-              id="admin-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="min-h-11 w-full rounded-xl border px-3.5 text-sm"
-              style={{
-                backgroundColor: 'var(--theme-bg-alt)',
-                borderColor: 'var(--theme-border)',
-                color: 'var(--text-primary)',
-              }}
-            />
-          </div>
-
-          {authError && (
-            <p role="alert" className="rounded-lg border px-3 py-2 text-xs" style={{ backgroundColor: 'var(--rating-red-bg)', borderColor: 'var(--rating-red-border)', color: 'var(--rating-red)' }}>
-              {authError}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-11 w-full rounded-full border text-xs font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-90 disabled:opacity-50"
+      <div className="mx-auto w-full max-w-md space-y-6">
+        <div
+          className="relative overflow-hidden rounded-[var(--radius-xl)] border p-7 sm:p-9"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(20, 22, 30, 0.9) 0%, rgba(10, 11, 16, 0.94) 100%)',
+            borderColor: 'rgba(224, 184, 101, 0.24)',
+            boxShadow:
+              '0 28px 80px -28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full"
             style={{
-              backgroundColor: 'var(--theme-accent)',
-              borderColor: 'var(--theme-accent)',
-              color: 'var(--theme-on-accent)',
+              background:
+                'radial-gradient(ellipse at center, rgba(224, 184, 101, 0.16) 0%, transparent 72%)',
             }}
+          />
+
+          <div className="relative z-10 space-y-2 text-center">
+            <div
+              className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border"
+              style={{
+                backgroundColor: 'rgba(224, 184, 101, 0.1)',
+                borderColor: 'rgba(224, 184, 101, 0.34)',
+                color: 'var(--theme-gold)',
+              }}
+            >
+              <Lock className="h-5 w-5" strokeWidth={1.75} />
+            </div>
+
+            <p
+              className="pt-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.2em]"
+              style={{ color: 'var(--theme-gold)' }}
+            >
+              Espace privé
+            </p>
+            <h1 className="font-display text-3xl font-medium sm:text-4xl" style={{ color: 'var(--text-primary)' }}>
+              Connexion
+            </h1>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              Accès réservé à la gestion du site.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="relative z-10 mt-7 space-y-4">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-email"
+                className="block font-[family-name:var(--font-mono)] text-[0.66rem] font-medium uppercase tracking-[0.14em]"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Adresse e-mail
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoComplete="email"
+                spellCheck={false}
+                placeholder="nom@exemple.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="min-h-12 w-full rounded-xl border px-4 text-sm outline-none transition-[border-color,background-color] duration-200 focus:border-[var(--theme-gold)]"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                  borderColor: 'rgba(255, 255, 255, 0.12)',
+                  color: 'var(--text-primary)',
+                }}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-password"
+                className="block font-[family-name:var(--font-mono)] text-[0.66rem] font-medium uppercase tracking-[0.14em]"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Mot de passe
+              </label>
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="min-h-12 w-full rounded-xl border pl-4 pr-12 text-sm outline-none transition-[border-color,background-color] duration-200 focus:border-[var(--theme-gold)]"
+                  style={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                    borderColor: 'rgba(255, 255, 255, 0.12)',
+                    color: 'var(--text-primary)',
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg transition-colors hover:bg-white/[0.06]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            {authError && (
+              <p
+                role="alert"
+                className="rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
+                style={{
+                  backgroundColor: 'var(--rating-red-bg)',
+                  borderColor: 'var(--rating-red-border)',
+                  color: 'var(--rating-red)',
+                }}
+              >
+                {authError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="press-scale mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-90 disabled:opacity-50"
+              style={{
+                background: 'linear-gradient(135deg, #F5DC93 0%, #E0B865 65%, #C49334 100%)',
+                color: '#0A0B10',
+              }}
+            >
+              <span>{busy ? 'Vérification…' : 'Se connecter'}</span>
+            </button>
+
+            <p
+              className="flex items-center justify-center gap-1.5 pt-2 text-[0.7rem]"
+              style={{ color: 'var(--text-faint)' }}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" style={{ color: 'var(--theme-gold)' }} />
+              <span>Session chiffrée</span>
+            </p>
+          </form>
+        </div>
+
+        <div className="text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium transition-opacity hover:opacity-80"
+            style={{ color: 'var(--text-muted)' }}
           >
-            {busy ? 'Connexion…' : 'Se connecter'}
-          </button>
-        </form>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Retour à l’accueil</span>
+          </Link>
+        </div>
       </div>
     );
   }
 
-  // 2. Connecté mais absent de admin_allowlist
+  // 2. Connecté mais non autorisé (message générique sans nom de table ni fuite d'email)
   if (!isAdmin) {
     return (
-      <div className="surface-card mx-auto max-w-lg rounded-3xl p-8 text-center">
-        <h2 className="font-display text-3xl font-semibold">Accès refusé</h2>
-        <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Le compte <strong>{userEmail}</strong> n’est pas autorisé dans{' '}
-          <code>public.admin_allowlist</code>.
-        </p>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border px-5 text-xs font-semibold uppercase tracking-[0.12em]"
-          style={{ borderColor: 'var(--theme-border)', color: 'var(--text-primary)' }}
+      <div className="surface-card mx-auto max-w-md rounded-[var(--radius-xl)] p-8 text-center">
+        <div
+          className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border"
+          style={{
+            backgroundColor: 'var(--rating-red-bg)',
+            borderColor: 'var(--rating-red-border)',
+            color: 'var(--rating-red)',
+          }}
         >
-          <LogOut className="h-4 w-4" />
-          Se déconnecter
-        </button>
+          <Lock className="h-5 w-5" />
+        </div>
+        <h1 className="font-display text-3xl font-medium">Accès refusé</h1>
+        <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+          Ce compte n’est pas autorisé à accéder à cet espace.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border px-5 text-xs font-semibold uppercase tracking-[0.12em]"
+            style={{ borderColor: 'var(--theme-border)', color: 'var(--text-primary)' }}
+          >
+            <LogOut className="h-4 w-4" />
+            Se déconnecter
+          </button>
+          <Link
+            href="/"
+            className="inline-flex min-h-10 items-center rounded-full px-4 text-xs font-medium"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Accueil
+          </Link>
+        </div>
       </div>
     );
   }

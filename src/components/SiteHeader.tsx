@@ -110,7 +110,7 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
     { href: '/vestiaire', label: 'Vestiaire' },
     { href: '/histoire', label: 'Histoire & Origines' },
     { href: '/actualites', label: 'Actualités' },
-    { href: '/admin', label: 'Administration' },
+    { href: '/admin', label: 'Espace privé' },
   ];
 
   return (
