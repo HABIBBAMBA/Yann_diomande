@@ -276,9 +276,10 @@ export class ApiFootballClient {
     });
   }
 
-  getInjuries(playerId: number) {
+  getInjuries(playerId: number, season?: number) {
     return this.request<ApiFootballInjuryItem[]>('/injuries', {
       player: playerId,
+      season,
     });
   }
 

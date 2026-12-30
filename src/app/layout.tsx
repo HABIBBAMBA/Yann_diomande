@@ -29,7 +29,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+function resolveMetadataBase(): URL {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return new URL(configured);
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) return new URL(`https://${vercelUrl}`);
+  return new URL('http://localhost:3000');
+}
+
 export const metadata: Metadata = {
+  metadataBase: resolveMetadataBase(),
   title: {
     default: 'Yann Diomandé — Parcours, statistiques et trophées',
     template: '%s | Yann Diomandé',
@@ -42,6 +51,16 @@ export const metadata: Metadata = {
       'Site de fan non officiel dédié à Yann Diomandé : thèmes dynamiques par maillot, notes en temps réel, performances et palmarès.',
     type: 'website',
     locale: 'fr_FR',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Yann Diomandé — Parcours, statistiques et trophées',
+    description:
+      'Site de fan non officiel dédié à Yann Diomandé (Real Madrid et Côte d’Ivoire).',
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

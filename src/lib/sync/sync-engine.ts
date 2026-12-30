@@ -687,7 +687,9 @@ export async function runConditionalSync(
     } else {
       try {
         const client = getApiClient();
-        const env = await client.getInjuries(playerId);
+        const currentSeason =
+          now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+        const env = await client.getInjuries(playerId, currentSeason);
         const latest = env.response
           .slice()
           .sort((a, b) => b.fixture.date.localeCompare(a.fixture.date))[0];
