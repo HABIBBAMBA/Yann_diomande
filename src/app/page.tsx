@@ -14,6 +14,7 @@ import {
   formatNumberOrPending,
 } from '@/lib/stats/rating';
 import { LivePostMatchHero } from '@/components/LivePostMatchHero';
+import { ScrollDribblePitch } from '@/components/ScrollDribblePitch';
 import { SplitCurtain } from '@/components/SplitCurtain';
 import { LazyAtelierBlueprint3D } from '@/components/three/LazyScenes';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -63,6 +64,9 @@ export default async function HomePage() {
         initialFixtures={fixtures}
         initialLastSyncAt={lastSyncAt}
       />
+
+      {/* 1bis. Séquence de dribbles de Yann Diomandé pilotée par le scroll */}
+      <ScrollDribblePitch />
 
       {/* 2. Rideau comparatif interactif « Glisser » */}
       <SplitCurtain
