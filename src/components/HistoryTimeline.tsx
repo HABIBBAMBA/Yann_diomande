@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   ArrowDown,
   ArrowRight,
-  Compass,
   Footprints,
   Heart,
   PenLine,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react';
 import { getKitBySlug } from '@/config/kits.config';
 import type { CareerMilestoneRow } from '@/types/database';
-import { LazyJourneyGlobe } from './three/LazyScenes';
 import { Reveal } from '@/components/ui/Reveal';
 
 interface ActTeamStats {
@@ -146,7 +144,6 @@ export function HistoryTimeline({
   const [selectedActId, setSelectedActId] = useState<string | null>(null);
   const tributeSectionRef = useRef<HTMLElement>(null);
   const timelineSectionRef = useRef<HTMLElement>(null);
-  const globeSectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
 
@@ -358,19 +355,6 @@ export function HistoryTimeline({
                 >
                   <ArrowDown className="h-3.5 w-3.5" style={{ color: '#E6B84C' }} />
                   <span>Lire le récit</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection(globeSectionRef)}
-                  className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-[#0E4533]"
-                  style={{
-                    borderColor: '#165842',
-                    backgroundColor: '#051F17',
-                    color: '#F4F1EA',
-                  }}
-                >
-                  <Compass className="h-3.5 w-3.5" style={{ color: '#E6B84C' }} />
-                  <span>Le trajet</span>
                 </button>
               </div>
             </Reveal>
@@ -792,26 +776,6 @@ export function HistoryTimeline({
               );
             })}
           </div>
-        </section>
-
-        {/* 3. GLOBE 3D DU TRAJET */}
-        <section ref={globeSectionRef} className="scroll-mt-24 space-y-5">
-          <div className="space-y-1.5">
-            <p
-              className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.16em]"
-              style={{ color: 'var(--theme-gold)' }}
-            >
-              Trois continents
-            </p>
-            <h2
-              className="font-display text-3xl font-medium sm:text-4xl"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              La carte du voyage
-            </h2>
-          </div>
-
-          <LazyJourneyGlobe milestones={milestones} accentColor="#F77F00" />
         </section>
 
         {/* 4. FRISE CHRONOLOGIQUE IMMERSIVE */}
