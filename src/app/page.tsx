@@ -1,29 +1,15 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BarChart3,
-  Calendar,
-  MapPin,
-  Shirt,
-  Trophy,
-} from 'lucide-react';
+import { ArrowRight, Heart, Newspaper, Trophy } from 'lucide-react';
 import { getKitBySlug, KITS } from '@/config/kits.config';
 import {
-  findUpcomingFixtures,
   getControlStatForTeam,
   getLastSyncTimestamp,
   loadSiteData,
 } from '@/lib/stats/queries';
 import { extractFormerClubSixStats } from '@/lib/stats/former-club';
-import {
-  formatFixtureKickoffFr,
-  formatFixtureMatchup,
-  formatNumberOrPending,
-} from '@/lib/stats/rating';
+import { formatNumberOrPending } from '@/lib/stats/rating';
 import { LivePostMatchHero } from '@/components/LivePostMatchHero';
 import { DribbleVideoShowcase } from '@/components/DribbleVideoShowcase';
-import { SplitCurtain } from '@/components/SplitCurtain';
-import { LazyAtelierBlueprint3D } from '@/components/three/LazyScenes';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Reveal } from '@/components/ui/Reveal';
 import { Button } from '@/components/ui/Button';
@@ -31,18 +17,12 @@ import { Button } from '@/components/ui/Button';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const { profile, controlStats, matches, fixtures, milestones, syncStatus, dbError } =
+  const { profile, controlStats, matches, fixtures, syncStatus, dbError } =
     await loadSiteData();
 
   const currentClubSlug = profile?.current_club_slug ?? 'real-madrid';
   const currentClubKit = getKitBySlug(currentClubSlug);
-
   const lastSyncAt = getLastSyncTimestamp(syncStatus);
-  const clubUpcoming = findUpcomingFixtures(fixtures, currentClubSlug, 3);
-  const civUpcoming = findUpcomingFixtures(fixtures, 'cote-divoire', 3);
-
-  const clubControl = getControlStatForTeam(controlStats, currentClubSlug);
-  const civControl = getControlStatForTeam(controlStats, 'cote-divoire');
 
   const activeTeamSlugs = [currentClubSlug, 'cote-divoire'];
   const formerClubSlugs = ['rb-leipzig', 'leganes'].filter((s) => s !== currentClubSlug);
@@ -63,7 +43,7 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* 1. Héro éditorial net + Bandeau après-match Realtime */}
+      {/* 1. Héro éditorial + 2. Actualité terrain unifiée (Dernier match + Prochains matchs) */}
       <LivePostMatchHero
         currentClubSlug={currentClubSlug}
         controlStats={controlStats}
@@ -72,187 +52,25 @@ export default async function HomePage() {
         initialLastSyncAt={lastSyncAt}
       />
 
-      {/* 1bis. Portail visuel en 6 cartes claires (icône/logo + 2 mots) */}
-      <section
-        aria-label="Accès rapide"
-        className="border-b"
-        style={{
-          backgroundColor: 'var(--theme-bg)',
-          borderColor: 'var(--theme-border)',
-          paddingBlock: 'clamp(28px, 4vw, 48px)',
-        }}
-      >
-        <div className="mx-auto max-w-[1320px] space-y-5 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              className="font-display text-xl font-bold tracking-tight sm:text-2xl"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Où veux-tu aller ?
-            </h2>
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Touche une carte pour ouvrir la section
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3.5">
-            {[
-              {
-                href: '/performances',
-                title: 'Stats',
-                sub: 'Buts & notes',
-                bg: '#F4F1EA',
-                fg: '#0B0D11',
-                muted: '#595348',
-                border: '#DCD4C4',
-                iconBg: '#082E22',
-                iconFg: '#F4F1EA',
-                icon: BarChart3,
-              },
-              {
-                href: '/selection',
-                title: 'Éléphants',
-                sub: 'Pays · N° 10',
-                bg: '#F77F00',
-                fg: '#082E22',
-                muted: 'rgba(8, 46, 34, 0.78)',
-                border: '#D96F00',
-                iconBg: '#082E22',
-                iconFg: '#F4F1EA',
-                logoUrl: '/images/logos/cote-divoire.png',
-              },
-              {
-                href: `/club/${currentClubSlug}`,
-                title: currentClubKit.shortName === 'RMA' ? 'Real Madrid' : currentClubKit.teamName,
-                sub: `Club · N° ${currentClubKit.shirtNumber ?? '—'}`,
-                bg: '#E7E1D3',
-                fg: '#0B0D11',
-                muted: '#595348',
-                border: '#C9BFA9',
-                iconBg: '#F4F1EA',
-                iconFg: '#0B0D11',
-                logoUrl: currentClubKit.logoUrl ?? undefined,
-              },
-              {
-                href: '/vestiaire',
-                title: 'Maillots',
-                sub: 'Changer le look',
-                bg: '#082E22',
-                fg: '#F4F1EA',
-                muted: '#A9BFB4',
-                border: '#165842',
-                iconBg: '#F77F00',
-                iconFg: '#082E22',
-                icon: Shirt,
-              },
-              {
-                href: '/trophees',
-                title: 'Trophées',
-                sub: 'Coupes & prix',
-                bg: '#F4F1EA',
-                fg: '#0B0D11',
-                muted: '#595348',
-                border: '#DCD4C4',
-                iconBg: '#E6B84C',
-                iconFg: '#082E22',
-                icon: Trophy,
-              },
-              {
-                href: '/histoire',
-                title: 'Histoire',
-                sub: 'Son parcours',
-                bg: '#082E22',
-                fg: '#F4F1EA',
-                muted: '#A9BFB4',
-                border: '#165842',
-                iconBg: '#E7E1D3',
-                iconFg: '#082E22',
-                icon: MapPin,
-              },
-            ].map((door) => {
-              const Icon = door.icon;
-              return (
-                <Link
-                  key={door.href}
-                  href={door.href}
-                  className="press-scale group flex min-h-[132px] flex-col justify-between rounded-[var(--radius-lg)] border p-4 transition-transform duration-200 hover:-translate-y-1 sm:min-h-[148px]"
-                  style={{
-                    backgroundColor: door.bg,
-                    borderColor: door.border,
-                    color: door.fg,
-                  }}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                      style={{
-                        backgroundColor: door.iconBg,
-                        color: door.iconFg,
-                      }}
-                    >
-                      {door.logoUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={door.logoUrl}
-                          alt=""
-                          aria-hidden="true"
-                          className="h-7 w-7 object-contain"
-                        />
-                      ) : Icon ? (
-                        <Icon className="h-5 w-5" strokeWidth={2} />
-                      ) : null}
-                    </span>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 opacity-70 transition-transform duration-200 group-hover:translate-x-1" />
-                  </div>
-                  <div className="space-y-0.5 pt-3">
-                    <p className="font-display text-lg font-bold leading-tight tracking-tight sm:text-xl">
-                      {door.title}
-                    </p>
-                    <p className="text-[0.72rem] font-medium" style={{ color: door.muted }}>
-                      {door.sub}
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 1ter. Compilations vidéo des dribbles de Yann Diomandé */}
+      {/* 3. Compilations vidéo des dribbles de Yann Diomandé */}
       <DribbleVideoShowcase />
 
-      {/* 2. Rideau comparatif interactif « Glisser » */}
-      <SplitCurtain
-        civMatches={civControl?.matches ?? null}
-        civGoals={civControl?.goals ?? null}
-        clubName={currentClubKit.teamName}
-        clubSlug={currentClubSlug}
-        clubNumber={currentClubKit.shirtNumber}
-        clubMatches={clubControl?.matches ?? null}
-        clubGoals={clubControl?.goals ?? null}
-      />
-
-      {/* 3. Parcours interactif chapitre par chapitre */}
-      <LazyAtelierBlueprint3D milestones={milestones} />
-
-      {/* 4. Équipes ACTUELLES (strictement isolées des anciens clubs) */}
+      {/* 4. Son club actuel & sa sélection (2 cartes bicolores uniques) */}
       <section
         className="border-b theme-transition"
         style={{
           backgroundColor: 'var(--theme-bg)',
           borderColor: 'var(--theme-border)',
-          paddingBlock: 'clamp(52px, 9vw, 140px)',
+          paddingBlock: 'clamp(52px, 8vw, 112px)',
         }}
       >
-        <div className="mx-auto max-w-[1320px] space-y-20 px-4 sm:px-6 lg:px-8">
-          {/* A. Club actuel & Sélection */}
-          <div className="space-y-10">
+        <div className="mx-auto max-w-[1320px] space-y-16 px-4 sm:px-6 lg:px-8">
+          <div className="space-y-8">
             <SectionHeader
               eyebrow="Aujourd’hui"
               title="Son club et"
               highlight="son pays"
-              subtitle="Touche une équipe pour voir tous ses matchs et ses notes."
+              subtitle="Touche une équipe pour ouvrir sa fiche complète."
               action={
                 <Button href={`/performances?team=${currentClubSlug}`} variant="gold" size="sm">
                   <span>Voir toutes les stats</span>
@@ -268,10 +86,11 @@ export default async function HomePage() {
                 const href = slug === 'cote-divoire' ? '/selection' : `/club/${slug}`;
                 const isLightCard = slug === 'real-madrid';
                 const cardBg = isLightCard ? '#F4F1EA' : '#082E22';
-                const cardFg = isLightCard ? '#0B0D11' : '#F7F5F0';
-                const cardMuted = isLightCard ? 'rgba(11, 13, 17, 0.62)' : 'rgba(247, 245, 240, 0.68)';
-                const cardBorder = isLightCard ? '#E0DACB' : '#0E4E39';
-                const accentVal = isLightCard ? '#A67818' : '#FF9626';
+                const cardFg = isLightCard ? '#0B0D11' : '#F4F1EA';
+                const cardMuted = isLightCard ? '#595348' : '#A9BFB4';
+                const cardBorder = isLightCard ? '#DCD4C4' : '#165842';
+                const accentVal = isLightCard ? '#8F6512' : '#F77F00';
+
                 return (
                   <Reveal key={slug} delayMs={idx * 90}>
                     <Link
@@ -337,7 +156,7 @@ export default async function HomePage() {
                           style={{
                             borderColor: isLightCard
                               ? 'rgba(11, 13, 17, 0.14)'
-                              : 'rgba(247, 245, 240, 0.16)',
+                              : 'rgba(244, 241, 234, 0.16)',
                           }}
                         >
                           <div>
@@ -388,10 +207,10 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* B. Anciens clubs — bilans clôturés & isolés (6 métriques) */}
-          <div className="space-y-10">
+          {/* 5. Anciens clubs — bilans clôturés & isolés */}
+          <div className="space-y-8">
             <SectionHeader
-              eyebrow="Avant le Real Madrid"
+              eyebrow={`Avant ${currentClubKit.teamName}`}
               title="Anciens clubs"
               subtitle="Ce qu’il a fait dans ses équipes précédentes."
             />
@@ -488,115 +307,94 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Prochains rendez-vous (Club actuel & Sélection) */}
+      {/* 6. Découvrir aussi (3 sections absentes du reste de l'accueil : zéro doublon) */}
       <section
-        className="py-12 theme-transition"
-        style={{ backgroundColor: 'var(--theme-bg-alt)' }}
+        aria-label="Découvrir aussi"
+        className="theme-transition"
+        style={{
+          backgroundColor: 'var(--theme-bg-alt)',
+          paddingBlock: 'clamp(44px, 6vw, 76px)',
+        }}
       >
         <div className="mx-auto max-w-[1320px] space-y-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p
-              className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--theme-accent)' }}
-            >
-              <Calendar className="h-3.5 w-3.5" />
-              Prochains matchs
-            </p>
-            <Button href={`/performances?team=${currentClubSlug}&view=semaine`} variant="gold" size="sm">
-              <span>Voir la semaine</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-          </div>
+          <h2
+            className="font-display text-2xl font-bold tracking-tight sm:text-3xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Découvrir aussi
+          </h2>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-3">
             {[
               {
-                slug: currentClubSlug,
-                label: currentClubKit.teamName,
+                href: '/trophees',
+                title: 'Trophées',
+                sub: 'Coupes et récompenses individuelles',
+                icon: Trophy,
                 bg: '#F4F1EA',
                 fg: '#0B0D11',
                 muted: '#595348',
                 border: '#DCD4C4',
-                accent: '#8F6512',
-                href: `/club/${currentClubSlug}`,
-                items: clubUpcoming,
+                iconBg: '#E6B84C',
+                iconFg: '#082E22',
               },
               {
-                slug: 'cote-divoire',
-                label: "Côte d'Ivoire",
+                href: '/histoire',
+                title: 'Histoire',
+                sub: 'D’Abidjan à Madrid · hommage à Roxane',
+                icon: Heart,
                 bg: '#082E22',
                 fg: '#F4F1EA',
                 muted: '#A9BFB4',
                 border: '#165842',
-                accent: '#F77F00',
-                href: '/selection',
-                items: civUpcoming,
+                iconBg: '#F77F00',
+                iconFg: '#082E22',
               },
-            ].map((group) => (
-              <div
-                key={group.slug}
-                className="rounded-[var(--radius-xl)] border p-5 sm:p-6"
-                style={{
-                  backgroundColor: group.bg,
-                  borderColor: group.border,
-                  color: group.fg,
-                }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em]"
-                    style={{ color: group.accent }}
-                  >
-                    {group.label}
-                  </span>
-                  <Link
-                    href={group.href}
-                    className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-wider hover:opacity-80"
-                    style={{ color: group.muted }}
-                  >
-                    Voir la fiche →
-                  </Link>
-                </div>
-
-                {group.items.length > 0 ? (
-                  <ul
-                    className="mt-4 divide-y"
-                    style={{ borderColor: group.border }}
-                  >
-                    {group.items.map((fx, i) => (
-                      <li
-                        key={fx.id}
-                        className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0"
-                        style={{
-                          borderTopColor: i > 0 ? group.border : undefined,
-                        }}
-                      >
-                        <p
-                          className={
-                            i === 0
-                              ? 'font-display text-2xl font-bold tabular-nums'
-                              : 'text-sm font-semibold tabular-nums'
-                          }
-                          style={{ color: group.fg }}
-                        >
-                          {formatFixtureMatchup(fx)}
-                        </p>
-                        <p
-                          className="font-[family-name:var(--font-mono)] text-xs tabular-nums"
-                          style={{ color: group.muted }}
-                        >
-                          {formatFixtureKickoffFr(fx.kickoff_at, fx.raw_payload)} · {fx.competition_name}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-4 text-sm" style={{ color: group.muted }}>
-                    Prochain rendez-vous à confirmer
-                  </p>
-                )}
-              </div>
-            ))}
+              {
+                href: '/actualites',
+                title: 'Actualités',
+                sub: 'Les derniers articles publiés',
+                icon: Newspaper,
+                bg: '#E7E1D3',
+                fg: '#0B0D11',
+                muted: '#595348',
+                border: '#C9BFA9',
+                iconBg: '#082E22',
+                iconFg: '#F4F1EA',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="press-scale group flex items-center justify-between gap-4 rounded-[var(--radius-xl)] border p-6 transition-transform duration-200 hover:-translate-y-1"
+                  style={{
+                    backgroundColor: item.bg,
+                    borderColor: item.border,
+                    color: item.fg,
+                  }}
+                >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <span
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                      style={{ backgroundColor: item.iconBg, color: item.iconFg }}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={2} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display text-2xl font-bold leading-tight tracking-tight">
+                        {item.title}
+                      </p>
+                      <p className="mt-0.5 text-xs font-medium" style={{ color: item.muted }}>
+                        {item.sub}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
