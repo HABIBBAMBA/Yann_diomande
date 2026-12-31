@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { getKitBySlug } from '@/config/kits.config';
 import type { CareerMilestoneRow } from '@/types/database';
-import { formatDateFr } from '@/lib/stats/rating';
 import { LazyJourneyGlobe } from './three/LazyScenes';
 import { Reveal } from '@/components/ui/Reveal';
 
@@ -127,8 +126,6 @@ function resolveMilestoneVisual(m: CareerMilestoneRow): {
  */
 export function HistoryTimeline({
   milestones,
-  birthDate,
-  birthPlace,
   currentAge,
   firstCapAge,
   realTransferAge,
@@ -296,22 +293,7 @@ export function HistoryTimeline({
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-10 px-4 pb-16 pt-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-20 lg:pt-24">
           {/* Colonne narration */}
           <div className="space-y-6 lg:col-span-7">
-            <Reveal>
-              <p
-                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-[family-name:var(--font-mono)] text-[0.66rem] font-semibold uppercase tracking-[0.16em]"
-                style={{
-                  borderColor: '#F77F00',
-                  backgroundColor: '#051F17',
-                  color: '#F77F00',
-                }}
-              >
-                <span>{birthPlace}</span>
-                <span aria-hidden="true">·</span>
-                <span>{formatDateFr(birthDate)}</span>
-              </p>
-            </Reveal>
-
-            <Reveal delayMs={60}>
+            <Reveal delayMs={40}>
               <h1
                 className="font-display font-extrabold leading-[0.98] tracking-[-0.03em]"
                 style={{

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Move3d, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 import type { KitConfig } from '@/config/kits.config';
 import { KITS } from '@/config/kits.config';
 import { FluidSpring } from '@/lib/motion/spring';
@@ -178,19 +178,6 @@ export function AnimatedKitShowcase({
             </div>
           )}
         </div>
-
-        {/* Badge mouvement discret */}
-        <span
-          className="pointer-events-none absolute start-2 top-2 z-20 hidden items-center gap-1.5 rounded-full border px-3 py-1 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.14em] transition-colors duration-500 sm:inline-flex"
-          style={{
-            backgroundColor: 'var(--theme-surface-card)',
-            borderColor: 'var(--theme-border)',
-            color: 'var(--theme-accent)',
-          }}
-        >
-          <Move3d className="h-3.5 w-3.5" strokeWidth={1.75} />
-          Incliner
-        </span>
 
         {/* Bouton Zoom (>= 44px tactile + alignement optique) */}
         {showControls && (

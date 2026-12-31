@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Award, ExternalLink, Handshake, Sparkles, Trophy } from 'lucide-react';
+import { Award, ExternalLink, Handshake, Trophy } from 'lucide-react';
 import { loadSiteData } from '@/lib/stats/queries';
 import { formatDateFr } from '@/lib/stats/rating';
 import { TrophyShowcase3D } from '@/components/three/TrophyShowcase3D';
@@ -33,21 +33,7 @@ export default async function TropheesPage() {
       <div className="relative z-10 mx-auto max-w-[1320px] space-y-20 px-4 pb-24 pt-16 sm:px-6 sm:pt-24 lg:px-8">
         {/* 1. ENTRÉE MAJESTUEUSE DE LA SALLE DES TROPHÉES */}
         <header className="mx-auto max-w-3xl space-y-6 text-center">
-          <Reveal>
-            <p
-              className="inline-flex items-center gap-2 rounded-full border px-4 py-1 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.2em]"
-              style={{
-                borderColor: '#F77F00',
-                backgroundColor: '#051F17',
-                color: '#F77F00',
-              }}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Trophy Room · Palmarès</span>
-            </p>
-          </Reveal>
-
-          <Reveal delayMs={60}>
+          <Reveal delayMs={40}>
             <h1
               className="font-display font-extrabold leading-[0.96] tracking-[-0.035em]"
               style={{
