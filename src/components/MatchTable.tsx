@@ -90,7 +90,7 @@ export function MatchTable({
               className="border-b font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em]"
               style={{
                 backgroundColor: 'var(--surface-base)',
-                borderColor: 'rgba(255, 255, 255, 0.06)',
+                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-faint)',
               }}
             >
@@ -109,16 +109,16 @@ export function MatchTable({
               <th className="px-4 py-3 text-end">Note</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.06] tabular-nums">
+          <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
             {matches.map((m, idx) => (
               <tr
                 key={m.id}
-                className="h-14 transition-colors hover:bg-white/[0.03]"
+                className="h-14 transition-colors hover:bg-[var(--theme-chip-bg)]"
                 style={
                   idx === 0
                     ? {
                         backgroundColor: 'var(--accent-soft)',
-                        boxShadow: 'inset 3px 0 0 var(--theme-gold)',
+                        boxShadow: 'inset 3px 0 0 var(--theme-accent)',
                       }
                     : undefined
                 }
@@ -227,7 +227,7 @@ export function MatchTable({
       </div>
 
       {/* Vue liste épurée mobile (2 lignes max, zéro répétition « En attente ») */}
-      <ul className="divide-y divide-white/[0.06] md:hidden">
+      <ul className="divide-y divide-[var(--border-subtle)] md:hidden">
         {matches.map((m) => {
           const chips = buildCompactStatChips(m);
           return (
@@ -244,7 +244,7 @@ export function MatchTable({
                     <span
                       className="rounded-md px-2 py-0.5 font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums"
                       style={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                        backgroundColor: 'var(--theme-chip-bg)',
                         color: 'var(--text-primary)',
                       }}
                     >

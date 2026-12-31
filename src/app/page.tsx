@@ -65,7 +65,7 @@ export default async function HomePage() {
         initialLastSyncAt={lastSyncAt}
       />
 
-      {/* 1bis. Portail de navigation franc (contraste clair / orange / or / noir) */}
+      {/* 1bis. Portail de navigation franc (palette ivoire / émeraude / orange / or) */}
       <section
         aria-label="Accès rapide"
         className="border-b"
@@ -85,8 +85,8 @@ export default async function HomePage() {
                 sub: 'Matchs, notes & bilans',
                 bg: '#F4F1EA',
                 fg: '#0B0D11',
-                muted: 'rgba(11, 13, 17, 0.65)',
-                border: '#E0DACB',
+                muted: '#595348',
+                border: '#DCD4C4',
               },
               {
                 href: '/selection',
@@ -94,8 +94,8 @@ export default async function HomePage() {
                 title: 'Côte d’Ivoire',
                 sub: 'Les Éléphants · N° 10',
                 bg: '#F77F00',
-                fg: '#0B0D11',
-                muted: 'rgba(11, 13, 17, 0.72)',
+                fg: '#082E22',
+                muted: 'rgba(8, 46, 34, 0.76)',
                 border: '#D96F00',
               },
               {
@@ -103,20 +103,22 @@ export default async function HomePage() {
                 num: '03',
                 title: 'Trophées',
                 sub: 'Palmarès & distinctions',
-                bg: '#E5B64C',
+                bg: '#E7E1D3',
                 fg: '#0B0D11',
-                muted: 'rgba(11, 13, 17, 0.72)',
-                border: '#C89B34',
+                muted: '#595348',
+                border: '#C9BFA9',
+                numColor: '#8F6512',
               },
               {
                 href: '/histoire',
                 num: '04',
                 title: 'Histoire',
                 sub: 'D’Abidjan à Madrid',
-                bg: '#141821',
-                fg: '#F7F5F0',
-                muted: 'rgba(247, 245, 240, 0.68)',
-                border: 'rgba(247, 245, 240, 0.18)',
+                bg: '#082E22',
+                fg: '#F4F1EA',
+                muted: '#A9BFB4',
+                border: '#165842',
+                numColor: '#F77F00',
               },
             ].map((door) => (
               <Link
@@ -132,7 +134,7 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between">
                   <span
                     className="font-[family-name:var(--font-mono)] text-[0.68rem] font-bold uppercase tracking-[0.14em]"
-                    style={{ color: door.muted }}
+                    style={{ color: door.numColor ?? door.muted }}
                   >
                     {door.num}
                   </span>
@@ -173,7 +175,7 @@ export default async function HomePage() {
       <section
         className="border-b theme-transition"
         style={{
-          backgroundColor: 'color-mix(in srgb, var(--theme-bg-alt) 68%, transparent)',
+          backgroundColor: 'var(--theme-bg)',
           borderColor: 'var(--theme-border)',
           paddingBlock: 'clamp(52px, 9vw, 140px)',
         }}
@@ -338,37 +340,43 @@ export default async function HomePage() {
                   matches.filter((m) => m.team_slug === slug)
                 );
 
+                const isLeipzig = slug === 'rb-leipzig';
+                const cardBg = isLeipzig ? '#082E22' : '#F4F1EA';
+                const cardFg = isLeipzig ? '#F4F1EA' : '#0B0D11';
+                const cardMuted = isLeipzig ? '#A9BFB4' : '#595348';
+                const cardBorder = isLeipzig ? '#165842' : '#DCD4C4';
+                const cardDivider = isLeipzig ? '#165842' : '#DCD4C4';
+                const accentVal = isLeipzig ? '#F77F00' : '#8F6512';
+
                 return (
                   <Reveal key={slug} delayMs={idx * 90}>
                     <Link
                       href={`/club/${slug}`}
                       className="press-scale group flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-lg)] border p-6 transition-transform duration-200 hover:-translate-y-1"
                       style={{
-                        backgroundColor: slug === 'rb-leipzig' ? '#1A0C12' : '#091930',
-                        borderColor:
-                          slug === 'rb-leipzig'
-                            ? 'rgba(255, 61, 99, 0.36)'
-                            : 'rgba(92, 176, 255, 0.36)',
+                        backgroundColor: cardBg,
+                        borderColor: cardBorder,
                         borderTopWidth: '4px',
-                        borderTopColor: kit.pageTheme.accent,
+                        borderTopColor: isLeipzig ? '#F77F00' : '#082E22',
+                        color: cardFg,
                       }}
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="space-y-1">
-                          <span className="font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.14em]" style={{ color: kit.pageTheme.accent }}>
+                          <span className="font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.14em]" style={{ color: accentVal }}>
                             Ancien club · {ctrl?.period_label ?? kit.periodLabel}
                           </span>
-                          <h3 className="font-display text-3xl font-medium" style={{ color: 'var(--text-primary)' }}>
+                          <h3 className="font-display text-3xl font-bold tracking-tight" style={{ color: cardFg }}>
                             {kit.teamName}
                           </h3>
                         </div>
                         {kit.logoUrl && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={kit.logoUrl} alt="" aria-hidden="true" className="h-12 w-12 shrink-0 object-contain opacity-80" />
+                          <img src={kit.logoUrl} alt="" aria-hidden="true" className="h-12 w-12 shrink-0 object-contain opacity-85" />
                         )}
                       </div>
 
-                      <dl className="mt-6 grid grid-cols-3 gap-x-4 gap-y-5 border-t pt-5 tabular-nums" style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}>
+                      <dl className="mt-6 grid grid-cols-3 gap-x-4 gap-y-5 border-t pt-5 tabular-nums" style={{ borderColor: cardDivider }}>
                         {[
                           { label: 'Matchs club', val: six.clubMatches },
                           { label: 'Matchs joués', val: six.matches },
@@ -378,7 +386,7 @@ export default async function HomePage() {
                           { label: 'Buts', val: six.goals, accent: true },
                         ].map((m) => (
                           <div key={m.label}>
-                            <dt className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>
+                            <dt className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-wider" style={{ color: cardMuted }}>
                               {m.label}
                             </dt>
                             <dd
@@ -386,10 +394,10 @@ export default async function HomePage() {
                               style={{
                                 color:
                                   m.val === null
-                                    ? 'var(--text-faint)'
+                                    ? cardMuted
                                     : m.accent
-                                      ? kit.pageTheme.accent
-                                      : 'var(--text-primary)',
+                                      ? accentVal
+                                      : cardFg,
                               }}
                             >
                               {m.val === null
@@ -400,9 +408,9 @@ export default async function HomePage() {
                         ))}
                       </dl>
 
-                      <div className="mt-5 flex items-center justify-between border-t pt-4 text-xs" style={{ borderColor: 'rgba(255, 255, 255, 0.06)', color: 'var(--text-muted)' }}>
+                      <div className="mt-5 flex items-center justify-between border-t pt-4 text-xs" style={{ borderColor: cardDivider, color: cardMuted }}>
                         <span>Source : {ctrl?.source_name ?? 'En attente'}</span>
-                        <span className="inline-flex items-center gap-1 font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-wider" style={{ color: 'var(--theme-gold)' }}>
+                        <span className="inline-flex items-center gap-1 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-wider" style={{ color: accentVal }}>
                           Voir la fiche <ArrowRight className="h-3 w-3" />
                         </span>
                       </div>
@@ -418,13 +426,13 @@ export default async function HomePage() {
       {/* 5. Prochains rendez-vous (Club actuel & Sélection) */}
       <section
         className="py-12 theme-transition"
-        style={{ backgroundColor: 'color-mix(in srgb, var(--theme-bg) 52%, transparent)' }}
+        style={{ backgroundColor: 'var(--theme-bg-alt)' }}
       >
         <div className="mx-auto max-w-[1320px] space-y-6 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p
-              className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--theme-gold)' }}
+              className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-mono)]"
+              style={{ color: 'var(--theme-accent)' }}
             >
               <Calendar className="h-3.5 w-3.5" />
               Prochains matchs
@@ -440,22 +448,38 @@ export default async function HomePage() {
               {
                 slug: currentClubSlug,
                 label: currentClubKit.teamName,
-                accent: currentClubKit.pageTheme.accent,
+                bg: '#F4F1EA',
+                fg: '#0B0D11',
+                muted: '#595348',
+                border: '#DCD4C4',
+                accent: '#8F6512',
                 href: `/club/${currentClubSlug}`,
                 items: clubUpcoming,
               },
               {
                 slug: 'cote-divoire',
                 label: "Côte d'Ivoire",
-                accent: '#FF8A1F',
+                bg: '#082E22',
+                fg: '#F4F1EA',
+                muted: '#A9BFB4',
+                border: '#165842',
+                accent: '#F77F00',
                 href: '/selection',
                 items: civUpcoming,
               },
             ].map((group) => (
-              <div key={group.slug} className="surface-card rounded-[var(--radius-xl)] p-5 sm:p-6">
+              <div
+                key={group.slug}
+                className="rounded-[var(--radius-xl)] border p-5 sm:p-6"
+                style={{
+                  backgroundColor: group.bg,
+                  borderColor: group.border,
+                  color: group.fg,
+                }}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em]"
+                    className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em]"
                     style={{ color: group.accent }}
                   >
                     {group.label}
@@ -463,29 +487,38 @@ export default async function HomePage() {
                   <Link
                     href={group.href}
                     className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-wider hover:opacity-80"
-                    style={{ color: 'var(--text-muted)' }}
+                    style={{ color: group.muted }}
                   >
                     Voir la fiche →
                   </Link>
                 </div>
 
                 {group.items.length > 0 ? (
-                  <ul className="mt-4 divide-y divide-white/[0.06]">
+                  <ul
+                    className="mt-4 divide-y"
+                    style={{ borderColor: group.border }}
+                  >
                     {group.items.map((fx, i) => (
-                      <li key={fx.id} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+                      <li
+                        key={fx.id}
+                        className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0"
+                        style={{
+                          borderTopColor: i > 0 ? group.border : undefined,
+                        }}
+                      >
                         <p
                           className={
                             i === 0
-                              ? 'font-display text-2xl font-medium tabular-nums'
-                              : 'text-sm font-medium tabular-nums'
+                              ? 'font-display text-2xl font-bold tabular-nums'
+                              : 'text-sm font-semibold tabular-nums'
                           }
-                          style={{ color: 'var(--text-primary)' }}
+                          style={{ color: group.fg }}
                         >
                           {formatFixtureMatchup(fx)}
                         </p>
                         <p
                           className="font-[family-name:var(--font-mono)] text-xs tabular-nums"
-                          style={{ color: 'var(--text-muted)' }}
+                          style={{ color: group.muted }}
                         >
                           {formatFixtureKickoffFr(fx.kickoff_at, fx.raw_payload)} · {fx.competition_name}
                         </p>
@@ -493,7 +526,7 @@ export default async function HomePage() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-4 text-sm" style={{ color: 'var(--text-muted)' }}>
+                  <p className="mt-4 text-sm" style={{ color: group.muted }}>
                     Prochain rendez-vous à confirmer
                   </p>
                 )}

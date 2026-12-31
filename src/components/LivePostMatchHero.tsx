@@ -151,12 +151,12 @@ export function LivePostMatchHero({
         }
       />
 
-      {/* Bandeau éditorial sombre d'après-match (SEO, accessibilité, Realtime) */}
+      {/* Bandeau éditorial d'après-match (SEO, accessibilité, Realtime) */}
       <section
         aria-live="polite"
         className="border-b theme-transition"
         style={{
-          backgroundColor: 'color-mix(in srgb, var(--theme-bg-alt) 72%, transparent)',
+          backgroundColor: 'var(--theme-bg-alt)',
           borderColor: 'var(--theme-border)',
           paddingBlock: 'clamp(48px, 6vw, 84px)',
         }}
@@ -180,7 +180,7 @@ export function LivePostMatchHero({
               <span
                 className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-wider"
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                  backgroundColor: 'var(--theme-chip-bg)',
                   borderColor: 'var(--theme-border)',
                   color:
                     connectionState === 'connected'

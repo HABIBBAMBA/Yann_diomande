@@ -86,17 +86,21 @@ export function VestiaireExperience({
               role="tab"
               aria-selected={active}
               onClick={() => handleSelectKit(item.slug)}
-              className="card-shine-host group surface-card flex flex-col items-center gap-3 rounded-[var(--radius-xl)] p-4 text-center transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:scale-[0.98]"
+              className="card-shine-host group flex flex-col items-center gap-3 rounded-[var(--radius-xl)] border p-4 text-center transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:scale-[0.98]"
               style={{
                 backgroundColor: active
-                  ? item.pageTheme.surfaceRaised
+                  ? item.pageTheme.panelAlt
                   : 'var(--theme-surface-card)',
                 borderColor: active
-                  ? 'var(--theme-gold)'
+                  ? item.pageTheme.borderStrong
                   : 'var(--theme-border)',
-                boxShadow: active
-                  ? 'var(--glow-gold), var(--shadow-card)'
-                  : 'var(--shadow-card)',
+                color:
+                  active && item.slug === 'cote-divoire'
+                    ? '#082E22'
+                    : active && item.slug === 'leganes'
+                      ? '#F4F1EA'
+                      : 'var(--text-primary)',
+                boxShadow: 'var(--shadow-card)',
               }}
             >
               <div className="relative flex h-28 w-full flex-col items-center justify-end sm:h-40">
@@ -104,9 +108,9 @@ export function VestiaireExperience({
                   <span
                     className="absolute left-1/2 top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border px-2 py-0.5 font-[family-name:var(--font-mono)] text-[0.55rem] font-semibold uppercase tracking-[0.12em] sm:px-2.5 sm:text-[0.58rem]"
                     style={{
-                      backgroundColor: 'rgba(10, 12, 18, 0.86)',
-                      borderColor: 'var(--theme-gold)',
-                      color: 'var(--theme-gold)',
+                      backgroundColor: '#082E22',
+                      borderColor: '#F77F00',
+                      color: '#F4F1EA',
                     }}
                   >
                     <span className="sm:hidden">Porté</span>
@@ -123,16 +127,10 @@ export function VestiaireExperience({
                 )}
               </div>
               <div className="space-y-0.5">
-                <p
-                  className="font-display text-lg font-medium leading-tight"
-                  style={{ color: active ? 'var(--theme-gold)' : 'var(--text-primary)' }}
-                >
+                <p className="font-display text-lg font-bold leading-tight">
                   {item.teamName}
                 </p>
-                <p
-                  className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.14em]"
-                  style={{ color: 'var(--text-muted)' }}
-                >
+                <p className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.14em] opacity-75">
                   {item.shirtNumber !== null ? `N°${item.shirtNumber}` : 'N° via API'}
                 </p>
               </div>
@@ -189,12 +187,12 @@ export function VestiaireExperience({
 
             {/* Grille 2×2 avec filets séparateurs */}
             <div
-              className="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-[var(--radius-md)] border"
+              className="grid grid-cols-2 overflow-hidden rounded-[var(--radius-md)] border"
               style={{
-                borderColor: 'rgba(255, 255, 255, 0.08)',
+                borderColor: 'var(--theme-border)',
               }}
             >
-              <div className="p-3.5 sm:p-5" style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}>
+              <div className="border-b border-r p-3.5 sm:p-5" style={{ borderColor: 'var(--theme-border)' }}>
                 <p className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.12em] sm:text-[0.65rem] sm:tracking-[0.16em]" style={{ color: 'var(--text-faint)' }}>
                   Matchs
                 </p>
@@ -204,15 +202,15 @@ export function VestiaireExperience({
                   />
                 </p>
               </div>
-              <div className="p-3.5 sm:p-5" style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}>
+              <div className="border-b p-3.5 sm:p-5" style={{ borderColor: 'var(--theme-border)' }}>
                 <p className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.12em] sm:text-[0.65rem] sm:tracking-[0.16em]" style={{ color: 'var(--text-faint)' }}>
                   Buts
                 </p>
-                <p className="mt-2 font-[family-name:var(--font-mono)] text-2xl font-bold tabular-nums sm:text-3xl" style={{ color: 'var(--theme-gold)' }}>
+                <p className="mt-2 font-[family-name:var(--font-mono)] text-2xl font-bold tabular-nums sm:text-3xl" style={{ color: 'var(--theme-accent)' }}>
                   <AnimatedCounter value={control?.goals ?? agg.goals} />
                 </p>
               </div>
-              <div className="p-3.5 sm:p-5" style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}>
+              <div className="border-r p-3.5 sm:p-5" style={{ borderColor: 'var(--theme-border)' }}>
                 <p className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.12em] sm:text-[0.65rem] sm:tracking-[0.16em]" style={{ color: 'var(--text-faint)' }}>
                   Passes déc.
                 </p>
@@ -220,7 +218,7 @@ export function VestiaireExperience({
                   <AnimatedCounter value={control?.assists ?? agg.assists} />
                 </p>
               </div>
-              <div className="p-3.5 sm:p-5" style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}>
+              <div className="p-3.5 sm:p-5">
                 <p className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.12em] sm:text-[0.65rem] sm:tracking-[0.16em]" style={{ color: 'var(--text-faint)' }}>
                   Note moy.
                 </p>

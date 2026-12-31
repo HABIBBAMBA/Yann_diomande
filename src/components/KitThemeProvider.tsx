@@ -21,13 +21,28 @@ function applyThemeToDocument(kit: KitConfig) {
   root.style.setProperty('--theme-surface', t.surface);
   root.style.setProperty('--theme-surface-card', t.surfaceRaised);
   root.style.setProperty('--theme-surface-raised', t.surfaceRaised);
+  root.style.setProperty('--theme-panel-alt', t.panelAlt);
   root.style.setProperty('--theme-surface-tint', t.surfaceTint);
   root.style.setProperty('--theme-border', t.border);
   root.style.setProperty('--theme-border-strong', t.borderStrong);
   root.style.setProperty('--theme-accent', t.accent);
+  root.style.setProperty('--theme-accent-fill', t.accentFill);
   root.style.setProperty('--theme-accent-2', t.accentAlt);
   root.style.setProperty('--theme-gold', t.gold);
+  root.style.setProperty('--theme-gold-fill', t.goldFill);
   root.style.setProperty('--theme-on-accent', t.onAccent);
+  root.style.setProperty('--theme-on-gold', t.onGold);
+
+  root.style.setProperty('--text-primary', t.textPrimary);
+  root.style.setProperty('--text-secondary', t.textSecondary);
+  root.style.setProperty('--text-muted', t.textMuted);
+  root.style.setProperty('--text-faint', t.textFaint);
+
+  root.style.setProperty('--theme-chip-bg', t.chipBg);
+  root.style.setProperty('--theme-chip-active-bg', t.chipActiveBg);
+  root.style.setProperty('--theme-chip-active-fg', t.chipActiveFg);
+  root.style.setProperty('--theme-header-bg', t.headerBg);
+  root.style.setProperty('--theme-watermark-stroke', t.watermarkStroke);
 
   root.style.setProperty('--surface-sunken', t.bgAlt);
   root.style.setProperty('--surface-base', t.surface);
@@ -42,6 +57,7 @@ function applyThemeToDocument(kit: KitConfig) {
   root.style.setProperty('--kit-secondary', kit.palette.secondary);
   root.style.setProperty('--kit-accent', kit.palette.accent);
   root.dataset.kit = kit.slug;
+  root.dataset.themeMode = t.mode;
 }
 
 export function KitThemeProvider({

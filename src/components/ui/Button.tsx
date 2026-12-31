@@ -34,18 +34,16 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 function getVariantStyle(variant: ButtonVariant): React.CSSProperties {
   if (variant === 'gold') {
     return {
-      background: 'var(--grad-gold)',
-      color: 'var(--ink-950)',
-      borderColor: 'rgba(247, 231, 180, 0.45)',
-      boxShadow: 'var(--glow-gold)',
+      backgroundColor: 'var(--theme-gold-fill)',
+      color: 'var(--theme-on-gold)',
+      borderColor: 'var(--theme-gold-fill)',
     };
   }
   if (variant === 'ghost') {
     return {
-      backgroundColor: 'rgba(255, 255, 255, 0.04)',
+      backgroundColor: 'var(--theme-surface-card)',
       color: 'var(--text-primary)',
-      borderColor: 'rgba(245, 242, 234, 0.18)',
-      backdropFilter: 'blur(12px)',
+      borderColor: 'var(--theme-border)',
     };
   }
   return {

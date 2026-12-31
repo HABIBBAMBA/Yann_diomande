@@ -32,7 +32,7 @@ export function RatingBadge({
     return (
       <div
         aria-label={ariaLabel}
-        className={`inline-flex w-full flex-col items-start rounded-[var(--radius-lg)] border px-5 py-4 backdrop-blur-md sm:w-auto sm:min-w-[210px] sm:px-6 sm:py-5 ${isGold ? 'pulse-gold' : ''}`}
+        className={`inline-flex w-full flex-col items-start rounded-[var(--radius-lg)] border px-5 py-4 sm:w-auto sm:min-w-[210px] sm:px-6 sm:py-5 ${isGold ? 'pulse-gold' : ''}`}
         style={{
           backgroundColor: styles.bg,
           borderColor: styles.border,
@@ -65,7 +65,7 @@ export function RatingBadge({
         {/* Micro-barre de progression (composite-only scaleX) */}
         <div
           className="mt-3 h-1 w-full overflow-hidden rounded-full"
-          style={{ backgroundColor: 'rgba(245, 242, 234, 0.09)' }}
+          style={{ backgroundColor: 'var(--theme-chip-bg)' }}
           aria-hidden="true"
         >
           <div

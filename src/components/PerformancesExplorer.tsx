@@ -259,7 +259,7 @@ export function PerformancesExplorer({
           <span
             className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-wider"
             style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.04)',
+              backgroundColor: 'var(--theme-chip-bg)',
               borderColor: 'var(--theme-border)',
               color:
                 connectionState === 'connected'
@@ -299,16 +299,16 @@ export function PerformancesExplorer({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setView(tab.id)}
-                className="min-h-11 rounded-full border px-3 py-1.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.1em] backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] sm:px-4 sm:text-[0.7rem] sm:tracking-[0.12em]"
+                className="min-h-11 rounded-full border px-3 py-1.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.1em] transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] sm:px-4 sm:text-[0.7rem] sm:tracking-[0.12em]"
                 style={{
                   backgroundColor: active
-                    ? 'rgba(224, 184, 101, 0.18)'
-                    : 'rgba(255, 255, 255, 0.04)',
+                    ? 'var(--theme-chip-active-bg)'
+                    : 'var(--theme-surface-card)',
                   borderColor: active
-                    ? 'var(--theme-gold)'
+                    ? 'var(--theme-chip-active-bg)'
                     : 'var(--theme-border)',
                   color: active
-                    ? 'var(--text-primary)'
+                    ? 'var(--theme-chip-active-fg)'
                     : 'var(--text-secondary)',
                 }}
               >
@@ -363,8 +363,8 @@ export function PerformancesExplorer({
               }
               className="min-h-11 w-full rounded-xl border px-3.5 text-sm sm:w-auto"
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                borderColor: 'rgba(255, 255, 255, 0.1)',
+                backgroundColor: 'var(--theme-surface-card)',
+                borderColor: 'var(--theme-border)',
                 color: 'var(--text-primary)',
               }}
             >
@@ -729,7 +729,7 @@ export function PerformancesExplorer({
                     <span
                       className="shrink-0 rounded-md px-2 py-0.5 font-[family-name:var(--font-mono)] text-sm font-semibold tabular-nums"
                       style={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                        backgroundColor: 'var(--theme-chip-bg)',
                         color: 'var(--text-primary)',
                       }}
                     >

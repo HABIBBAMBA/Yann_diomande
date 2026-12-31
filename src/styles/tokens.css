@@ -1,52 +1,85 @@
 /* ============================================================================
- * Design Tokens — Éditorial Sport Brut / Net (Yann Diomandé)
- * Surfaces franches, zéro flou artificiel, fort contraste noir / ivoire / accent.
+ * Design Tokens — Éditorial Bicolore Ivoire / Émeraude / Orange / Or
+ * Basé sur les 4 teintes signature :
+ *   - Ivoire papier   : #F4F1EA (sable #E7E1D3, bordure #DCD4C4, encre #0B0D11)
+ *   - Émeraude forêt  : #082E22 (fond profond #051F17, élevé #0E4533, bord #165842)
+ *   - Orange ivoirien : #F77F00 (vif #FF9626)
+ *   - Or antique      : #A67818 / #8F6512 (clair) · #E6B84C (sombre)
  * ============================================================================ */
 
 :root {
-  /* ── Encre / fonds ─────────────────────────────── */
-  --ink-950: #060709;
+  /* ── Encre / neutres ───────────────────────────── */
+  --ink-950: #051F17;
   --ink-900: #0B0D11;
-  --ink-850: #101319;
-  --ink-800: #151922;
-  --ink-700: #1E2330;
-  --ink-600: #2A3142;
+  --ink-850: #082E22;
+  --ink-800: #0B3B2B;
+  --ink-700: #0E4533;
+  --ink-600: #165842;
 
-  /* ── Papier éditorial clair (contraste fort) ──── */
+  /* ── Papier éditorial ivoire & sable ─────────── */
   --paper-100: #F4F1EA;
-  --paper-200: #E8E3D6;
+  --paper-200: #E7E1D3;
+  --paper-card: #FAF8F3;
+  --paper-border: #DCD4C4;
   --paper-ink: #0B0D11;
-  --paper-muted: rgba(11, 13, 17, 0.64);
+  --paper-muted: #595348;
 
-  /* ── Textes (neutre net) ───────────────────────── */
-  --text-primary:   #F7F5F0;
-  --text-secondary: rgba(247, 245, 240, 0.80);
-  --text-muted:     rgba(247, 245, 240, 0.58);
-  --text-faint:     rgba(247, 245, 240, 0.40);
+  /* ── Émeraude profond & Orange vif ─────────────── */
+  --emerald-950: #051F17;
+  --emerald-900: #082E22;
+  --emerald-800: #0B3B2B;
+  --emerald-700: #0E4533;
+  --emerald-line: #165842;
 
-  /* ── Or net ────────────────────────────────────── */
-  --gold-300: #FCE9B0;
-  --gold-400: #F2CC76;
-  --gold-500: #E5B64C;
-  --gold-600: #C89328;
-  --gold-700: #996E18;
+  --civ-orange: #F77F00;
+  --civ-orange-bright: #FF9626;
+  --civ-orange-deep: #D96F00;
 
-  /* ── Thème dynamique actif (surchargé par KitThemeProvider) ─ */
-  --theme-bg:           #0B0D11;
-  --theme-bg-alt:       #07080B;
-  --theme-surface:      #12151C;
-  --theme-surface-card: #141821;
-  --theme-surface-tint: rgba(242, 199, 92, 0.14);
-  --theme-accent:       #F2C75C;
-  --theme-accent-2:     #FFFFFF;
-  --theme-gold:         #E5B64C;
-  --theme-on-accent:    #0B0D11;
-  --theme-border:       rgba(247, 245, 240, 0.12);
-  --theme-border-strong: rgba(229, 182, 76, 0.52);
+  /* ── Or antique / laiton ───────────────────────── */
+  --gold-300: #E6B84C;
+  --gold-400: #C99628;
+  --gold-500: #A67818;
+  --gold-600: #8F6512;
+  --gold-700: #704E0D;
+
+  /* ── Thème par défaut (Real Madrid — Ivoire éditorial) ── */
+  --theme-bg:           #F4F1EA;
+  --theme-bg-alt:       #E7E1D3;
+  --theme-surface:      #EFEAE0;
+  --theme-surface-card: #FAF8F3;
+  --theme-panel-alt:    #E7E1D3;
+  --theme-surface-tint: rgba(166, 120, 24, 0.12);
+  --theme-accent:       #8F6512;
+  --theme-accent-fill:  #082E22;
+  --theme-accent-2:     #082E22;
+  --theme-gold:         #8F6512;
+  --theme-gold-fill:    #082E22;
+  --theme-on-accent:    #F4F1EA;
+  --theme-on-gold:      #F4F1EA;
+  --theme-border:       #DCD4C4;
+  --theme-border-strong: #A67818;
+
+  /* ── Encres dynamiques ─────────────────────────── */
+  --text-primary:   #0B0D11;
+  --text-secondary: #2E2B25;
+  --text-muted:     #595348;
+  --text-faint:     #6F685B;
+
+  /* ── Contrôles & chrome ────────────────────────── */
+  --theme-chip-bg:        rgba(11, 13, 17, 0.06);
+  --theme-chip-active-bg: #082E22;
+  --theme-chip-active-fg: #F4F1EA;
+  --theme-header-bg:      rgba(244, 241, 234, 0.94);
+  --theme-watermark-stroke: rgba(11, 13, 17, 0.06);
+  --footer-bg:            #051F17;
+  --footer-fg:            #F4F1EA;
+  --footer-muted:         #A9BFB4;
+  --footer-faint:         #88A697;
+  --footer-border:        #165842;
 
   /* Alias universels */
   --accent:        var(--theme-accent);
-  --accent-soft:   color-mix(in srgb, var(--theme-accent) 18%, transparent);
+  --accent-soft:   color-mix(in srgb, var(--theme-accent) 12%, transparent);
   --gold-accent:   var(--theme-gold);
   --gold-soft:     var(--gold-300);
 
@@ -56,52 +89,52 @@
   --surface-overlay: var(--theme-surface-tint);
 
   --border-subtle:  var(--theme-border);
-  --border-default: rgba(247, 245, 240, 0.16);
+  --border-default: var(--theme-border);
   --border-strong:  var(--theme-border-strong);
 
   --kit-primary:   #FFFFFF;
-  --kit-secondary: #FEBE10;
-  --kit-accent:    #111113;
+  --kit-secondary: #A67818;
+  --kit-accent:    #082E22;
 
-  /* ── Dégradés réduits au strict minimum ────────── */
-  --grad-gold:      linear-gradient(90deg, #E5B64C 0%, #FCE9B0 50%, #E5B64C 100%);
-  --grad-gold-text: linear-gradient(180deg, #FCE9B0 0%, #E5B64C 100%);
+  /* ── Surfaces franches (zéro dégradé brumeux) ──── */
+  --grad-gold:      var(--theme-gold-fill);
+  --grad-gold-text: none;
   --grad-surface:   none;
 
-  /* ── Notes /10 nettes ──────────────────────────── */
-  --rating-red:           #FF5B4D;
-  --rating-red-bg:        #240E10;
-  --rating-red-border:    #6E2420;
+  /* ── Notes /10 — mode CLAIR par défaut (AA+) ───── */
+  --rating-red:           #B42318;
+  --rating-red-bg:        #FDECEB;
+  --rating-red-border:    #F2B8B5;
   --rating-red-glow:      none;
 
-  --rating-orange:        #FF9A36;
-  --rating-orange-bg:     #261506;
-  --rating-orange-border: #6E3E12;
+  --rating-orange:        #B54708;
+  --rating-orange-bg:     #FEF0DF;
+  --rating-orange-border: #F5C38F;
   --rating-orange-glow:   none;
 
-  --rating-green:         #2ED488;
-  --rating-green-bg:      #092317;
-  --rating-green-border:  #1B6442;
+  --rating-green:         #085D3A;
+  --rating-green-bg:      #E5F4EC;
+  --rating-green-border:  #99D5B7;
   --rating-green-glow:    none;
 
-  --rating-gold:          #F5CE62;
-  --rating-gold-bg:       #231B06;
-  --rating-gold-border:   #7A5E18;
+  --rating-gold:          #7D570D;
+  --rating-gold-bg:       #F9EED1;
+  --rating-gold-border:   #D8B256;
   --rating-gold-glow:     none;
 
-  /* ── Rayons plus graphiques / éditoriaux ───────── */
+  /* ── Rayons graphiques éditoriaux ──────────────── */
   --radius-xs:   4px;
   --radius-sm:   8px;
   --radius-md:   12px;
   --radius-lg:   16px;
-  --radius-xl:   22px;
+  --radius-xl:   20px;
   --radius-pill: 999px;
 
-  /* ── Ombres franches (zéro brouillard) ─────────── */
-  --shadow-card:  0 14px 32px -18px rgba(0, 0, 0, 0.72);
-  --shadow-float: 0 22px 44px -18px rgba(0, 0, 0, 0.85);
-  --glow-accent:  0 0 0 1px color-mix(in srgb, var(--theme-accent) 48%, transparent);
-  --glow-gold:    0 0 0 1px rgba(229, 182, 76, 0.48);
+  /* ── Ombres très propres & mesurées ────────────── */
+  --shadow-card:  0 10px 26px -18px rgba(8, 46, 34, 0.22);
+  --shadow-float: 0 18px 36px -16px rgba(5, 31, 23, 0.34);
+  --glow-accent:  0 0 0 1px color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  --glow-gold:    0 0 0 1px color-mix(in srgb, var(--theme-gold) 36%, transparent);
 
   /* ── Courbes & durées ──────────────────────────── */
   --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
@@ -110,8 +143,8 @@
 
   --dur-fast:  160ms;
   --dur-base:  280ms;
-  --dur-slow:  520ms;
-  --dur-theme: 520ms;
+  --dur-slow:  480ms;
+  --dur-theme: 480ms;
 
   /* ── Layout ────────────────────────────────────── */
   --container-max:    1320px;
@@ -119,10 +152,32 @@
   --navbar-h:         64px;
 
   /* ── Typographie ───────────────────────────────── */
-  --tracking-mono:    0.16em;
+  --tracking-mono:    0.15em;
   --tracking-display: -0.035em;
   --text-display:     clamp(2.85rem, 9vw, 7.1rem);
   --text-h1:          clamp(2.1rem, 5vw, 4.3rem);
   --text-h2:          clamp(1.6rem, 3.4vw, 2.9rem);
   --text-h3:          clamp(1.2rem, 2.1vw, 1.75rem);
+}
+
+/* ── Notes & ombres pour thèmes SOMBRES (Côte d'Ivoire #082E22, etc.) ── */
+:root[data-theme-mode="dark"] {
+  --rating-red:           #FF7A6E;
+  --rating-red-bg:        #2B1110;
+  --rating-red-border:    #7B2D28;
+
+  --rating-orange:        #FF9A36;
+  --rating-orange-bg:     #2D1906;
+  --rating-orange-border: #8C4A0C;
+
+  --rating-green:         #3FE095;
+  --rating-green-bg:      #063120;
+  --rating-green-border:  #1B7A50;
+
+  --rating-gold:          #F7B94B;
+  --rating-gold-bg:       #2A1E05;
+  --rating-gold-border:   #8C661A;
+
+  --shadow-card:  0 14px 32px -20px rgba(0, 0, 0, 0.58);
+  --shadow-float: 0 22px 44px -18px rgba(0, 0, 0, 0.72);
 }

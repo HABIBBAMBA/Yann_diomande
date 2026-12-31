@@ -121,16 +121,21 @@ export function AnimatedKitShowcase({
           aria-hidden="true"
           className="pointer-events-none absolute bottom-3 left-1/2 h-10 w-[72%] max-w-[340px] -translate-x-1/2 rounded-[100%] border-2 transition-[border-color] duration-500"
           style={{
-            backgroundColor: 'rgba(6, 7, 11, 0.52)',
-            borderColor: kit.pageTheme.accent,
+            backgroundColor:
+              kit.pageTheme.mode === 'light'
+                ? 'rgba(11, 13, 17, 0.18)'
+                : 'rgba(5, 31, 23, 0.56)',
+            borderColor:
+              kit.slug === 'cote-divoire' ? '#082E22' : '#A67818',
             transform: 'rotateX(68deg)',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 left-1/2 h-12 w-[82%] max-w-[390px] -translate-x-1/2 rounded-[100%] border opacity-40 transition-[border-color] duration-500"
+          className="pointer-events-none absolute bottom-1 left-1/2 h-12 w-[82%] max-w-[390px] -translate-x-1/2 rounded-[100%] border opacity-45 transition-[border-color] duration-500"
           style={{
-            borderColor: kit.pageTheme.gold,
+            borderColor:
+              kit.slug === 'cote-divoire' ? '#F4F1EA' : '#082E22',
             transform: 'rotateX(68deg)',
           }}
         />
@@ -176,11 +181,11 @@ export function AnimatedKitShowcase({
 
         {/* Badge mouvement discret */}
         <span
-          className="pointer-events-none absolute start-2 top-2 z-20 hidden items-center gap-1.5 rounded-full border px-3 py-1 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.14em] backdrop-blur-md transition-colors duration-500 sm:inline-flex"
+          className="pointer-events-none absolute start-2 top-2 z-20 hidden items-center gap-1.5 rounded-full border px-3 py-1 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.14em] transition-colors duration-500 sm:inline-flex"
           style={{
-            backgroundColor: 'rgba(10, 12, 18, 0.62)',
-            borderColor: 'var(--theme-border-strong)',
-            color: 'var(--theme-gold)',
+            backgroundColor: 'var(--theme-surface-card)',
+            borderColor: 'var(--theme-border)',
+            color: 'var(--theme-accent)',
           }}
         >
           <Move3d className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -194,9 +199,9 @@ export function AnimatedKitShowcase({
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-pressed={zoomed}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border pe-4 ps-3.5 text-xs font-medium backdrop-blur-md transition-[border-color,transform] duration-200 hover:border-[var(--theme-gold)] active:scale-[0.97]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border pe-4 ps-3.5 text-xs font-medium transition-[border-color,transform] duration-200 hover:border-[var(--theme-accent)] active:scale-[0.97]"
               style={{
-                backgroundColor: 'rgba(10, 12, 18, 0.72)',
+                backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--text-primary)',
               }}
@@ -218,9 +223,9 @@ export function AnimatedKitShowcase({
               type="button"
               aria-label="Maillot précédent"
               onClick={() => cycleKit(-1)}
-              className="absolute start-0 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border backdrop-blur-md transition-[transform,border-color] duration-200 hover:scale-105 hover:border-[var(--theme-gold)] active:scale-95"
+              className="absolute start-0 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border transition-[transform,border-color] duration-200 hover:scale-105 hover:border-[var(--theme-accent)] active:scale-95"
               style={{
-                backgroundColor: 'rgba(10, 12, 18, 0.72)',
+                backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--text-primary)',
               }}
@@ -231,9 +236,9 @@ export function AnimatedKitShowcase({
               type="button"
               aria-label="Maillot suivant"
               onClick={() => cycleKit(1)}
-              className="absolute end-0 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border backdrop-blur-md transition-[transform,border-color] duration-200 hover:scale-105 hover:border-[var(--theme-gold)] active:scale-95"
+              className="absolute end-0 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border transition-[transform,border-color] duration-200 hover:scale-105 hover:border-[var(--theme-accent)] active:scale-95"
               style={{
-                backgroundColor: 'rgba(10, 12, 18, 0.72)',
+                backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--text-primary)',
               }}
@@ -249,7 +254,7 @@ export function AnimatedKitShowcase({
         <div
           role="radiogroup"
           aria-label="Choisir le maillot"
-          className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+          className="grid grid-cols-2 gap-2.5 pb-4 sm:grid-cols-4"
         >
           {orderedKits.map((item) => {
             const active = item.slug === kit.slug;
@@ -260,16 +265,15 @@ export function AnimatedKitShowcase({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onSelectKit(item.slug)}
-                className="card-shine-host group relative flex min-h-11 flex-col items-center gap-1.5 overflow-hidden rounded-[16px] border p-2 transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97]"
+                className="card-shine-host group relative flex min-h-11 flex-col items-center gap-1.5 overflow-hidden rounded-[14px] border p-2 transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97]"
                 style={{
                   backgroundColor: active
-                    ? item.pageTheme.surfaceRaised
-                    : 'rgba(255, 255, 255, 0.04)',
+                    ? item.pageTheme.bg
+                    : 'var(--theme-surface-card)',
                   borderColor: active
-                    ? 'var(--theme-gold)'
-                    : 'rgba(255, 255, 255, 0.12)',
-                  boxShadow: active ? 'var(--glow-gold), var(--shadow-card)' : 'none',
-                  transform: active ? 'translateY(-3px)' : 'translateY(0)',
+                    ? item.pageTheme.accent
+                    : 'var(--theme-border)',
+                  transform: active ? 'translateY(-2px)' : 'translateY(0)',
                 }}
               >
                 <div className="relative flex h-16 w-full items-end justify-center rounded-[8px] sm:h-20">
@@ -285,9 +289,9 @@ export function AnimatedKitShowcase({
                   )}
                 </div>
                 <span
-                  className="font-[family-name:var(--font-mono)] text-[0.62rem] font-medium uppercase tracking-wider"
+                  className="font-[family-name:var(--font-mono)] text-[0.62rem] font-semibold uppercase tracking-wider"
                   style={{
-                    color: active ? 'var(--theme-gold)' : 'var(--text-secondary)',
+                    color: active ? item.pageTheme.accent : 'var(--text-secondary)',
                   }}
                 >
                   {item.shortName}

@@ -67,10 +67,10 @@ export default async function ActualitesPage() {
                   </div>
 
                   <div className="mt-6 pt-4">
-                    <div className="mb-4 h-px w-full bg-white/[0.08]">
+                    <div className="mb-4 h-px w-full" style={{ backgroundColor: 'var(--theme-border)' }}>
                       <div
                         className="h-full w-0 transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full"
-                        style={{ background: 'var(--grad-gold)' }}
+                        style={{ backgroundColor: 'var(--theme-accent)' }}
                       />
                     </div>
                     <a

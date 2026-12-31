@@ -56,7 +56,7 @@ export function DribbleVideoShowcase() {
 
   const selected = DRIBBLE_VIDEOS[activeIndex] ?? DRIBBLE_VIDEOS[0];
   const isPlaying = playingId === selected.id;
-  const accent = activeKit.pageTheme.accent || '#E0B865';
+  const accent = activeKit.pageTheme.accent;
 
   const handleSelect = (idx: number) => {
     setActiveIndex(idx);
@@ -71,7 +71,7 @@ export function DribbleVideoShowcase() {
       aria-labelledby="dribble-videos-heading"
       className="border-b theme-transition"
       style={{
-        backgroundColor: 'color-mix(in srgb, var(--theme-bg-alt) 72%, transparent)',
+        backgroundColor: 'var(--theme-bg-alt)',
         borderColor: 'var(--theme-border)',
         paddingBlock: 'clamp(52px, 8vw, 112px)',
       }}
@@ -81,20 +81,18 @@ export function DribbleVideoShowcase() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p
-              className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.18em]"
+              className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
               style={{ color: accent }}
             >
               En vidéo · Compilations HD
             </p>
             <h2
               id="dribble-videos-heading"
-              className="font-display text-3xl font-medium leading-tight sm:text-5xl"
+              className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
               style={{ color: 'var(--text-primary)' }}
             >
               Ses dribbles{' '}
-              <span className="italic" style={{ color: accent }}>
-                en action
-              </span>
+              <span style={{ color: accent }}>en action</span>
             </h2>
           </div>
 
@@ -112,11 +110,11 @@ export function DribbleVideoShowcase() {
 
         {/* Lecteur principal 16:9 */}
         <div
-          className="relative overflow-hidden rounded-[var(--radius-xl)] border"
+          className="relative overflow-hidden rounded-[var(--radius-xl)] border-2"
           style={{
-            borderColor: `color-mix(in srgb, ${accent} 32%, rgba(255, 255, 255, 0.1))`,
-            backgroundColor: '#050608',
-            boxShadow: `0 28px 80px -28px color-mix(in srgb, ${accent} 24%, rgba(0,0,0,0.8))`,
+            borderColor: '#082E22',
+            backgroundColor: '#051F17',
+            boxShadow: 'var(--shadow-card)',
           }}
         >
           <div className="relative aspect-video w-full">
@@ -150,23 +148,22 @@ export function DribbleVideoShowcase() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(6,7,11,0.22) 0%, rgba(6,7,11,0.18) 45%, rgba(6,7,11,0.84) 100%)',
+                      'linear-gradient(180deg, rgba(5,31,23,0.18) 0%, rgba(5,31,23,0.18) 45%, rgba(5,31,23,0.88) 100%)',
                   }}
                 />
 
-                {/* Bouton lecture central */}
+                {/* Bouton lecture central net */}
                 <span
-                  className="press-scale relative z-10 flex h-16 w-16 items-center justify-center rounded-full border backdrop-blur-md transition-[transform,background-color] duration-300 group-hover:scale-110 sm:h-20 sm:w-20"
+                  className="press-scale relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20"
                   style={{
-                    backgroundColor: 'rgba(10, 11, 16, 0.72)',
-                    borderColor: accent,
-                    boxShadow: `0 0 40px color-mix(in srgb, ${accent} 42%, transparent)`,
+                    backgroundColor: '#F77F00',
+                    borderColor: '#F4F1EA',
                   }}
                 >
                   <Play
                     className="ml-1 h-7 w-7 sm:h-8 sm:w-8"
-                    fill={accent}
-                    color={accent}
+                    fill="#082E22"
+                    color="#082E22"
                   />
                 </span>
 
@@ -176,16 +173,16 @@ export function DribbleVideoShowcase() {
                     <span
                       className="inline-block rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.6rem] font-semibold uppercase tracking-[0.14em]"
                       style={{
-                        backgroundColor: 'rgba(10, 11, 16, 0.65)',
-                        borderColor: `color-mix(in srgb, ${accent} 48%, transparent)`,
-                        color: accent,
+                        backgroundColor: '#082E22',
+                        borderColor: '#F77F00',
+                        color: '#F77F00',
                       }}
                     >
                       {selected.tag} · {selected.channel}
                     </span>
                     <p
-                      className="font-display text-xl font-medium leading-tight sm:text-3xl"
-                      style={{ color: '#FFFBF2' }}
+                      className="font-display text-xl font-bold leading-tight sm:text-3xl"
+                      style={{ color: '#F4F1EA' }}
                     >
                       {selected.label}
                     </p>
@@ -206,15 +203,13 @@ export function DribbleVideoShowcase() {
                 type="button"
                 onClick={() => handleSelect(idx)}
                 aria-pressed={active}
-                className="press-scale group relative flex w-[72vw] max-w-[260px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border text-left transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 sm:w-auto sm:max-w-none"
+                className="press-scale group relative flex w-[72vw] max-w-[260px] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-lg)] border text-left transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 sm:w-auto sm:max-w-none"
                 style={{
-                  borderColor: active ? accent : 'rgba(255, 255, 255, 0.09)',
-                  backgroundColor: active
-                    ? 'rgba(255, 255, 255, 0.08)'
-                    : 'rgba(255, 255, 255, 0.03)',
+                  borderColor: active ? '#F77F00' : 'var(--theme-border)',
+                  backgroundColor: active ? '#082E22' : 'var(--theme-surface-card)',
                 }}
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-black">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#051F17]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
@@ -222,34 +217,34 @@ export function DribbleVideoShowcase() {
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    style={{ opacity: active ? 1 : 0.72 }}
+                    style={{ opacity: active ? 1 : 0.85 }}
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-sm"
+                    className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border"
                     style={{
-                      backgroundColor: active ? accent : 'rgba(10, 11, 16, 0.72)',
-                      borderColor: active ? accent : 'rgba(255, 255, 255, 0.25)',
+                      backgroundColor: active ? '#F77F00' : '#082E22',
+                      borderColor: '#F4F1EA',
                     }}
                   >
                     <Play
                       className="ml-0.5 h-3 w-3"
-                      fill={active ? '#0A0B10' : '#FFFBF2'}
-                      color={active ? '#0A0B10' : '#FFFBF2'}
+                      fill={active ? '#082E22' : '#F4F1EA'}
+                      color={active ? '#082E22' : '#F4F1EA'}
                     />
                   </span>
                 </div>
 
                 <div className="space-y-0.5 p-3.5">
                   <p
-                    className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.12em]"
-                    style={{ color: active ? accent : 'var(--text-faint)' }}
+                    className="font-[family-name:var(--font-mono)] text-[0.6rem] font-semibold uppercase tracking-[0.12em]"
+                    style={{ color: active ? '#F77F00' : 'var(--theme-accent)' }}
                   >
                     {video.channel}
                   </p>
                   <p
-                    className="truncate text-sm font-medium"
-                    style={{ color: 'var(--text-primary)' }}
+                    className="truncate text-sm font-semibold"
+                    style={{ color: active ? '#F4F1EA' : 'var(--text-primary)' }}
                   >
                     {video.label}
                   </p>

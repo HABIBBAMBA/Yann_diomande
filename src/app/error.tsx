@@ -35,7 +35,7 @@ export default function GlobalError({
           type="button"
           onClick={() => reset()}
           className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.14em]"
-          style={{ backgroundColor: 'var(--theme-gold)', color: '#0A0B10' }}
+          style={{ backgroundColor: 'var(--theme-gold-fill)', color: 'var(--theme-on-gold)' }}
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Réessayer</span>
@@ -44,7 +44,8 @@ export default function GlobalError({
           href="/"
           className="press-scale inline-flex min-h-11 items-center rounded-full border px-6 text-xs font-medium uppercase tracking-[0.12em]"
           style={{
-            borderColor: 'rgba(255, 255, 255, 0.16)',
+            borderColor: 'var(--theme-border)',
+            backgroundColor: 'var(--theme-surface-card)',
             color: 'var(--text-primary)',
           }}
         >

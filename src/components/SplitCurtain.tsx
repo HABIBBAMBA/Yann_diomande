@@ -163,13 +163,13 @@ export function SplitCurtain({
     <section
       aria-label="Comparatif Côte d’Ivoire et club actuel"
       className="relative w-full overflow-hidden border-y"
-      style={{ borderColor: 'rgba(224, 184, 101, 0.35)' }}
+      style={{ borderColor: 'var(--theme-border)' }}
     >
       {/* ==================== VERSION MOBILE (< 768px) : 2 cartes nettes sans superposition ==================== */}
-      <div className="grid divide-y divide-white/10 md:hidden">
+      <div className="grid divide-y md:hidden" style={{ borderColor: 'var(--theme-border)' }}>
         <div
           className="relative overflow-hidden px-5 py-10"
-          style={{ backgroundColor: '#07231C', color: '#F5F2EA' }}
+          style={{ backgroundColor: '#082E22', color: '#F4F1EA' }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -178,32 +178,28 @@ export function SplitCurtain({
             aria-hidden="true"
             loading="lazy"
             decoding="async"
-            className="pointer-events-none absolute -right-4 top-1/2 h-40 w-40 -translate-y-1/2 select-none object-contain opacity-[0.18]"
+            className="pointer-events-none absolute -right-4 top-1/2 h-40 w-40 -translate-y-1/2 select-none object-contain opacity-[0.16]"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex w-1.5 flex-col">
-            <div className="flex-1" style={{ backgroundColor: '#FF8A1F' }} />
-            <div className="flex-1" style={{ backgroundColor: '#F5F2EA' }} />
-            <div className="flex-1" style={{ backgroundColor: '#12B76A' }} />
-          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2" style={{ backgroundColor: '#F77F00' }} />
           <div className="relative z-10 space-y-3 pl-2">
-            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#FF8A1F' }}>
+            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#F77F00' }}>
               <Flag className="h-3.5 w-3.5" strokeWidth={1.75} />
               Sélection · N°10
             </p>
-            <h2 className="font-display text-3xl font-semibold leading-tight" style={{ color: '#F5F2EA' }}>
+            <h2 className="font-display text-3xl font-bold leading-tight" style={{ color: '#F4F1EA' }}>
               Côte d’Ivoire
             </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'rgba(245, 242, 234, 0.82)' }}>
-              Orange, blanc et vert. De la première cape aux grands soirs de CAN et de Coupe du monde.
+            <p className="text-sm leading-relaxed" style={{ color: '#D8E2DC' }}>
+              Vert émeraude et orange vif. De la première cape aux grands soirs de CAN et de Coupe du monde.
             </p>
-            <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#F7E7B4' }}>
+            <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#FF9626' }}>
               {formatNumberOrPending(civMatches)} matchs · {formatNumberOrPending(civGoals)} buts
             </p>
             <div className="pt-1">
               <Link
                 href="/selection"
                 className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border pe-4 ps-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em]"
-                style={{ backgroundColor: '#FF8A1F', borderColor: 'rgba(255, 255, 255, 0.45)', color: '#07231C' }}
+                style={{ backgroundColor: '#F77F00', borderColor: '#F77F00', color: '#082E22' }}
               >
                 <span>Explorer la sélection</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -214,7 +210,7 @@ export function SplitCurtain({
 
         <div
           className="relative overflow-hidden px-5 py-10"
-          style={{ backgroundColor: '#0A0B10', color: '#F5F2EA' }}
+          style={{ backgroundColor: '#F4F1EA', color: '#0B0D11' }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -223,29 +219,28 @@ export function SplitCurtain({
             aria-hidden="true"
             loading="lazy"
             decoding="async"
-            className="pointer-events-none absolute -right-4 top-1/2 h-40 w-40 -translate-y-1/2 select-none object-contain opacity-[0.15]"
+            className="pointer-events-none absolute -right-4 top-1/2 h-40 w-40 -translate-y-1/2 select-none object-contain opacity-[0.14]"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-1" style={{ backgroundColor: '#F5F2EA' }} />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-1 w-0.5" style={{ backgroundColor: '#E0B865' }} />
-          <div className="relative z-10 space-y-3">
-            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#F2C75C' }}>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2" style={{ backgroundColor: '#A67818' }} />
+          <div className="relative z-10 space-y-3 pr-2">
+            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#8F6512' }}>
               <Shield className="h-3.5 w-3.5" strokeWidth={1.75} />
               Club actuel · N°{clubNumber ?? 'API'}
             </p>
-            <h2 className="font-display text-3xl font-semibold leading-tight" style={{ color: '#F5F2EA' }}>
+            <h2 className="font-display text-3xl font-bold leading-tight" style={{ color: '#0B0D11' }}>
               {clubName}
             </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'rgba(245, 242, 234, 0.80)' }}>
-              Blanc pur, noir profond et finitions dorées au Santiago Bernabéu.
+            <p className="text-sm leading-relaxed" style={{ color: '#3F3A32' }}>
+              Ivoire papier, sable chaud et or antique au Santiago Bernabéu.
             </p>
-            <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#F2C75C' }}>
+            <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#8F6512' }}>
               {formatNumberOrPending(clubMatches)} matchs · {formatNumberOrPending(clubGoals)} buts
             </p>
             <div className="pt-1">
               <Link
                 href={`/club/${clubSlug}`}
                 className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border pe-4 ps-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em]"
-                style={{ background: 'var(--grad-gold)', borderColor: 'rgba(247, 231, 180, 0.5)', color: '#0A0B10' }}
+                style={{ backgroundColor: '#082E22', borderColor: '#082E22', color: '#F4F1EA' }}
               >
                 <span>Explorer le club</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -265,44 +260,47 @@ export function SplitCurtain({
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerUp}
       >
-        {/* PANNEAU DROIT : REAL MADRID */}
+        {/* PANNEAU DROIT : REAL MADRID (Ivoire papier #F4F1EA + or antique #A67818) */}
         <div
           className="absolute inset-0 flex items-center justify-end px-6 sm:px-14 lg:px-20"
-          style={{ backgroundColor: '#0A0B10', color: '#F5F2EA' }}
+          style={{ backgroundColor: '#F4F1EA', color: '#0B0D11' }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/logos/real-madrid.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute right-[10%] top-1/2 h-[82%] w-auto -translate-y-1/2 select-none object-contain opacity-[0.16]"
+            className="pointer-events-none absolute right-[10%] top-1/2 h-[82%] w-auto -translate-y-1/2 select-none object-contain opacity-[0.14]"
             loading="lazy"
             decoding="async"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-1.5" style={{ backgroundColor: '#F5F2EA' }} />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-1.5 w-0.5" style={{ backgroundColor: '#E0B865' }} />
-          <div aria-hidden="true" className="font-display outline-watermark absolute -bottom-8 end-8 text-[clamp(4rem,12vw,10rem)] italic">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2" style={{ backgroundColor: '#A67818' }} />
+          <div
+            aria-hidden="true"
+            className="font-display pointer-events-none absolute -bottom-8 end-8 select-none text-[clamp(4rem,12vw,10rem)] font-extrabold uppercase leading-[0.88] tracking-tighter"
+            style={{ color: 'transparent', WebkitTextStroke: '1.5px rgba(11, 13, 17, 0.08)' }}
+          >
             Madrid
           </div>
           <div className="relative z-10 max-w-sm space-y-4 text-end">
-            <p className="inline-flex items-center justify-end gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#F2C75C' }}>
+            <p className="inline-flex items-center justify-end gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#8F6512' }}>
               <Shield className="h-3.5 w-3.5" strokeWidth={1.75} />
               Club actuel · N°{clubNumber ?? 'API'}
             </p>
-            <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl" style={{ color: '#F5F2EA' }}>
+            <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl" style={{ color: '#0B0D11' }}>
               {clubName}
             </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'rgba(245, 242, 234, 0.80)' }}>
-              Blanc pur, noir profond et finitions dorées au Santiago Bernabéu.
+            <p className="text-sm leading-relaxed" style={{ color: '#3F3A32' }}>
+              Ivoire papier, sable chaud et or antique au Santiago Bernabéu.
             </p>
-            <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#F2C75C' }}>
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums" style={{ color: '#8F6512' }}>
               {formatNumberOrPending(clubMatches)} matchs · {formatNumberOrPending(clubGoals)} buts
             </p>
             <div>
               <Link
                 href={`/club/${clubSlug}`}
                 className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border pe-4 ps-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em]"
-                style={{ background: 'var(--grad-gold)', borderColor: 'rgba(247, 231, 180, 0.5)', color: '#0A0B10' }}
+                style={{ backgroundColor: '#082E22', borderColor: '#082E22', color: '#F4F1EA' }}
               >
                 <span>Explorer le club</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -311,13 +309,13 @@ export function SplitCurtain({
           </div>
         </div>
 
-        {/* PANNEAU GAUCHE : CÔTE D'IVOIRE */}
+        {/* PANNEAU GAUCHE : CÔTE D'IVOIRE (Émeraude #082E22 + orange vif #F77F00) */}
         <div
           ref={leftPanelRef}
           className="absolute inset-0 flex items-center justify-start px-6 sm:px-14 lg:px-20"
           style={{
-            backgroundColor: '#07231C',
-            color: '#F5F2EA',
+            backgroundColor: '#082E22',
+            color: '#F4F1EA',
             clipPath: 'inset(0 50% 0 0)',
           }}
         >
@@ -326,37 +324,37 @@ export function SplitCurtain({
             src="/images/logos/cote-divoire.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute left-[10%] top-1/2 h-[80%] w-auto -translate-y-1/2 select-none object-contain opacity-[0.20]"
+            className="pointer-events-none absolute left-[10%] top-1/2 h-[80%] w-auto -translate-y-1/2 select-none object-contain opacity-[0.16]"
             loading="lazy"
             decoding="async"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex w-2 flex-col">
-            <div className="flex-1" style={{ backgroundColor: '#FF8A1F' }} />
-            <div className="flex-1" style={{ backgroundColor: '#F5F2EA' }} />
-            <div className="flex-1" style={{ backgroundColor: '#12B76A' }} />
-          </div>
-          <div aria-hidden="true" className="font-display outline-watermark absolute -bottom-8 start-8 text-[clamp(4rem,12vw,10rem)] italic">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2.5" style={{ backgroundColor: '#F77F00' }} />
+          <div
+            aria-hidden="true"
+            className="font-display pointer-events-none absolute -bottom-8 start-8 select-none text-[clamp(4rem,12vw,10rem)] font-extrabold uppercase leading-[0.88] tracking-tighter"
+            style={{ color: 'transparent', WebkitTextStroke: '1.5px rgba(244, 241, 234, 0.09)' }}
+          >
             Éléphants
           </div>
           <div className="relative z-10 max-w-sm space-y-4">
-            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#FF8A1F' }}>
+            <p className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-mono)]" style={{ color: '#F77F00' }}>
               <Flag className="h-3.5 w-3.5" strokeWidth={1.75} />
               Sélection · N°10
             </p>
-            <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl" style={{ color: '#F5F2EA' }}>
+            <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl" style={{ color: '#F4F1EA' }}>
               Côte d’Ivoire
             </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'rgba(245, 242, 234, 0.82)' }}>
-              Orange, blanc et vert. De la première cape aux grands soirs de CAN et de Coupe du monde.
+            <p className="text-sm leading-relaxed" style={{ color: '#D8E2DC' }}>
+              Vert émeraude et orange vif. De la première cape aux grands soirs de CAN et de Coupe du monde.
             </p>
-            <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#F7E7B4' }}>
+            <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums" style={{ color: '#FF9626' }}>
               {formatNumberOrPending(civMatches)} matchs · {formatNumberOrPending(civGoals)} buts
             </p>
             <div>
               <Link
                 href="/selection"
                 className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border pe-4 ps-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em]"
-                style={{ backgroundColor: '#FF8A1F', borderColor: 'rgba(255, 255, 255, 0.45)', color: '#07231C' }}
+                style={{ backgroundColor: '#F77F00', borderColor: '#F77F00', color: '#082E22' }}
               >
                 <span>Explorer la sélection</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -365,19 +363,15 @@ export function SplitCurtain({
           </div>
         </div>
 
-        {/* Fondu doux de jonction */}
+        {/* Séparateur vertical net (zéro brouillard) */}
         <div
           ref={seamRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 z-10 w-[160px] -translate-x-1/2"
-          style={{
-            left: '50%',
-            background:
-              'linear-gradient(90deg, rgba(7,35,28,0) 0%, rgba(10,12,18,0.48) 50%, rgba(10,11,16,0) 100%)',
-          }}
+          className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2"
+          style={{ left: '50%', backgroundColor: '#A67818' }}
         />
 
-        {/* Séparateur vertical + poignée glass 64 px + label Glisser */}
+        {/* Séparateur vertical + poignée nette 60 px + label Glisser */}
         <div
           ref={handleRef}
           role="slider"
@@ -393,31 +387,30 @@ export function SplitCurtain({
           style={{ left: '50%', touchAction: 'none' }}
         >
           <div
-            className="h-full w-px"
-            style={{
-              background:
-                'linear-gradient(180deg, transparent, #E0B865 20%, #F7E7B4 50%, #E0B865 80%, transparent)',
-            }}
+            className="h-full w-0.5"
+            style={{ backgroundColor: '#F77F00' }}
           />
-          <div className="absolute flex flex-col items-center gap-2.5">
+          <div className="absolute flex flex-col items-center gap-2">
             <span
-              className="pulse-gold glass-material inline-flex h-16 w-16 items-center justify-center rounded-full border transition-transform duration-150 active:scale-95"
+              className="inline-flex h-14 w-14 items-center justify-center rounded-full border-2 transition-transform duration-150 active:scale-95"
               style={{
-                borderColor: 'rgba(255, 255, 255, 0.28)',
-                color: '#F3D27A',
+                backgroundColor: '#082E22',
+                borderColor: '#F77F00',
+                color: '#F4F1EA',
                 boxShadow: 'var(--shadow-float)',
               }}
             >
               <span className="flex items-center gap-1">
-                <ArrowLeft className="nudge-left h-4 w-4" strokeWidth={1.75} />
-                <ArrowRight className="nudge-right h-4 w-4" strokeWidth={1.75} />
+                <ArrowLeft className="nudge-left h-4 w-4" strokeWidth={2} />
+                <ArrowRight className="nudge-right h-4 w-4" strokeWidth={2} />
               </span>
             </span>
             <span
-              className="glass-material rounded-full border px-3 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[var(--tracking-mono)]"
+              className="rounded-full border px-3 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[var(--tracking-mono)]"
               style={{
-                borderColor: 'rgba(245, 242, 234, 0.16)',
-                color: 'var(--text-primary)',
+                backgroundColor: '#F4F1EA',
+                borderColor: '#082E22',
+                color: '#082E22',
               }}
             >
               Glisser

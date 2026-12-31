@@ -23,28 +23,51 @@ export interface KitPalette {
 }
 
 export interface KitPageTheme {
+  /** Polarité visuelle du thème (claire papier ivoire ou sombre émeraude/nuit) */
+  mode: 'light' | 'dark';
   /** Fond principal de la page entière */
   bg: string;
-  /** Fond secondaire alterné (bandes éditoriales, footer) */
+  /** Fond secondaire alterné (bandes éditoriales, blocs de contraste) */
   bgAlt: string;
-  /** Surface des panneaux */
+  /** Surface des panneaux plats */
   surface: string;
   /** Surface des cartes surélevées */
   surfaceRaised: string;
+  /** Panneau latéral de contraste (derrière portrait / logo dans les cartes) */
+  panelAlt: string;
   /** Surface teintée accent (badges, hover) */
   surfaceTint: string;
   /** Couleur de bordure principale */
   border: string;
   /** Couleur de bordure accentuée */
   borderStrong: string;
-  /** Couleur d'accent principale (club / pays) */
+  /** Couleur d'accent principale lisible en texte */
   accent: string;
+  /** Couleur de remplissage d'accent pleine (boutons, panneaux) */
+  accentFill: string;
   /** Couleur d'accent secondaire */
   accentAlt: string;
-  /** Or commun de filet / lumière entre tous les thèmes */
+  /** Or / laiton éditorial lisible en texte */
   gold: string;
+  /** Remplissage doré / CTA primaire */
+  goldFill: string;
   /** Texte lisible sur un bouton accent */
   onAccent: string;
+  /** Texte lisible sur un bouton goldFill */
+  onGold: string;
+  /** Encres sémantiques adaptées à la polarité */
+  textPrimary: string;
+  textSecondary: string;
+  textMuted: string;
+  textFaint: string;
+  /** Surfaces de puces / contrôles neutres */
+  chipBg: string;
+  chipActiveBg: string;
+  chipActiveFg: string;
+  /** En-tête collant */
+  headerBg: string;
+  /** Contour du filigrane monumental */
+  watermarkStroke: string;
   /** Mot monumental en contour derrière l'image */
   watermark: string;
 }
@@ -106,17 +129,31 @@ export const KITS: readonly KitConfig[] = [
       shirtText: '#FFFFFF',
     },
     pageTheme: {
-      bg: '#07231C',
-      bgAlt: '#041711',
-      surface: '#0C3226',
-      surfaceRaised: '#114034',
-      surfaceTint: 'rgba(255, 138, 31, 0.16)',
-      border: 'rgba(245, 242, 234, 0.10)',
-      borderStrong: 'rgba(255, 138, 31, 0.45)',
-      accent: '#FF8A1F',
-      accentAlt: '#12B76A',
-      gold: '#E0B865',
-      onAccent: '#07231C',
+      mode: 'dark',
+      bg: '#082E22',
+      bgAlt: '#051F17',
+      surface: '#0B3B2B',
+      surfaceRaised: '#0E4533',
+      panelAlt: '#F77F00',
+      surfaceTint: 'rgba(247, 127, 0, 0.16)',
+      border: '#165842',
+      borderStrong: '#F77F00',
+      accent: '#F77F00',
+      accentFill: '#F77F00',
+      accentAlt: '#F4F1EA',
+      gold: '#FF9626',
+      goldFill: '#F77F00',
+      onAccent: '#082E22',
+      onGold: '#082E22',
+      textPrimary: '#F4F1EA',
+      textSecondary: '#D8E2DC',
+      textMuted: '#A9BFB4',
+      textFaint: '#88A697',
+      chipBg: 'rgba(244, 241, 234, 0.08)',
+      chipActiveBg: '#F77F00',
+      chipActiveFg: '#082E22',
+      headerBg: 'rgba(5, 31, 23, 0.94)',
+      watermarkStroke: 'rgba(244, 241, 234, 0.08)',
       watermark: 'Éléphants',
     },
     since: '2025-10-10',
@@ -145,17 +182,31 @@ export const KITS: readonly KitConfig[] = [
       shirtText: '#111113',
     },
     pageTheme: {
-      bg: '#0A0B10',
-      bgAlt: '#06070B',
-      surface: '#12141D',
-      surfaceRaised: '#1A1D29',
-      surfaceTint: 'rgba(242, 199, 92, 0.14)',
-      border: 'rgba(245, 242, 234, 0.10)',
-      borderStrong: 'rgba(242, 199, 92, 0.45)',
-      accent: '#F2C75C',
-      accentAlt: '#FFFFFF',
-      gold: '#E0B865',
-      onAccent: '#0A0B10',
+      mode: 'light',
+      bg: '#F4F1EA',
+      bgAlt: '#E7E1D3',
+      surface: '#EFEAE0',
+      surfaceRaised: '#FAF8F3',
+      panelAlt: '#E7E1D3',
+      surfaceTint: 'rgba(166, 120, 24, 0.12)',
+      border: '#DCD4C4',
+      borderStrong: '#A67818',
+      accent: '#8F6512',
+      accentFill: '#082E22',
+      accentAlt: '#082E22',
+      gold: '#8F6512',
+      goldFill: '#082E22',
+      onAccent: '#F4F1EA',
+      onGold: '#F4F1EA',
+      textPrimary: '#0B0D11',
+      textSecondary: '#2E2B25',
+      textMuted: '#595348',
+      textFaint: '#6F685B',
+      chipBg: 'rgba(11, 13, 17, 0.06)',
+      chipActiveBg: '#082E22',
+      chipActiveFg: '#F4F1EA',
+      headerBg: 'rgba(244, 241, 234, 0.94)',
+      watermarkStroke: 'rgba(11, 13, 17, 0.06)',
       watermark: 'Madrid',
     },
     since: '2026-08-06',
@@ -184,17 +235,31 @@ export const KITS: readonly KitConfig[] = [
       shirtText: '#DD0741',
     },
     pageTheme: {
-      bg: '#12090E',
-      bgAlt: '#0B0509',
-      surface: '#1D0E15',
-      surfaceRaised: '#2A141D',
-      surfaceTint: 'rgba(255, 61, 99, 0.16)',
-      border: 'rgba(245, 242, 234, 0.10)',
-      borderStrong: 'rgba(255, 61, 99, 0.45)',
-      accent: '#FF3D63',
-      accentAlt: '#FFFFFF',
-      gold: '#E0B865',
-      onAccent: '#FFFFFF',
+      mode: 'dark',
+      bg: '#051F17',
+      bgAlt: '#082E22',
+      surface: '#0B3628',
+      surfaceRaised: '#0E4231',
+      panelAlt: '#F77F00',
+      surfaceTint: 'rgba(247, 127, 0, 0.14)',
+      border: '#165842',
+      borderStrong: '#D6A83A',
+      accent: '#FF9626',
+      accentFill: '#F77F00',
+      accentAlt: '#F4F1EA',
+      gold: '#E6B84C',
+      goldFill: '#F77F00',
+      onAccent: '#082E22',
+      onGold: '#082E22',
+      textPrimary: '#F4F1EA',
+      textSecondary: '#D8E2DC',
+      textMuted: '#A9BFB4',
+      textFaint: '#88A697',
+      chipBg: 'rgba(244, 241, 234, 0.08)',
+      chipActiveBg: '#F4F1EA',
+      chipActiveFg: '#082E22',
+      headerBg: 'rgba(5, 31, 23, 0.94)',
+      watermarkStroke: 'rgba(244, 241, 234, 0.08)',
       watermark: 'Leipzig',
     },
     since: '2025-07-16',
@@ -223,17 +288,31 @@ export const KITS: readonly KitConfig[] = [
       shirtText: '#FFFFFF',
     },
     pageTheme: {
-      bg: '#07162B',
-      bgAlt: '#040E1D',
-      surface: '#0D2440',
-      surfaceRaised: '#133257',
-      surfaceTint: 'rgba(92, 176, 255, 0.16)',
-      border: 'rgba(245, 242, 234, 0.10)',
-      borderStrong: 'rgba(92, 176, 255, 0.45)',
-      accent: '#5CB0FF',
-      accentAlt: '#FFFFFF',
-      gold: '#E0B865',
-      onAccent: '#07162B',
+      mode: 'light',
+      bg: '#E7E1D3',
+      bgAlt: '#F4F1EA',
+      surface: '#F4F1EA',
+      surfaceRaised: '#FAF8F3',
+      panelAlt: '#082E22',
+      surfaceTint: 'rgba(8, 46, 34, 0.10)',
+      border: '#D5CCB9',
+      borderStrong: '#082E22',
+      accent: '#082E22',
+      accentFill: '#082E22',
+      accentAlt: '#8F6512',
+      gold: '#8F6512',
+      goldFill: '#082E22',
+      onAccent: '#F4F1EA',
+      onGold: '#F4F1EA',
+      textPrimary: '#0B0D11',
+      textSecondary: '#2E2B25',
+      textMuted: '#595348',
+      textFaint: '#6F685B',
+      chipBg: 'rgba(11, 13, 17, 0.06)',
+      chipActiveBg: '#082E22',
+      chipActiveFg: '#F4F1EA',
+      headerBg: 'rgba(231, 225, 211, 0.94)',
+      watermarkStroke: 'rgba(11, 13, 17, 0.06)',
       watermark: 'Leganés',
     },
     since: '2025-01-01',
@@ -263,17 +342,31 @@ export const NEUTRAL_KIT: KitConfig = {
     shirtText: '#111827',
   },
   pageTheme: {
-    bg: '#0A0C12',
-    bgAlt: '#06070B',
-    surface: '#131826',
-    surfaceRaised: '#1B2233',
-    surfaceTint: 'rgba(224, 184, 101, 0.14)',
-    border: 'rgba(245, 242, 234, 0.10)',
-    borderStrong: 'rgba(224, 184, 101, 0.40)',
-    accent: '#E0B865',
-    accentAlt: '#F5F2EA',
-    gold: '#E0B865',
-    onAccent: '#0A0C12',
+    mode: 'light',
+    bg: '#F4F1EA',
+    bgAlt: '#E7E1D3',
+    surface: '#EFEAE0',
+    surfaceRaised: '#FAF8F3',
+    panelAlt: '#E7E1D3',
+    surfaceTint: 'rgba(166, 120, 24, 0.12)',
+    border: '#DCD4C4',
+    borderStrong: '#A67818',
+    accent: '#8F6512',
+    accentFill: '#082E22',
+    accentAlt: '#082E22',
+    gold: '#8F6512',
+    goldFill: '#082E22',
+    onAccent: '#F4F1EA',
+    onGold: '#F4F1EA',
+    textPrimary: '#0B0D11',
+    textSecondary: '#2E2B25',
+    textMuted: '#595348',
+    textFaint: '#6F685B',
+    chipBg: 'rgba(11, 13, 17, 0.06)',
+    chipActiveBg: '#082E22',
+    chipActiveFg: '#F4F1EA',
+    headerBg: 'rgba(244, 241, 234, 0.94)',
+    watermarkStroke: 'rgba(11, 13, 17, 0.06)',
     watermark: 'Club',
   },
   since: '2025-01-01',

@@ -105,7 +105,7 @@ export function AtelierBlueprint3D({ milestones = [] }: { milestones?: CareerMil
     >
       <div
         aria-hidden="true"
-        className="font-display outline-watermark absolute -top-6 start-6 text-[clamp(4rem,13vw,11rem)] italic"
+        className="font-display outline-watermark absolute -top-6 start-6 text-[clamp(4rem,13vw,11rem)] font-extrabold uppercase tracking-tighter"
       >
         Parcours
       </div>
@@ -147,7 +147,7 @@ export function AtelierBlueprint3D({ milestones = [] }: { milestones?: CareerMil
                 {step.label} · {step.period}
               </p>
               <h3
-                className="font-display text-3xl font-medium italic leading-tight sm:text-4xl"
+                className="font-display text-3xl font-bold leading-tight sm:text-4xl"
                 style={{ color: 'var(--text-primary)' }}
               >
                 {step.title}
@@ -173,8 +173,8 @@ export function AtelierBlueprint3D({ milestones = [] }: { milestones?: CareerMil
                       style={{
                         backgroundColor:
                           i <= index
-                            ? 'var(--theme-gold)'
-                            : 'rgba(245, 242, 234, 0.16)',
+                            ? 'var(--theme-accent)'
+                            : 'var(--theme-border)',
                       }}
                     />
                   ))}

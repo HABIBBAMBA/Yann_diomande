@@ -11,26 +11,27 @@ export function SiteFooter({ lastSyncAt, dbError }: SiteFooterProps) {
     <footer
       className="relative overflow-hidden border-t"
       style={{
-        backgroundColor: 'var(--ink-950)',
-        borderColor: 'rgba(255, 255, 255, 0.07)',
-        color: 'var(--text-primary)',
+        backgroundColor: 'var(--footer-bg)',
+        borderColor: 'var(--footer-border)',
+        color: 'var(--footer-fg)',
       }}
     >
-      {/* Filet doré lumineux pulsant en haut du footer */}
-      <div
-        aria-hidden="true"
-        className="footer-rule-glow pointer-events-none h-px w-full"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 5%, var(--theme-gold) 50%, transparent 95%)',
-        }}
-      />
+      {/* Liseré orange / or net en tête de pied de page */}
+      <div aria-hidden="true" className="grid h-1 w-full grid-cols-3">
+        <div style={{ backgroundColor: '#F4F1EA' }} />
+        <div style={{ backgroundColor: '#F77F00' }} />
+        <div style={{ backgroundColor: '#A67818' }} />
+      </div>
 
       <div className="mx-auto max-w-[1320px] px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-16 lg:px-8 lg:pt-20">
         {/* Filigrane monumental */}
         <p
           aria-hidden="true"
-          className="font-display outline-watermark mb-8 whitespace-nowrap text-[clamp(2.15rem,10.5vw,8.5rem)] font-extrabold uppercase tracking-tighter sm:mb-12"
+          className="font-display mb-8 whitespace-nowrap text-[clamp(2.15rem,10.5vw,8.5rem)] font-extrabold uppercase leading-[0.88] tracking-tighter sm:mb-12"
+          style={{
+            color: 'transparent',
+            WebkitTextStroke: '1.5px rgba(244, 241, 234, 0.12)',
+          }}
         >
           Yann Diomandé
         </p>
@@ -39,46 +40,46 @@ export function SiteFooter({ lastSyncAt, dbError }: SiteFooterProps) {
         <div className="grid gap-8 md:grid-cols-3 md:gap-12">
           <div className="space-y-4 text-sm">
             <p
-              className="font-[family-name:var(--font-mono)] text-[0.7rem] font-medium uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--theme-gold)' }}
+              className="font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[var(--tracking-mono)]"
+              style={{ color: '#F77F00' }}
             >
               Navigation
             </p>
             <ul
               className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:gap-x-6"
-              style={{ color: 'var(--text-secondary)' }}
+              style={{ color: '#D8E2DC' }}
             >
-              <li><Link href="/" className="transition-colors hover:text-[var(--text-primary)]">Accueil</Link></li>
-              <li><Link href="/selection" className="transition-colors hover:text-[var(--text-primary)]">Côte d’Ivoire</Link></li>
-              <li><Link href="/club/real-madrid" className="transition-colors hover:text-[var(--text-primary)]">Real Madrid</Link></li>
-              <li><Link href="/club/rb-leipzig" className="transition-colors hover:text-[var(--text-primary)]">RB Leipzig</Link></li>
-              <li><Link href="/club/leganes" className="transition-colors hover:text-[var(--text-primary)]">CD Leganés</Link></li>
-              <li><Link href="/vestiaire" className="transition-colors hover:text-[var(--text-primary)]">Vestiaire</Link></li>
-              <li><Link href="/performances" className="transition-colors hover:text-[var(--text-primary)]">Performances</Link></li>
-              <li><Link href="/trophees" className="transition-colors hover:text-[var(--text-primary)]">Trophées</Link></li>
-              <li><Link href="/histoire" className="transition-colors hover:text-[var(--text-primary)]">Histoire</Link></li>
-              <li><Link href="/actualites" className="transition-colors hover:text-[var(--text-primary)]">Actualités</Link></li>
+              <li><Link href="/" className="transition-colors hover:text-[#F4F1EA]">Accueil</Link></li>
+              <li><Link href="/selection" className="transition-colors hover:text-[#F4F1EA]">Côte d’Ivoire</Link></li>
+              <li><Link href="/club/real-madrid" className="transition-colors hover:text-[#F4F1EA]">Real Madrid</Link></li>
+              <li><Link href="/club/rb-leipzig" className="transition-colors hover:text-[#F4F1EA]">RB Leipzig</Link></li>
+              <li><Link href="/club/leganes" className="transition-colors hover:text-[#F4F1EA]">CD Leganés</Link></li>
+              <li><Link href="/vestiaire" className="transition-colors hover:text-[#F4F1EA]">Vestiaire</Link></li>
+              <li><Link href="/performances" className="transition-colors hover:text-[#F4F1EA]">Performances</Link></li>
+              <li><Link href="/trophees" className="transition-colors hover:text-[#F4F1EA]">Trophées</Link></li>
+              <li><Link href="/histoire" className="transition-colors hover:text-[#F4F1EA]">Histoire</Link></li>
+              <li><Link href="/actualites" className="transition-colors hover:text-[#F4F1EA]">Actualités</Link></li>
             </ul>
           </div>
 
           <div className="space-y-4 text-sm tabular-nums">
             <p
-              className="font-[family-name:var(--font-mono)] text-[0.7rem] font-medium uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--theme-gold)' }}
+              className="font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[var(--tracking-mono)]"
+              style={{ color: '#E6B84C' }}
             >
               Suivi des données
             </p>
-            <p style={{ color: 'var(--text-secondary)' }}>
+            <p style={{ color: '#D8E2DC' }}>
               Dernière mise à jour :{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>
+              <strong style={{ color: '#F4F1EA' }}>
                 {lastSyncAt ? formatDateTimeFr(lastSyncAt) : 'En attente'}
               </strong>
             </p>
-            <p style={{ color: 'var(--text-muted)' }}>
+            <p style={{ color: 'var(--footer-muted)' }}>
               Fuseau de référence : Africa/Abidjan
             </p>
             {dbError && (
-              <p className="text-xs" style={{ color: 'var(--rating-orange)' }}>
+              <p className="text-xs" style={{ color: '#FF9A36' }}>
                 Mode dégradé : dernières données conservées
               </p>
             )}
@@ -86,20 +87,20 @@ export function SiteFooter({ lastSyncAt, dbError }: SiteFooterProps) {
 
           <div className="space-y-4 text-sm">
             <p
-              className="font-[family-name:var(--font-mono)] text-[0.7rem] font-medium uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--theme-gold)' }}
+              className="font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[var(--tracking-mono)]"
+              style={{ color: '#F4F1EA' }}
             >
               Crédits
             </p>
-            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <p className="leading-relaxed" style={{ color: '#D8E2DC' }}>
               Site de fan non officiel dédié à Yann Diomandé.
             </p>
             <p>
               <Link
                 href="/admin"
                 rel="nofollow"
-                className="font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-[0.14em] transition-colors hover:text-[var(--theme-gold)]"
-                style={{ color: 'var(--text-faint)' }}
+                className="font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-[0.14em] transition-colors hover:text-[#F77F00]"
+                style={{ color: 'var(--footer-faint)' }}
               >
                 Espace privé →
               </Link>
@@ -110,8 +111,8 @@ export function SiteFooter({ lastSyncAt, dbError }: SiteFooterProps) {
         <div
           className="mt-14 flex flex-col gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center sm:justify-between"
           style={{
-            borderColor: 'rgba(255, 255, 255, 0.07)',
-            color: 'var(--text-muted)',
+            borderColor: 'var(--footer-border)',
+            color: 'var(--footer-muted)',
           }}
         >
           <p>

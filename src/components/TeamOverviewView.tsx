@@ -80,8 +80,8 @@ export function TeamOverviewView({
           </p>
           <Link
             href={`/vestiaire?kit=${teamSlug}`}
-            className="text-xs font-medium hover:opacity-80"
-            style={{ color: kit.palette.secondary }}
+            className="text-xs font-semibold hover:opacity-80"
+            style={{ color: kit.pageTheme.accent }}
           >
             Ouvrir le vestiaire →
           </Link>
@@ -100,8 +100,8 @@ export function TeamOverviewView({
 
       {/* En-tête de l'équipe */}
       <section
-        className="surface-card relative overflow-hidden rounded-2xl border-b"
-        style={{ borderBottomColor: `color-mix(in srgb, ${kit.pageTheme.accent} 45%, transparent)` }}
+        className="surface-card relative overflow-hidden rounded-2xl border-b-2"
+        style={{ borderBottomColor: kit.pageTheme.accent }}
       >
         <div className="relative z-10 flex items-center justify-between gap-6 p-6 sm:p-8">
           <div className="min-w-0 space-y-3">
@@ -109,9 +109,9 @@ export function TeamOverviewView({
               <span
                 className="rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums"
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  borderColor: `color-mix(in srgb, ${kit.pageTheme.accent} 45%, transparent)`,
-                  color: kit.pageTheme.accent,
+                  backgroundColor: 'var(--theme-chip-bg)',
+                  borderColor: 'var(--theme-border-strong)',
+                  color: 'var(--theme-accent)',
                 }}
               >
                 {kit.shirtNumber !== null ? `N° ${kit.shirtNumber}` : 'API'}
@@ -119,7 +119,7 @@ export function TeamOverviewView({
               <span
                 className="rounded-full px-2.5 py-0.5 text-xs font-medium"
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                  backgroundColor: 'var(--theme-chip-bg)',
                   color: 'var(--text-secondary)',
                 }}
               >
@@ -275,7 +275,7 @@ export function TeamOverviewView({
                       <span
                         className="rounded-lg px-2.5 py-1 font-[family-name:var(--font-mono)] text-sm font-bold tabular-nums"
                         style={{
-                          backgroundColor: 'rgba(255, 255, 255, 0.09)',
+                          backgroundColor: 'var(--theme-chip-bg)',
                           color: 'var(--text-primary)',
                         }}
                       >
@@ -306,7 +306,7 @@ export function TeamOverviewView({
           {latestMatch?.summary_fr && (
             <p
               className="border-t pt-3 text-xs leading-relaxed"
-              style={{ borderColor: 'rgba(255, 255, 255, 0.06)', color: 'var(--text-muted)' }}
+              style={{ borderColor: 'var(--theme-border)', color: 'var(--text-muted)' }}
             >
               {latestMatch.summary_fr}
             </p>
@@ -340,8 +340,8 @@ export function TeamOverviewView({
                   <span
                     className="shrink-0 rounded-lg border px-2 py-0.5 font-[family-name:var(--font-mono)] text-[0.68rem] font-medium"
                     style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                      borderColor: 'rgba(255, 255, 255, 0.1)',
+                      backgroundColor: 'var(--theme-chip-bg)',
+                      borderColor: 'var(--theme-border)',
                       color: 'var(--text-secondary)',
                     }}
                   >
@@ -363,7 +363,7 @@ export function TeamOverviewView({
           {upcomingFixtures.length > 1 && (
             <ul
               className="space-y-2 border-t pt-3"
-              style={{ borderColor: 'rgba(255, 255, 255, 0.06)' }}
+              style={{ borderColor: 'var(--theme-border)' }}
             >
               {upcomingFixtures.slice(1, 4).map((fx) => (
                 <li
@@ -453,7 +453,7 @@ export function TeamOverviewView({
       {kit.type === 'club' && milestones.length > 0 && (
         <LazyJourneyGlobe
           milestones={milestones}
-          accentColor="#E0B865"
+          accentColor="#F77F00"
         />
       )}
 
@@ -463,7 +463,7 @@ export function TeamOverviewView({
           <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
             Moments clés
           </h2>
-          <ul className="surface-card divide-y divide-white/[0.06] overflow-hidden rounded-xl">
+          <ul className="surface-card divide-y divide-[var(--theme-border)] overflow-hidden rounded-xl">
             {highlights.map((m) => (
               <li
                 key={m.id}
@@ -481,7 +481,7 @@ export function TeamOverviewView({
                   <span
                     className="shrink-0 rounded-md px-2 py-0.5 font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums"
                     style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                      backgroundColor: 'var(--theme-chip-bg)',
                       color: 'var(--text-primary)',
                     }}
                   >
@@ -502,8 +502,8 @@ export function TeamOverviewView({
           </h2>
           <Link
             href={`/performances?team=${teamSlug}`}
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium whitespace-nowrap transition-opacity hover:opacity-80"
-            style={{ color: kit.palette.secondary }}
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-80"
+            style={{ color: kit.pageTheme.accent }}
           >
             <span>Tout voir</span>
             <ArrowRight className="h-3.5 w-3.5" />

@@ -24,11 +24,11 @@ interface GlobePoint {
 }
 
 const CITY_COLORS: Record<string, string> = {
-  abidjan: '#FF8A1F',
-  daytona: '#F5EFE2',
-  legan: '#5CB0FF',
-  leipzig: '#FF3D63',
-  madrid: '#E0B865',
+  abidjan: '#F77F00',
+  daytona: '#F4F1EA',
+  legan: '#0E6E4E',
+  leipzig: '#FF9626',
+  madrid: '#E6B84C',
 };
 
 function resolveCityColor(label: string): string {
@@ -698,7 +698,7 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
 
         <div
           className="flex flex-col justify-between gap-5 border-t p-6 sm:p-7 lg:col-span-2 lg:border-s lg:border-t-0"
-          style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}
+          style={{ borderColor: 'var(--theme-border)' }}
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
@@ -712,9 +712,9 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
                 <span
                   className="rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.62rem] font-semibold tabular-nums"
                   style={{
-                    borderColor: 'rgba(224, 184, 101, 0.32)',
-                    backgroundColor: 'rgba(224, 184, 101, 0.08)',
-                    color: accentColor,
+                    borderColor: 'var(--theme-border-strong)',
+                    backgroundColor: 'var(--theme-surface-tint)',
+                    color: 'var(--theme-accent)',
                   }}
                 >
                   {totalKm.toLocaleString('fr-FR')} km
@@ -725,15 +725,12 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
             {selected && (
               <div className="space-y-2.5">
                 <p
-                  className="inline-flex items-center gap-2 text-xs font-medium"
-                  style={{ color: selected.color }}
+                  className="inline-flex items-center gap-2 text-xs font-semibold"
+                  style={{ color: 'var(--theme-accent)' }}
                 >
                   <span
                     className="h-2 w-2 rounded-full"
-                    style={{
-                      backgroundColor: selected.color,
-                      boxShadow: `0 0 10px ${selected.color}`,
-                    }}
+                    style={{ backgroundColor: selected.color }}
                   />
                   <span>
                     {selected.dateLabel}
@@ -742,7 +739,7 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
                 </p>
 
                 <h3
-                  className="font-display text-3xl font-medium leading-tight sm:text-4xl"
+                  className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {selected.label}
@@ -758,7 +755,7 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
                 <dl
                   className="flex flex-wrap gap-x-5 gap-y-2 border-t pt-3 font-[family-name:var(--font-mono)] text-[0.66rem] tabular-nums"
                   style={{
-                    borderColor: 'rgba(255, 255, 255, 0.07)',
+                    borderColor: 'var(--theme-border)',
                     color: 'var(--text-muted)',
                   }}
                 >
@@ -775,7 +772,7 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
                       <dt className="uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>
                         Étape précédente
                       </dt>
-                      <dd className="mt-0.5 text-[0.72rem]" style={{ color: selected.color }}>
+                      <dd className="mt-0.5 text-[0.72rem] font-semibold" style={{ color: 'var(--theme-accent)' }}>
                         +{selected.legDistanceKm.toLocaleString('fr-FR')} km
                       </dd>
                     </div>
@@ -797,15 +794,19 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
                   className="press-scale inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200"
                   style={{
                     backgroundColor: active
-                      ? `color-mix(in srgb, ${p.color} 18%, transparent)`
-                      : 'rgba(255, 255, 255, 0.03)',
-                    borderColor: active ? p.color : 'rgba(255, 255, 255, 0.1)',
-                    color: active ? '#FFFBF2' : 'var(--text-secondary)',
+                      ? 'var(--theme-chip-active-bg)'
+                      : 'var(--theme-chip-bg)',
+                    borderColor: active
+                      ? 'var(--theme-chip-active-bg)'
+                      : 'var(--theme-border)',
+                    color: active
+                      ? 'var(--theme-chip-active-fg)'
+                      : 'var(--text-secondary)',
                   }}
                 >
                   <span
                     className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: p.color }}
+                    style={{ backgroundColor: active ? '#F77F00' : p.color }}
                   />
                   <span>{p.shortLabel}</span>
                 </button>

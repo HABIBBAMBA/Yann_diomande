@@ -4,11 +4,12 @@ import { KITS } from '@/config/kits.config';
 import { useKitTheme } from './KitThemeProvider';
 
 /**
- * Arrière-plan net et sobre par équipe (voile uniforme, zéro flou radial boueux).
+ * Arrière-plan discret et net par équipe, calibré selon la polarité (ivoire clair ou émeraude sombre).
  */
 export function ClubBackgroundLayer() {
-  const { activeSlug } = useKitTheme();
+  const { activeSlug, activeKit } = useKitTheme();
   const kitsWithBg = KITS.filter((k) => Boolean(k.backgroundUrl));
+  const isLight = activeKit.pageTheme.mode === 'light';
 
   return (
     <div
@@ -18,7 +19,7 @@ export function ClubBackgroundLayer() {
     >
       {kitsWithBg.map((kit) => {
         const isActive = kit.slug === activeSlug;
-        const targetOpacity = isActive ? (kit.slug === 'real-madrid' ? 0.16 : 0.22) : 0;
+        const targetOpacity = isActive ? (isLight ? 0.05 : 0.12) : 0;
 
         return (
           // eslint-disable-next-line @next/next/no-img-element
@@ -39,11 +40,13 @@ export function ClubBackgroundLayer() {
         );
       })}
 
-      {/* Voile uni léger pour un contraste net sans fondus artificiels */}
+      {/* Voile uniforme pour préserver la netteté papier ivoire ou émeraude profond */}
       <div
         className="absolute inset-0"
         style={{
-          backgroundColor: 'color-mix(in srgb, var(--theme-bg) 68%, transparent)',
+          backgroundColor: isLight
+            ? 'color-mix(in srgb, var(--theme-bg) 88%, transparent)'
+            : 'color-mix(in srgb, var(--theme-bg) 82%, transparent)',
         }}
       />
     </div>

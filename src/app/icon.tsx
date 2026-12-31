@@ -14,13 +14,13 @@ export default function Icon() {
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: '8px',
-          background: 'linear-gradient(145deg, #17120A 0%, #0A0B10 100%)',
-          border: '1.5px solid #E0B865',
-          color: '#FCE9B0',
-          fontSize: 15,
-          fontWeight: 700,
+          backgroundColor: '#082E22',
+          border: '2px solid #F77F00',
+          color: '#F4F1EA',
+          fontSize: 14,
+          fontWeight: 800,
           letterSpacing: '-0.04em',
-          fontFamily: 'Georgia, serif',
+          fontFamily: 'sans-serif',
         }}
       >
         YD

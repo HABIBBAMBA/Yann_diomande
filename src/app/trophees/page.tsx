@@ -12,23 +12,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Salle des Trophées',
   description:
-    'La Trophy Room lumineuse de Yann Diomandé : titres collectifs, récompenses individuelles et partenaires.',
+    'La Trophy Room de Yann Diomandé : titres collectifs, récompenses individuelles et partenaires.',
 };
-
-const GOLD_MOTES = [
-  { left: '8%', top: '12%', size: 3, dur: '7.5s', delay: '0s' },
-  { left: '16%', top: '28%', size: 2, dur: '9s', delay: '1.2s' },
-  { left: '24%', top: '9%', size: 4, dur: '8.2s', delay: '0.4s' },
-  { left: '34%', top: '22%', size: 2, dur: '6.8s', delay: '2.1s' },
-  { left: '44%', top: '14%', size: 3, dur: '8.6s', delay: '0.9s' },
-  { left: '53%', top: '8%', size: 2, dur: '7.2s', delay: '1.7s' },
-  { left: '62%', top: '19%', size: 4, dur: '9.4s', delay: '0.2s' },
-  { left: '72%', top: '11%', size: 3, dur: '7.9s', delay: '2.6s' },
-  { left: '81%', top: '25%', size: 2, dur: '8.5s', delay: '0.8s' },
-  { left: '90%', top: '15%', size: 3, dur: '6.9s', delay: '1.5s' },
-  { left: '12%', top: '52%', size: 2, dur: '8.8s', delay: '1.9s' },
-  { left: '88%', top: '48%', size: 3, dur: '9.1s', delay: '0.6s' },
-];
 
 export default async function TropheesPage() {
   const { honors, partnerships } = await loadSiteData();
@@ -41,56 +26,10 @@ export default async function TropheesPage() {
     <div
       className="relative min-h-[calc(100dvh-4rem)] overflow-x-clip"
       style={{
-        background:
-          'linear-gradient(180deg, #17120A 0%, #0E0B07 38%, #090705 100%)',
-        color: '#FFFBF2',
+        backgroundColor: '#082E22',
+        color: '#F4F1EA',
       }}
     >
-      {/* Voûte lumineuse champagne-or qui illumine toute la salle */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute inset-x-0 top-0 h-[760px]"
-          style={{
-            background:
-              'radial-gradient(ellipse 85% 65% at 50% -6%, rgba(255, 224, 138, 0.34) 0%, rgba(226, 178, 76, 0.14) 40%, transparent 74%)',
-          }}
-        />
-        <div
-          className="absolute -left-24 top-48 h-[480px] w-[420px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(255, 212, 112, 0.12) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="absolute -right-24 top-72 h-[520px] w-[460px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(255, 226, 148, 0.11) 0%, transparent 70%)',
-          }}
-        />
-
-        {/* Poussière d'or en suspension */}
-        {GOLD_MOTES.map((m, i) => (
-          <span
-            key={i}
-            className="gold-mote absolute rounded-full"
-            style={
-              {
-                left: m.left,
-                top: m.top,
-                width: `${m.size}px`,
-                height: `${m.size}px`,
-                backgroundColor: '#FFE8A3',
-                boxShadow: '0 0 10px 1px rgba(255, 222, 130, 0.7)',
-                '--mote-dur': m.dur,
-                '--mote-delay': m.delay,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-      </div>
-
       <div className="relative z-10 mx-auto max-w-[1320px] space-y-20 px-4 pb-24 pt-16 sm:px-6 sm:pt-24 lg:px-8">
         {/* 1. ENTRÉE MAJESTUEUSE DE LA SALLE DES TROPHÉES */}
         <header className="mx-auto max-w-3xl space-y-6 text-center">
@@ -98,9 +37,9 @@ export default async function TropheesPage() {
             <p
               className="inline-flex items-center gap-2 rounded-full border px-4 py-1 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.2em]"
               style={{
-                borderColor: 'rgba(255, 226, 148, 0.42)',
-                backgroundColor: 'rgba(255, 222, 130, 0.1)',
-                color: '#FCE9B0',
+                borderColor: '#F77F00',
+                backgroundColor: '#051F17',
+                color: '#F77F00',
               }}
             >
               <Sparkles className="h-3.5 w-3.5" />
@@ -110,67 +49,56 @@ export default async function TropheesPage() {
 
           <Reveal delayMs={60}>
             <h1
-              className="font-display font-medium leading-[0.98] tracking-[-0.025em]"
+              className="font-display font-extrabold leading-[0.96] tracking-[-0.035em]"
               style={{
-                fontSize: 'clamp(3rem, 7.2vw, 5.8rem)',
-                color: '#FFFBF2',
-                textShadow: '0 10px 44px rgba(242, 199, 92, 0.24)',
+                fontSize: 'clamp(3rem, 7.2vw, 5.6rem)',
+                color: '#F4F1EA',
               }}
             >
               La Salle{' '}
-              <span
-                className="italic"
-                style={{
-                  background:
-                    'linear-gradient(135deg, #FFF7DC 0%, #F2CC76 48%, #C8932E 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
-                des Trophées
-              </span>
+              <span style={{ color: '#F77F00' }}>des Trophées</span>
             </h1>
           </Reveal>
 
           <Reveal delayMs={120}>
             <p
               className="mx-auto max-w-2xl text-sm leading-relaxed sm:text-lg"
-              style={{ color: 'rgba(255, 245, 220, 0.78)' }}
+              style={{ color: '#D8E2DC' }}
             >
               Des États-Unis à Madrid, de la Bundesliga à l’Afrique : chaque coupe
-              exposée sous les projecteurs témoigne d’une ascension fulgurante.
+              exposée témoigne d’une ascension fulgurante.
             </p>
           </Reveal>
 
-          {/* Compteurs de collection (calculés depuis Supabase) */}
+          {/* Compteurs de collection en papier ivoire #F4F1EA */}
           <Reveal delayMs={180}>
             <dl
-              className="mx-auto grid max-w-xl grid-cols-3 divide-x rounded-2xl border backdrop-blur-md"
+              className="mx-auto grid max-w-xl grid-cols-3 divide-x rounded-2xl border"
               style={{
-                backgroundColor: 'rgba(255, 240, 200, 0.06)',
-                borderColor: 'rgba(242, 204, 118, 0.28)',
-                boxShadow: 'inset 0 1px 0 rgba(255, 244, 210, 0.2)',
+                backgroundColor: '#F4F1EA',
+                borderColor: '#DCD4C4',
+                color: '#0B0D11',
               }}
             >
               {[
-                { label: 'Total', value: honors.length },
-                { label: 'Individuels', value: individual.length },
-                { label: 'Collectif', value: collective.length },
+                { label: 'Total', value: honors.length, color: '#0B0D11' },
+                { label: 'Individuels', value: individual.length, color: '#8F6512' },
+                { label: 'Collectif', value: collective.length, color: '#082E22' },
               ].map((stat) => (
                 <div
                   key={stat.label}
                   className="px-3 py-4 sm:px-6"
-                  style={{ borderColor: 'rgba(242, 204, 118, 0.2)' }}
+                  style={{ borderColor: '#DCD4C4' }}
                 >
                   <dt
-                    className="font-display text-3xl font-semibold tabular-nums sm:text-4xl"
-                    style={{ color: '#FCE9B0' }}
+                    className="font-display text-3xl font-extrabold tabular-nums sm:text-4xl"
+                    style={{ color: stat.color }}
                   >
                     {stat.value}
                   </dt>
                   <dd
-                    className="mt-0.5 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em]"
-                    style={{ color: 'rgba(255, 245, 220, 0.65)' }}
+                    className="mt-0.5 font-[family-name:var(--font-mono)] text-[0.62rem] font-semibold uppercase tracking-[0.14em]"
+                    style={{ color: '#595348' }}
                   >
                     {stat.label}
                   </dd>
@@ -185,28 +113,29 @@ export default async function TropheesPage() {
           <TrophyShowcase3D honors={honors} />
         </section>
 
-        {/* 3. VITRINE I — TITRES COLLECTIFS */}
+        {/* 3. VITRINE I — TITRES COLLECTIFS (split ivoire / sable) */}
         <section className="space-y-8">
           <div className="flex flex-col items-center gap-2 text-center">
             <p
               className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
-              style={{ color: '#F2CC76' }}
+              style={{ color: '#E6B84C' }}
             >
               Vitrine I · {String(collective.length).padStart(2, '0')}
             </p>
             <h2
-              className="font-display text-3xl font-medium sm:text-5xl"
-              style={{ color: '#FFFBF2' }}
+              className="font-display text-3xl font-bold sm:text-5xl"
+              style={{ color: '#F4F1EA' }}
             >
               Titres{' '}
-              <span className="italic" style={{ color: '#FCE9B0' }}>
-                collectifs
-              </span>
+              <span style={{ color: '#E6B84C' }}>collectifs</span>
             </h2>
           </div>
 
           {collective.length === 0 ? (
-            <p className="rounded-2xl border border-white/10 p-6 text-center text-sm" style={{ color: 'rgba(255,245,220,0.65)' }}>
+            <p
+              className="rounded-2xl border p-6 text-center text-sm"
+              style={{ borderColor: '#165842', color: '#A9BFB4' }}
+            >
               Titres collectifs à venir.
             </p>
           ) : (
@@ -222,26 +151,17 @@ export default async function TropheesPage() {
                 return (
                   <Reveal key={h.id} delayMs={idx * 70}>
                     <li
-                      className="group relative flex flex-col items-center gap-6 overflow-hidden rounded-[var(--radius-xl)] border p-8 text-center sm:flex-row sm:p-10 sm:text-left"
+                      className="group grid overflow-hidden rounded-[var(--radius-xl)] border sm:grid-cols-5"
                       style={{
-                        borderColor: 'rgba(242, 204, 118, 0.36)',
-                        background:
-                          'linear-gradient(145deg, rgba(42, 32, 16, 0.72) 0%, rgba(16, 12, 8, 0.92) 100%)',
-                        boxShadow:
-                          '0 24px 64px -24px rgba(242, 199, 92, 0.28), inset 0 1px 0 rgba(255, 240, 196, 0.28)',
+                        borderColor: '#DCD4C4',
+                        backgroundColor: '#F4F1EA',
+                        color: '#0B0D11',
                       }}
                     >
-                      {/* Faisceau doré d'écrin */}
                       <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-12 left-1/2 h-64 w-80 -translate-x-1/2 sm:left-28 sm:translate-x-0"
-                        style={{
-                          background:
-                            'radial-gradient(ellipse at top, rgba(255, 224, 138, 0.28) 0%, transparent 72%)',
-                        }}
-                      />
-
-                      <div className="relative flex h-44 w-40 shrink-0 items-end justify-center sm:h-48 sm:w-44">
+                        className="flex h-48 items-end justify-center p-6 sm:col-span-2 sm:h-auto"
+                        style={{ backgroundColor: '#E7E1D3' }}
+                      >
                         {imgUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -249,30 +169,29 @@ export default async function TropheesPage() {
                             alt={h.title}
                             loading="lazy"
                             decoding="async"
-                            className="h-full w-auto max-w-full select-none object-contain drop-shadow-[0_18px_28px_rgba(242,199,92,0.28)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
+                            className="h-full max-h-44 w-auto max-w-full select-none object-contain drop-shadow-[0_14px_22px_rgba(11,13,17,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-105"
                           />
                         ) : (
-                          <Trophy className="h-20 w-20" strokeWidth={1.25} style={{ color: '#FCE9B0' }} />
+                          <Trophy className="h-20 w-20" strokeWidth={1.25} style={{ color: '#8F6512' }} />
                         )}
                       </div>
 
-                      <div className="relative z-10 space-y-2">
+                      <div className="flex flex-col justify-center space-y-2.5 p-7 sm:col-span-3 sm:p-10">
                         <span
-                          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
+                          className="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-0.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
                           style={{
-                            backgroundColor: 'rgba(242, 204, 118, 0.14)',
-                            borderColor: 'rgba(242, 204, 118, 0.36)',
-                            color: '#FCE9B0',
+                            backgroundColor: '#082E22',
+                            color: '#F4F1EA',
                           }}
                         >
                           <Trophy className="h-3 w-3" />
                           <span>{h.season_or_date}</span>
                         </span>
-                        <h3 className="font-display text-3xl font-medium leading-tight sm:text-4xl" style={{ color: '#FFFBF2' }}>
+                        <h3 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl" style={{ color: '#0B0D11' }}>
                           {h.title}
                         </h3>
                         {h.team_name && (
-                          <p className="text-sm" style={{ color: 'rgba(255, 245, 220, 0.72)' }}>
+                          <p className="text-sm font-medium" style={{ color: '#595348' }}>
                             {h.team_name}
                           </p>
                         )}
@@ -285,28 +204,29 @@ export default async function TropheesPage() {
           )}
         </section>
 
-        {/* 4. VITRINE II — DISTINCTIONS INDIVIDUELLES (vitrines de verre illuminées) */}
+        {/* 4. VITRINE II — DISTINCTIONS INDIVIDUELLES (ivoire vs orange/émeraude) */}
         <section className="space-y-8">
           <div className="flex flex-col items-center gap-2 text-center">
             <p
               className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
-              style={{ color: '#F2CC76' }}
+              style={{ color: '#F77F00' }}
             >
               Vitrine II · {String(individual.length).padStart(2, '0')}
             </p>
             <h2
-              className="font-display text-3xl font-medium sm:text-5xl"
-              style={{ color: '#FFFBF2' }}
+              className="font-display text-3xl font-bold sm:text-5xl"
+              style={{ color: '#F4F1EA' }}
             >
               Distinctions{' '}
-              <span className="italic" style={{ color: '#FCE9B0' }}>
-                individuelles
-              </span>
+              <span style={{ color: '#F77F00' }}>individuelles</span>
             </h2>
           </div>
 
           {individual.length === 0 ? (
-            <p className="rounded-2xl border border-white/10 p-6 text-center text-sm" style={{ color: 'rgba(255,245,220,0.65)' }}>
+            <p
+              className="rounded-2xl border p-6 text-center text-sm"
+              style={{ borderColor: '#165842', color: '#A9BFB4' }}
+            >
               Distinctions individuelles à venir.
             </p>
           ) : (
@@ -317,28 +237,20 @@ export default async function TropheesPage() {
                 return (
                   <Reveal key={h.id} delayMs={Math.min(idx * 55, 220)}>
                     <li
-                      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border p-6 text-center transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                      className="group flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border transition-transform duration-200 hover:-translate-y-1"
                       style={{
-                        borderColor: isNational
-                          ? 'rgba(255, 178, 72, 0.34)'
-                          : 'rgba(242, 204, 118, 0.24)',
-                        background:
-                          'linear-gradient(180deg, rgba(36, 28, 15, 0.64) 0%, rgba(15, 12, 8, 0.9) 100%)',
-                        boxShadow: 'inset 0 1px 0 rgba(255, 240, 198, 0.18)',
+                        borderColor: isNational ? '#D96F00' : '#DCD4C4',
+                        backgroundColor: isNational ? '#051F17' : '#F4F1EA',
+                        color: isNational ? '#F4F1EA' : '#0B0D11',
                       }}
                     >
-                      {/* Projecteur vertical dans chaque vitrine */}
+                      {/* Alcôve supérieure de couleur franche */}
                       <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-52"
+                        className="flex h-48 items-end justify-center pb-4 pt-6"
                         style={{
-                          background: isNational
-                            ? 'radial-gradient(ellipse 68% 95% at 50% 0%, rgba(255, 168, 56, 0.26) 0%, transparent 72%)'
-                            : 'radial-gradient(ellipse 68% 95% at 50% 0%, rgba(255, 228, 150, 0.24) 0%, transparent 72%)',
+                          backgroundColor: isNational ? '#F77F00' : '#E7E1D3',
                         }}
-                      />
-
-                      <div className="relative z-10 flex h-48 items-end justify-center pb-3 pt-4">
+                      >
                         {imgUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -346,39 +258,36 @@ export default async function TropheesPage() {
                             alt={h.title}
                             loading="lazy"
                             decoding="async"
-                            className="h-full w-auto max-w-full select-none object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.62)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
+                            className="h-full w-auto max-w-full select-none object-contain drop-shadow-[0_12px_20px_rgba(11,13,17,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105"
                           />
                         ) : (
-                          <Award className="h-16 w-16" strokeWidth={1.25} style={{ color: '#FCE9B0' }} />
+                          <Award
+                            className="h-16 w-16"
+                            strokeWidth={1.25}
+                            style={{ color: isNational ? '#082E22' : '#8F6512' }}
+                          />
                         )}
                       </div>
 
-                      {/* Fin socle doré */}
-                      <div
-                        aria-hidden="true"
-                        className="mx-auto mb-5 h-px w-2/3"
-                        style={{
-                          background:
-                            'linear-gradient(90deg, transparent 0%, rgba(255, 228, 150, 0.65) 50%, transparent 100%)',
-                        }}
-                      />
-
-                      <div className="relative z-10 space-y-1.5">
+                      <div className="space-y-1.5 p-6 text-center">
                         <p
                           className="font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
-                          style={{ color: isNational ? '#FFB24A' : '#F2CC76' }}
+                          style={{ color: isNational ? '#F77F00' : '#8F6512' }}
                         >
                           {h.season_or_date}
                           {isNational ? ' · Sélection' : ''}
                         </p>
                         <h3
-                          className="font-display text-2xl font-medium leading-snug"
-                          style={{ color: '#FFFBF2' }}
+                          className="font-display text-2xl font-bold leading-snug tracking-tight"
+                          style={{ color: isNational ? '#F4F1EA' : '#0B0D11' }}
                         >
                           {h.title}
                         </h3>
                         {h.team_name && (
-                          <p className="text-xs" style={{ color: 'rgba(255, 245, 220, 0.62)' }}>
+                          <p
+                            className="text-xs font-medium"
+                            style={{ color: isNational ? '#A9BFB4' : '#595348' }}
+                          >
                             {h.team_name}
                           </p>
                         )}
@@ -393,22 +302,20 @@ export default async function TropheesPage() {
 
         {/* 5. PARTENAIRES OFFICIELS */}
         {activePartners.length > 0 && (
-          <section className="space-y-8 border-t pt-16" style={{ borderColor: 'rgba(242, 204, 118, 0.18)' }}>
+          <section className="space-y-8 border-t pt-16" style={{ borderColor: '#165842' }}>
             <div className="flex flex-col items-center gap-2 text-center">
               <p
                 className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
-                style={{ color: '#F2CC76' }}
+                style={{ color: '#E6B84C' }}
               >
                 Partenaires & représentation
               </p>
               <h2
-                className="font-display text-3xl font-medium sm:text-4xl"
-                style={{ color: '#FFFBF2' }}
+                className="font-display text-3xl font-bold sm:text-4xl"
+                style={{ color: '#F4F1EA' }}
               >
                 Ils accompagnent{' '}
-                <span className="italic" style={{ color: '#FCE9B0' }}>
-                  l’ascension
-                </span>
+                <span style={{ color: '#E6B84C' }}>l’ascension</span>
               </h2>
             </div>
 
@@ -418,17 +325,17 @@ export default async function TropheesPage() {
                 return (
                   <Reveal key={p.id} delayMs={idx * 65}>
                     <article
-                      className="group flex h-full flex-col justify-between rounded-[var(--radius-xl)] border p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1"
+                      className="group flex h-full flex-col justify-between rounded-[var(--radius-xl)] border p-6 transition-transform duration-200 hover:-translate-y-1"
                       style={{
-                        borderColor: 'rgba(242, 204, 118, 0.22)',
-                        background:
-                          'linear-gradient(180deg, rgba(30, 24, 14, 0.56) 0%, rgba(14, 11, 7, 0.86) 100%)',
+                        borderColor: '#DCD4C4',
+                        backgroundColor: '#F4F1EA',
+                        color: '#0B0D11',
                       }}
                     >
                       <div className="space-y-4">
                         <p
-                          className="inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[0.62rem] font-medium uppercase tracking-[0.14em]"
-                          style={{ color: '#F2CC76' }}
+                          className="inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[0.62rem] font-semibold uppercase tracking-[0.14em]"
+                          style={{ color: '#8F6512' }}
                         >
                           <Handshake className="h-3.5 w-3.5" />
                           <span>{p.category ?? 'Partenaire'}</span>
@@ -439,8 +346,7 @@ export default async function TropheesPage() {
                             className="flex h-28 w-full items-center justify-center rounded-2xl border p-5 transition-transform duration-300 group-hover:scale-[1.02]"
                             style={{
                               backgroundColor: '#FFFFFF',
-                              borderColor: 'rgba(242, 204, 118, 0.42)',
-                              boxShadow: '0 14px 34px -14px rgba(242, 199, 92, 0.22)',
+                              borderColor: '#DCD4C4',
                             }}
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -453,26 +359,26 @@ export default async function TropheesPage() {
                             <h3 className="sr-only">{p.name}</h3>
                           </div>
                         ) : (
-                          <h3 className="font-display text-2xl font-medium" style={{ color: '#FFFBF2' }}>
+                          <h3 className="font-display text-2xl font-bold" style={{ color: '#0B0D11' }}>
                             {p.name}
                           </h3>
                         )}
 
                         {p.started_at && (
-                          <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: 'rgba(255,245,220,0.62)' }}>
+                          <p className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: '#595348' }}>
                             Depuis {formatDateFr(p.started_at)}
                           </p>
                         )}
                       </div>
 
                       {p.url && (
-                        <div className="mt-5 border-t pt-3.5" style={{ borderColor: 'rgba(242, 204, 118, 0.14)' }}>
+                        <div className="mt-5 border-t pt-3.5" style={{ borderColor: '#DCD4C4' }}>
                           <a
                             href={p.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.12em] hover:underline"
-                            style={{ color: '#FCE9B0' }}
+                            style={{ color: '#082E22' }}
                           >
                             <span>Site officiel</span>
                             <ExternalLink className="h-3 w-3" />

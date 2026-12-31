@@ -178,14 +178,14 @@ export function LuxuryHeroScene({
           <dl
             className="grid max-w-lg grid-cols-2 gap-y-4 border-y py-5 sm:grid-cols-4 sm:gap-y-0 sm:divide-x"
             style={{
-              borderColor: 'rgba(255, 255, 255, 0.08)',
+              borderColor: 'var(--theme-border)',
             }}
           >
             {keyStats.map((item) => (
               <div
                 key={item.label}
                 className="pr-4 sm:px-4 sm:first:pl-0"
-                style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}
+                style={{ borderColor: 'var(--theme-border)' }}
               >
                 <dd
                   className="font-[family-name:var(--font-mono)] font-bold leading-none tabular-nums"
@@ -231,19 +231,19 @@ export function LuxuryHeroScene({
                     className="inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-medium transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5"
                     style={{
                       backgroundColor: active
-                        ? item.pageTheme.accent
-                        : 'rgba(255, 255, 255, 0.04)',
+                        ? item.pageTheme.chipActiveBg
+                        : 'var(--theme-surface-card)',
                       borderColor: active
-                        ? item.pageTheme.accent
-                        : 'rgba(255, 255, 255, 0.14)',
-                      color: active ? item.pageTheme.onAccent : 'var(--text-secondary)',
+                        ? item.pageTheme.chipActiveBg
+                        : 'var(--theme-border)',
+                      color: active ? item.pageTheme.chipActiveFg : 'var(--text-secondary)',
                     }}
                   >
                     <span
                       className="h-2.5 w-2.5 rounded-full border"
                       style={{
-                        backgroundColor: item.pageTheme.accent,
-                        borderColor: active ? item.pageTheme.onAccent : 'rgba(255,255,255,0.6)',
+                        backgroundColor: item.pageTheme.panelAlt,
+                        borderColor: active ? item.pageTheme.chipActiveFg : 'var(--theme-border)',
                       }}
                     />
                     {item.teamName}
@@ -270,37 +270,49 @@ export function LuxuryHeroScene({
           </div>
         </div>
 
-        {/* Colonne droite : silhouette HD + cercle lumineux responsive + carte de note flottante */}
-        <div className="relative z-20 mx-auto w-full max-w-[320px] sm:max-w-[440px] lg:col-span-6 lg:max-w-[520px]">
+        {/* Colonne droite : silhouette HD + disque coloré éditorial + carte de note */}
+        <div
+          className="relative z-20 mx-auto w-full max-w-[340px] rounded-[var(--radius-xl)] border px-3 pt-4 sm:max-w-[450px] sm:px-5 lg:col-span-6 lg:max-w-[520px]"
+          style={{
+            backgroundColor: kit.pageTheme.panelAlt,
+            borderColor: 'var(--theme-border)',
+          }}
+        >
           {/* Anneau géométrique net (sans flou) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[12%] h-[min(320px,78vw)] w-[min(320px,78vw)] -translate-x-1/2 rounded-full sm:h-[400px] sm:w-[400px] lg:h-[420px] lg:w-[420px]"
+            className="pointer-events-none absolute left-1/2 top-[12%] h-[min(300px,74vw)] w-[min(300px,74vw)] -translate-x-1/2 rounded-full sm:h-[380px] sm:w-[380px] lg:h-[400px] lg:w-[400px]"
             style={{
-              border: `1.5px solid color-mix(in srgb, ${kit.pageTheme.accent} 32%, transparent)`,
+              border: `1.5px solid color-mix(in srgb, ${kit.pageTheme.mode === 'light' ? '#A67818' : '#F4F1EA'} 28%, transparent)`,
             }}
           />
 
           {/* Carte de note nette */}
           <div
-            className={`z-30 mb-4 inline-flex items-baseline gap-2.5 rounded-[var(--radius-md)] border px-4 py-3 lg:absolute lg:-right-2 lg:top-8 lg:mb-0 ${isGoldRating ? 'pulse-gold' : ''}`}
+            className={`z-30 mb-3 inline-flex items-baseline gap-2.5 rounded-[var(--radius-md)] border px-4 py-3 lg:absolute lg:-right-3 lg:top-6 lg:mb-0 ${isGoldRating ? 'pulse-gold' : ''}`}
             style={{
               backgroundColor: isLive
                 ? 'var(--rating-red-bg)'
                 : typeof latestRating === 'number'
                   ? ratingStyles.bg
-                  : '#141821',
+                  : 'var(--theme-surface-card)',
               borderColor: isLive
                 ? 'var(--rating-red-border)'
                 : typeof latestRating === 'number'
                   ? ratingStyles.border
-                  : 'rgba(247, 245, 240, 0.2)',
+                  : 'var(--theme-border)',
               boxShadow: 'var(--shadow-card)',
             }}
           >
             <span
               className="font-[family-name:var(--font-mono)] text-3xl font-bold leading-none tabular-nums sm:text-4xl"
-              style={{ color: ratingHex }}
+              style={{
+                color: isLive
+                  ? 'var(--rating-red)'
+                  : typeof latestRating === 'number'
+                    ? ratingHex
+                    : 'var(--text-primary)',
+              }}
             >
               {isLive
                 ? 'LIVE'
@@ -337,11 +349,11 @@ export function LuxuryHeroScene({
       >
         <div
           className="relative h-14 w-px overflow-hidden"
-          style={{ backgroundColor: 'rgba(245, 242, 234, 0.16)' }}
+          style={{ backgroundColor: 'var(--theme-border)' }}
         >
           <span
             className="scroll-dot absolute left-1/2 top-0 h-2.5 w-1 -translate-x-1/2 rounded-full"
-            style={{ backgroundColor: 'var(--theme-gold)' }}
+            style={{ backgroundColor: 'var(--theme-accent)' }}
           />
         </div>
       </div>

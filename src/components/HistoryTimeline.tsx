@@ -74,8 +74,8 @@ function resolveMilestoneVisual(m: CareerMilestoneRow): {
 } {
   if (m.scope === 'origin') {
     return {
-      accent: '#F5EFE2',
-      soft: 'rgba(245, 239, 226, 0.14)',
+      accent: '#082E22',
+      soft: '#E7E1D3',
       logoUrl: null,
       badge: 'Origines',
     };
@@ -83,8 +83,8 @@ function resolveMilestoneVisual(m: CareerMilestoneRow): {
   if (m.scope === 'national') {
     const civ = getKitBySlug('cote-divoire');
     return {
-      accent: '#FF8A1F',
-      soft: 'rgba(255, 138, 31, 0.18)',
+      accent: '#F77F00',
+      soft: 'rgba(247, 127, 0, 0.16)',
       logoUrl: civ.logoUrl,
       badge: 'Côte d’Ivoire',
     };
@@ -93,8 +93,8 @@ function resolveMilestoneVisual(m: CareerMilestoneRow): {
   if (lower.includes('legan')) {
     const leg = getKitBySlug('leganes');
     return {
-      accent: '#5CB0FF',
-      soft: 'rgba(92, 176, 255, 0.16)',
+      accent: '#082E22',
+      soft: 'rgba(8, 46, 34, 0.12)',
       logoUrl: leg.logoUrl,
       badge: 'Leganés',
     };
@@ -102,16 +102,16 @@ function resolveMilestoneVisual(m: CareerMilestoneRow): {
   if (lower.includes('leipzig') || lower.includes('francfort')) {
     const rbl = getKitBySlug('rb-leipzig');
     return {
-      accent: '#FF3D63',
-      soft: 'rgba(255, 61, 99, 0.16)',
+      accent: '#D96F00',
+      soft: 'rgba(247, 127, 0, 0.14)',
       logoUrl: rbl.logoUrl,
       badge: 'RB Leipzig',
     };
   }
   const rma = getKitBySlug('real-madrid');
   return {
-    accent: '#E0B865',
-    soft: 'rgba(224, 184, 101, 0.16)',
+    accent: '#8F6512',
+    soft: 'rgba(166, 120, 24, 0.16)',
     logoUrl: rma.logoUrl,
     badge: 'Real Madrid',
   };
@@ -156,8 +156,8 @@ export function HistoryTimeline({
         period: 'Depuis 2006 · Cap 2025',
         slug: 'cote-divoire',
         filterScope: 'national',
-        accent: '#FF8A1F',
-        accentSoft: 'rgba(255, 138, 31, 0.22)',
+        accent: '#F77F00',
+        accentSoft: 'rgba(247, 127, 0, 0.2)',
         imageUrl: civKit.imageUrl,
         backgroundUrl: civKit.backgroundUrl ?? null,
         logoUrl: civKit.logoUrl,
@@ -171,8 +171,8 @@ export function HistoryTimeline({
         period: '2025',
         slug: 'leganes',
         filterScope: 'club',
-        accent: '#5CB0FF',
-        accentSoft: 'rgba(92, 176, 255, 0.22)',
+        accent: '#082E22',
+        accentSoft: 'rgba(8, 46, 34, 0.18)',
         imageUrl: legKit.imageUrl,
         backgroundUrl: legKit.backgroundUrl ?? null,
         logoUrl: legKit.logoUrl,
@@ -186,8 +186,8 @@ export function HistoryTimeline({
         period: '2025 – 2026',
         slug: 'rb-leipzig',
         filterScope: 'club',
-        accent: '#FF3D63',
-        accentSoft: 'rgba(255, 61, 99, 0.22)',
+        accent: '#F77F00',
+        accentSoft: 'rgba(247, 127, 0, 0.2)',
         imageUrl: rblKit.imageUrl,
         backgroundUrl: rblKit.backgroundUrl ?? null,
         logoUrl: rblKit.logoUrl,
@@ -201,8 +201,8 @@ export function HistoryTimeline({
         period: 'Depuis août 2026',
         slug: 'real-madrid',
         filterScope: 'club',
-        accent: '#E0B865',
-        accentSoft: 'rgba(224, 184, 101, 0.24)',
+        accent: '#8F6512',
+        accentSoft: 'rgba(166, 120, 24, 0.22)',
         imageUrl: rmaKit.imageUrl,
         backgroundUrl: rmaKit.backgroundUrl ?? null,
         logoUrl: rmaKit.logoUrl,
@@ -283,50 +283,26 @@ export function HistoryTimeline({
 
   return (
     <div className="w-full">
-      {/* 1. OUVERTURE CINÉMATOGRAPHIQUE */}
+      {/* 1. OUVERTURE ÉDITORIALE (palette ivoire / émeraude / orange / or) */}
       <section
         className="relative overflow-hidden border-b"
         style={{
-          borderColor: 'rgba(255, 255, 255, 0.08)',
-          minHeight: 'min(84dvh, 760px)',
+          backgroundColor: '#082E22',
+          borderColor: '#165842',
+          color: '#F4F1EA',
+          minHeight: 'min(80dvh, 720px)',
         }}
       >
-        {/* Fond photographique très subtil teinté or & nuit */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {rmaKit.backgroundUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={rmaKit.backgroundUrl}
-              alt=""
-              className="h-full w-full object-cover object-center opacity-[0.22]"
-            />
-          )}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(6,7,11,0.72) 0%, rgba(10,11,16,0.58) 45%, rgba(10,11,16,0.96) 100%)',
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 60% 55% at 78% 46%, rgba(224,184,101,0.16), transparent 72%)',
-            }}
-          />
-        </div>
-
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-10 px-4 pb-16 pt-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-20 lg:pt-24">
           {/* Colonne narration */}
           <div className="space-y-6 lg:col-span-7">
             <Reveal>
               <p
-                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-[family-name:var(--font-mono)] text-[0.66rem] font-medium uppercase tracking-[0.16em]"
+                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-[family-name:var(--font-mono)] text-[0.66rem] font-semibold uppercase tracking-[0.16em]"
                 style={{
-                  borderColor: 'rgba(224, 184, 101, 0.35)',
-                  backgroundColor: 'rgba(224, 184, 101, 0.08)',
-                  color: 'var(--theme-gold)',
+                  borderColor: '#F77F00',
+                  backgroundColor: '#051F17',
+                  color: '#F77F00',
                 }}
               >
                 <span>{birthPlace}</span>
@@ -337,14 +313,14 @@ export function HistoryTimeline({
 
             <Reveal delayMs={60}>
               <h1
-                className="font-display font-medium leading-[1.01] tracking-[-0.025em]"
+                className="font-display font-extrabold leading-[0.98] tracking-[-0.03em]"
                 style={{
                   fontSize: 'clamp(2.65rem, 6.2vw, 5.2rem)',
-                  color: 'var(--text-primary)',
+                  color: '#F4F1EA',
                 }}
               >
                 De la terre d’Abidjan{' '}
-                <span className="text-grad-gold italic">
+                <span style={{ color: '#F77F00' }}>
                   aux nuits du Bernabéu.
                 </span>
               </h1>
@@ -353,7 +329,7 @@ export function HistoryTimeline({
             <Reveal delayMs={120}>
               <p
                 className="max-w-xl text-base leading-relaxed sm:text-lg"
-                style={{ color: 'var(--text-secondary)' }}
+                style={{ color: '#D8E2DC' }}
               >
                 Parti à 15 ans loin de chez lui pour poursuivre son rêve en Floride,
                 révélé en Espagne puis en Allemagne, international ivoirien avant
@@ -368,8 +344,8 @@ export function HistoryTimeline({
                   onClick={() => scrollToSection(timelineSectionRef)}
                   className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-90"
                   style={{
-                    backgroundColor: 'var(--theme-gold)',
-                    color: '#0A0B10',
+                    backgroundColor: '#F77F00',
+                    color: '#082E22',
                   }}
                 >
                   <span>Lire le récit</span>
@@ -378,51 +354,42 @@ export function HistoryTimeline({
                 <button
                   type="button"
                   onClick={() => scrollToSection(globeSectionRef)}
-                  className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-xs font-medium uppercase tracking-[0.12em] backdrop-blur-md transition-[background-color,border-color] hover:bg-white/[0.08]"
+                  className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-[#0E4533]"
                   style={{
-                    borderColor: 'rgba(255, 255, 255, 0.16)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    color: 'var(--text-primary)',
+                    borderColor: '#165842',
+                    backgroundColor: '#051F17',
+                    color: '#F4F1EA',
                   }}
                 >
-                  <Compass className="h-3.5 w-3.5" style={{ color: 'var(--theme-gold)' }} />
+                  <Compass className="h-3.5 w-3.5" style={{ color: '#E6B84C' }} />
                   <span>Explorer le trajet</span>
                 </button>
               </div>
             </Reveal>
           </div>
 
-          {/* Double silhouette émotionnelle : les origines & l'accomplissement */}
-          <div className="relative mx-auto flex h-[320px] w-full max-w-[460px] items-end justify-center sm:h-[420px] lg:col-span-5 lg:h-[470px]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 bottom-6 top-10 rounded-full border"
-              style={{ borderColor: 'rgba(224, 184, 101, 0.22)' }}
-            />
-            {civKit.imageUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={civKit.imageUrl}
-                alt="Yann Diomandé sous le maillot de la Côte d’Ivoire"
-                className="pointer-events-none absolute bottom-0 left-0 h-[82%] w-auto select-none object-contain object-bottom opacity-80 sm:left-2"
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
-                }}
-              />
-            )}
-            {rmaKit.imageUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={rmaKit.imageUrl}
-                alt="Yann Diomandé sous le maillot du Real Madrid"
-                className="relative z-10 h-[96%] w-auto translate-x-6 select-none object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] sm:translate-x-10"
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
-                }}
-              />
-            )}
+          {/* Double silhouette sur panneaux bicolores (orange / sable) */}
+          <div className="relative mx-auto grid h-[320px] w-full max-w-[460px] grid-cols-2 overflow-hidden rounded-[var(--radius-xl)] border sm:h-[400px] lg:col-span-5 lg:h-[440px]" style={{ borderColor: '#165842' }}>
+            <div className="relative flex items-end justify-center overflow-hidden pt-4" style={{ backgroundColor: '#F77F00' }}>
+              {civKit.imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={civKit.imageUrl}
+                  alt="Yann Diomandé sous le maillot de la Côte d’Ivoire"
+                  className="h-[94%] w-auto select-none object-contain object-bottom"
+                />
+              )}
+            </div>
+            <div className="relative flex items-end justify-center overflow-hidden pt-4" style={{ backgroundColor: '#E7E1D3' }}>
+              {rmaKit.imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={rmaKit.imageUrl}
+                  alt="Yann Diomandé sous le maillot du Real Madrid"
+                  className="h-[94%] w-auto select-none object-contain object-bottom"
+                />
+              )}
+            </div>
           </div>
         </div>
 
@@ -430,19 +397,17 @@ export function HistoryTimeline({
         <div
           className="relative z-10 border-t"
           style={{
-            borderColor: 'rgba(255, 255, 255, 0.08)',
-            backgroundColor: 'rgba(6, 7, 11, 0.56)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
+            borderColor: '#165842',
+            backgroundColor: '#051F17',
           }}
         >
-          <dl className="mx-auto grid max-w-[1320px] grid-cols-2 divide-x divide-y divide-white/[0.06] sm:grid-cols-4 sm:divide-y-0">
+          <dl className="mx-auto grid max-w-[1320px] grid-cols-2 divide-x divide-y divide-[#165842] sm:grid-cols-4 sm:divide-y-0">
             {ageFacts.map((fact) => (
               <div key={fact.label} className="px-4 py-5 sm:px-6">
-                <dt className="font-display text-2xl font-semibold tabular-nums sm:text-3xl" style={{ color: 'var(--theme-gold)' }}>
+                <dt className="font-display text-2xl font-extrabold tabular-nums sm:text-3xl" style={{ color: '#F77F00' }}>
                   {fact.value}
                 </dt>
-                <dd className="mt-1 text-xs leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                <dd className="mt-1 text-xs leading-snug" style={{ color: '#D8E2DC' }}>
                   {fact.label}
                 </dd>
               </div>
@@ -479,54 +444,39 @@ export function HistoryTimeline({
             {acts.map((act) => {
               const stats = actStats[act.slug];
               const isSelected = selectedActId === act.id;
+              const isDarkAct = act.id === 'civ' || act.id === 'rbl';
+              const actCardBg = isDarkAct ? '#082E22' : '#F4F1EA';
+              const actPanelBg =
+                act.id === 'civ'
+                  ? '#F77F00'
+                  : act.id === 'rbl'
+                    ? '#F77F00'
+                    : act.id === 'leg'
+                      ? '#082E22'
+                      : '#E7E1D3';
+              const actFg = isDarkAct ? '#F4F1EA' : '#0B0D11';
+              const actMuted = isDarkAct ? '#A9BFB4' : '#595348';
+              const actAccent = isDarkAct ? '#F77F00' : '#8F6512';
               return (
                 <button
                   key={act.id}
                   type="button"
                   onClick={() => handleSelectAct(act)}
-                  className="press-scale group relative flex h-[320px] w-[78vw] max-w-[300px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border p-5 text-left transition-[transform,border-color,opacity] duration-300 hover:-translate-y-1 sm:w-auto sm:max-w-none"
+                  className="press-scale group relative flex h-[320px] w-[78vw] max-w-[300px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border text-left transition-[transform,border-color] duration-200 hover:-translate-y-1 sm:w-auto sm:max-w-none"
                   style={{
-                    borderColor: isSelected ? act.accent : 'rgba(255, 255, 255, 0.1)',
-                    backgroundColor: '#0E1017',
-                    boxShadow: isSelected
-                      ? `0 18px 44px -18px ${act.accentSoft}`
-                      : 'none',
+                    borderColor: isSelected ? actAccent : isDarkAct ? '#165842' : '#DCD4C4',
+                    backgroundColor: actCardBg,
+                    color: actFg,
                   }}
                 >
-                  {/* Fond photo d'époque */}
-                  {act.backgroundUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={act.backgroundUrl}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  )}
+                  {/* Moitié supérieure photo sur aplat signature */}
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background: `linear-gradient(180deg, rgba(10,11,16,0.52) 0%, rgba(10,11,16,0.34) 40%, rgba(10,11,16,0.94) 94%)`,
-                    }}
-                  />
-
-                  {/* Silhouette joueur */}
-                  {act.imageUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={act.imageUrl}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 right-1 h-[78%] w-auto select-none object-contain object-bottom opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                  )}
-
-                  {/* En-tête de l'acte */}
-                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    className="relative flex h-[54%] w-full items-end justify-center overflow-hidden pt-3"
+                    style={{ backgroundColor: actPanelBg }}
+                  >
                     <span
-                      className="font-display text-3xl font-light italic leading-none"
-                      style={{ color: act.accent }}
+                      className="font-display absolute left-4 top-3 text-3xl font-extrabold leading-none"
+                      style={{ color: act.id === 'leg' ? '#F4F1EA' : '#082E22', opacity: 0.7 }}
                     >
                       {act.numeral}
                     </span>
@@ -536,33 +486,38 @@ export function HistoryTimeline({
                         src={act.logoUrl}
                         alt=""
                         aria-hidden="true"
-                        className="h-7 w-7 object-contain opacity-90"
+                        className="absolute right-4 top-3 h-7 w-7 object-contain opacity-90"
+                      />
+                    )}
+                    {act.imageUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={act.imageUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="relative z-10 h-[94%] w-auto select-none object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     )}
                   </div>
 
                   {/* Pied de l'acte */}
-                  <div className="relative z-10 space-y-1">
-                    <p
-                      className="font-[family-name:var(--font-mono)] text-[0.6rem] font-medium uppercase tracking-[0.14em]"
-                      style={{ color: act.accent }}
-                    >
-                      {act.eyebrow}
-                    </p>
-                    <h3
-                      className="font-display text-2xl font-semibold leading-tight"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {act.title}
-                    </h3>
-                    <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      {act.period}
-                    </p>
-                    {stats && (stats.matches !== null || stats.goals !== null) && (
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div className="space-y-0.5">
                       <p
-                        className="pt-1 font-[family-name:var(--font-mono)] text-[0.68rem] tabular-nums"
-                        style={{ color: 'var(--text-primary)' }}
+                        className="font-[family-name:var(--font-mono)] text-[0.6rem] font-semibold uppercase tracking-[0.14em]"
+                        style={{ color: actAccent }}
                       >
+                        {act.eyebrow}
+                      </p>
+                      <h3 className="font-display text-2xl font-bold leading-tight tracking-tight">
+                        {act.title}
+                      </h3>
+                      <p className="text-xs" style={{ color: actMuted }}>
+                        {act.period}
+                      </p>
+                    </div>
+                    {stats && (stats.matches !== null || stats.goals !== null) && (
+                      <p className="pt-2 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold tabular-nums" style={{ color: actFg }}>
                         {stats.matches !== null ? `${stats.matches} matchs` : ''}
                         {stats.matches !== null && stats.goals !== null ? ' · ' : ''}
                         {stats.goals !== null ? `${stats.goals} buts` : ''}
@@ -592,7 +547,7 @@ export function HistoryTimeline({
             </h2>
           </div>
 
-          <LazyJourneyGlobe milestones={milestones} accentColor="#E0B865" />
+          <LazyJourneyGlobe milestones={milestones} accentColor="#F77F00" />
         </section>
 
         {/* 4. FRISE CHRONOLOGIQUE IMMERSIVE */}
@@ -619,8 +574,8 @@ export function HistoryTimeline({
               aria-label="Filtrer la frise chronologique"
               className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                borderColor: 'rgba(255, 255, 255, 0.08)',
+                backgroundColor: 'var(--theme-surface)',
+                borderColor: 'var(--theme-border)',
               }}
             >
               {FILTERS.map((f) => {
@@ -635,17 +590,14 @@ export function HistoryTimeline({
                       setScope(f.id);
                       setSelectedActId(null);
                     }}
-                    className="press-scale inline-flex min-h-10 shrink-0 items-center rounded-xl px-4 text-xs font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200 sm:text-sm"
+                    className="press-scale inline-flex min-h-10 shrink-0 items-center rounded-xl px-4 text-xs font-medium whitespace-nowrap transition-[background-color,color] duration-200 sm:text-sm"
                     style={{
                       backgroundColor: active
-                        ? 'rgba(255, 255, 255, 0.12)'
+                        ? 'var(--theme-chip-active-bg)'
                         : 'transparent',
                       color: active
-                        ? 'var(--text-primary)'
+                        ? 'var(--theme-chip-active-fg)'
                         : 'var(--text-secondary)',
-                      boxShadow: active
-                        ? 'inset 0 1px 0 rgba(255, 255, 255, 0.14)'
-                        : 'none',
                     }}
                   >
                     {f.label}
@@ -668,17 +620,16 @@ export function HistoryTimeline({
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 left-3 w-px lg:left-1/2 lg:-translate-x-1/2"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.09)' }}
+                style={{ backgroundColor: 'var(--theme-border)' }}
               />
-              {/* Ligne dorée progressive (scaleY = composite-only) */}
+              {/* Ligne progressive (scaleY = composite-only) */}
               <div
                 ref={progressLineRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-3 w-px origin-top lg:left-1/2 lg:-translate-x-1/2"
+                className="pointer-events-none absolute inset-y-0 left-3 w-0.5 origin-top lg:left-1/2 lg:-translate-x-1/2"
                 style={{
                   transform: 'scaleY(0.15)',
-                  background:
-                    'linear-gradient(180deg, rgba(255,138,31,0.9) 0%, var(--gold-500) 55%, var(--gold-300) 100%)',
+                  backgroundColor: '#F77F00',
                 }}
               />
 
@@ -711,8 +662,8 @@ export function HistoryTimeline({
                             className="surface-card relative overflow-hidden rounded-[var(--radius-xl)] p-5 sm:p-7"
                             style={{
                               borderColor: isMajor
-                                ? `color-mix(in srgb, ${vis.accent} 38%, rgba(255,255,255,0.08))`
-                                : 'rgba(255, 255, 255, 0.08)',
+                                ? `color-mix(in srgb, ${vis.accent} 45%, var(--theme-border))`
+                                : 'var(--theme-border)',
                               boxShadow: isMajor
                                 ? `inset 3px 0 0 ${vis.accent}`
                                 : undefined,
@@ -810,40 +761,38 @@ export function HistoryTimeline({
         </section>
 
         {/* 5. ÉPILOGUE ÉMOTIONNEL */}
-        <section className="surface-card relative overflow-hidden rounded-[var(--radius-xl)] px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 60% 70% at 50% 0%, rgba(224,184,101,0.16), transparent 70%)',
-            }}
-          />
-
+        <section
+          className="relative overflow-hidden rounded-[var(--radius-xl)] border px-6 py-12 text-center sm:px-12 sm:py-16"
+          style={{
+            backgroundColor: '#082E22',
+            borderColor: '#165842',
+            color: '#F4F1EA',
+          }}
+        >
           <div className="relative z-10 mx-auto max-w-2xl space-y-6">
             <p
-              className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.18em]"
-              style={{ color: 'var(--theme-gold)' }}
+              className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: '#F77F00' }}
             >
               La suite s’écrit maintenant
             </p>
             <h2
-              className="font-display text-3xl font-medium leading-tight sm:text-5xl"
-              style={{ color: 'var(--text-primary)' }}
+              className="font-display text-3xl font-bold leading-tight sm:text-5xl"
+              style={{ color: '#F4F1EA' }}
             >
               {currentAge !== null ? (
                 <>
                   À {currentAge} ans, son histoire{' '}
-                  <span className="text-grad-gold italic">ne fait que commencer.</span>
+                  <span style={{ color: '#F77F00' }}>ne fait que commencer.</span>
                 </>
               ) : (
                 <>
                   Son histoire{' '}
-                  <span className="text-grad-gold italic">ne fait que commencer.</span>
+                  <span style={{ color: '#F77F00' }}>ne fait que commencer.</span>
                 </>
               )}
             </h2>
-            <p className="text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-sm leading-relaxed sm:text-base" style={{ color: '#D8E2DC' }}>
               Sous le maillot blanc du Real Madrid et l’orange des Éléphants,
               chaque match ajoute une nouvelle page à un parcours déjà hors norme.
             </p>
@@ -853,8 +802,8 @@ export function HistoryTimeline({
                 href="/trophees"
                 className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-90"
                 style={{
-                  backgroundColor: 'var(--theme-gold)',
-                  color: '#0A0B10',
+                  backgroundColor: '#F77F00',
+                  color: '#082E22',
                 }}
               >
                 <span>Découvrir son palmarès</span>
@@ -862,10 +811,10 @@ export function HistoryTimeline({
               </Link>
               <Link
                 href="/performances"
-                className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border px-6 text-xs font-medium uppercase tracking-[0.12em] transition-[background-color,border-color] hover:bg-white/[0.08]"
+                className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border px-6 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-[#0E4533]"
                 style={{
-                  borderColor: 'rgba(255, 255, 255, 0.16)',
-                  color: 'var(--text-primary)',
+                  borderColor: '#165842',
+                  color: '#F4F1EA',
                 }}
               >
                 <span>Explorer ses performances</span>

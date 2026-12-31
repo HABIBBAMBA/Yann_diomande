@@ -5,6 +5,7 @@ import { ClubBackgroundLayer } from '@/components/ClubBackgroundLayer';
 import { KitThemeProvider } from '@/components/KitThemeProvider';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { getKitBySlug } from '@/config/kits.config';
 import { getLastSyncTimestamp, loadSiteData } from '@/lib/stats/queries';
 
 const inter = Inter({
@@ -77,11 +78,13 @@ export default async function RootLayout({
   const bundle = await loadSiteData();
   const lastSync = getLastSyncTimestamp(bundle.syncStatus);
   const currentClubSlug = bundle.profile?.current_club_slug ?? 'real-madrid';
+  const initialKit = getKitBySlug(currentClubSlug);
 
   return (
     <html
       lang="fr"
       data-kit={currentClubSlug}
+      data-theme-mode={initialKit.pageTheme.mode}
       className={`${inter.variable} ${bricolage.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col font-[family-name:var(--font-inter)] antialiased">

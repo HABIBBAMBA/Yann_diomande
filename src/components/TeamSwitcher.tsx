@@ -73,8 +73,8 @@ export function TeamSwitcher({
           : 'flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-2xl border p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
       }
       style={{
-        backgroundColor: 'rgba(255, 255, 255, 0.04)',
-        borderColor: 'rgba(255, 255, 255, 0.08)',
+        backgroundColor: 'var(--theme-surface)',
+        borderColor: 'var(--theme-border)',
         maskImage: activeOnly ? undefined : maskGradient,
         WebkitMaskImage: activeOnly ? undefined : maskGradient,
       }}
@@ -85,16 +85,12 @@ export function TeamSwitcher({
           role="tab"
           aria-selected={activeSlug === 'all'}
           onClick={() => onSelect?.('all')}
-          className="inline-flex min-h-10 shrink-0 snap-start items-center rounded-xl px-3 text-[0.82rem] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200 sm:px-3.5 sm:text-sm"
+          className="inline-flex min-h-10 shrink-0 snap-start items-center rounded-xl px-3 text-[0.82rem] font-medium whitespace-nowrap transition-[background-color,color] duration-200 sm:px-3.5 sm:text-sm"
           style={{
             backgroundColor:
-              activeSlug === 'all' ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
+              activeSlug === 'all' ? 'var(--theme-chip-active-bg)' : 'transparent',
             color:
-              activeSlug === 'all' ? 'var(--text-primary)' : 'var(--text-muted)',
-            boxShadow:
-              activeSlug === 'all'
-                ? 'inset 0 1px 0 rgba(255, 255, 255, 0.14)'
-                : 'none',
+              activeSlug === 'all' ? 'var(--theme-chip-active-fg)' : 'var(--text-muted)',
           }}
         >
           Toutes
@@ -115,7 +111,7 @@ export function TeamSwitcher({
                 alt=""
                 aria-hidden="true"
                 className="h-4 w-4 shrink-0 object-contain"
-                style={{ opacity: isActive ? 1 : 0.72 }}
+                style={{ opacity: isActive ? 1 : 0.78 }}
               />
             ) : (
               <span
@@ -129,23 +125,23 @@ export function TeamSwitcher({
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: kit.pageTheme.accent }}
+                style={{
+                  backgroundColor:
+                    kit.slug === 'cote-divoire' ? '#082E22' : '#E6B84C',
+                }}
               />
             )}
           </>
         );
 
         const commonStyle = {
-          backgroundColor: isActive ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
-          color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-          boxShadow: isActive
-            ? 'inset 0 1px 0 rgba(255, 255, 255, 0.14)'
-            : 'none',
+          backgroundColor: isActive ? 'var(--theme-chip-active-bg)' : 'transparent',
+          color: isActive ? 'var(--theme-chip-active-fg)' : 'var(--text-secondary)',
         };
 
         const cls = activeOnly
-          ? 'inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 text-[0.84rem] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200 hover:bg-white/[0.06] sm:min-h-10 sm:gap-2 sm:px-5 sm:text-sm'
-          : 'inline-flex min-h-10 shrink-0 snap-start items-center gap-1.5 rounded-xl px-3 text-[0.82rem] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200 hover:bg-white/[0.06] sm:gap-2 sm:px-3.5 sm:text-sm';
+          ? 'inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 text-[0.84rem] font-medium whitespace-nowrap transition-[background-color,color] duration-200 hover:opacity-90 sm:min-h-10 sm:gap-2 sm:px-5 sm:text-sm'
+          : 'inline-flex min-h-10 shrink-0 snap-start items-center gap-1.5 rounded-xl px-3 text-[0.82rem] font-medium whitespace-nowrap transition-[background-color,color] duration-200 hover:opacity-90 sm:gap-2 sm:px-3.5 sm:text-sm';
 
         if (onSelect) {
           return (

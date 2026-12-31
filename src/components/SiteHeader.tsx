@@ -116,14 +116,12 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
   return (
     <>
       <header
-        className="sticky top-0 z-50 h-16 transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="sticky top-0 z-50 h-16 border-b transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
-          backgroundColor: scrolled ? 'rgba(10, 12, 18, 0.78)' : 'rgba(10, 12, 18, 0.44)',
-          backdropFilter: 'blur(22px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
-          boxShadow: scrolled
-            ? 'inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(245, 242, 234, 0.12), var(--shadow-card)'
-            : 'inset 0 -1px 0 rgba(255, 255, 255, 0.04)',
+          backgroundColor: 'var(--theme-header-bg)',
+          borderColor: 'var(--theme-border)',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
         }}
       >
         <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
@@ -134,10 +132,10 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
             aria-label="Accueil Yann Diomandé"
           >
             <span
-              className="font-display text-lg font-semibold uppercase tracking-[0.04em] sm:text-xl"
+              className="font-display text-lg font-extrabold uppercase tracking-[0.02em] sm:text-xl"
               style={{ color: 'var(--text-primary)' }}
             >
-              Y. <span className="text-grad-gold">DIOMANDÉ</span>
+              Y. <span style={{ color: 'var(--theme-accent)' }}>DIOMANDÉ</span>
             </span>
           </Link>
 
@@ -156,7 +154,7 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
                   className="nav-link-underline relative py-2 text-sm tracking-wide transition-colors duration-200 hover:text-[var(--text-primary)]"
                   style={{
                     color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    fontWeight: active ? 500 : 400,
+                    fontWeight: active ? 600 : 400,
                   }}
                 >
                   {label}
@@ -164,7 +162,7 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full"
-                      style={{ backgroundColor: 'var(--theme-gold)' }}
+                      style={{ backgroundColor: 'var(--theme-accent)' }}
                     />
                   )}
                 </Link>
@@ -176,12 +174,11 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
           <div className="flex shrink-0 items-center gap-3">
             <Link
               href="/vestiaire"
-              className="press-scale hidden min-h-11 items-center rounded-full border px-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:-translate-y-0.5 sm:inline-flex"
+              className="press-scale hidden min-h-10 items-center rounded-full border px-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:-translate-y-0.5 sm:inline-flex"
               style={{
-                background: 'var(--grad-gold)',
-                borderColor: 'rgba(247, 231, 180, 0.45)',
-                color: 'var(--ink-950)',
-                boxShadow: 'var(--glow-gold)',
+                backgroundColor: 'var(--theme-gold-fill)',
+                borderColor: 'var(--theme-gold-fill)',
+                color: 'var(--theme-on-gold)',
               }}
             >
               Vestiaire
@@ -194,9 +191,9 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
               aria-label="Ouvrir le menu"
               aria-expanded={drawerOpen}
               aria-controls="site-drawer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:border-[var(--theme-gold)] active:scale-95"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:border-[var(--theme-accent)] active:scale-95"
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                backgroundColor: 'var(--theme-surface-card)',
                 borderColor: 'var(--theme-border)',
                 color: 'var(--text-primary)',
               }}
@@ -207,7 +204,7 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
         </div>
       </header>
 
-      {/* Tiroir latéral luxe avec containment scroll & focus trap */}
+      {/* Tiroir latéral net avec containment scroll & focus trap */}
       {drawerOpen && (
         <div
           id="site-drawer"
@@ -220,8 +217,8 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
             type="button"
             tabIndex={-1}
             aria-label="Fermer le menu"
-            className="flex-1 cursor-default backdrop-blur-sm"
-            style={{ backgroundColor: 'rgba(6, 7, 11, 0.72)' }}
+            className="flex-1 cursor-default"
+            style={{ backgroundColor: 'rgba(5, 31, 23, 0.62)' }}
             onClick={() => setDrawerOpen(false)}
           />
 
@@ -229,12 +226,10 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
             ref={drawerPanelRef}
             className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto overscroll-contain border-s p-6 sm:p-10"
             style={{
-              backgroundColor: 'rgba(10, 12, 18, 0.90)',
-              backdropFilter: 'blur(28px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(28px) saturate(180%)',
-              borderColor: 'rgba(245, 242, 234, 0.14)',
+              backgroundColor: 'var(--theme-bg)',
+              borderColor: 'var(--theme-border)',
               color: 'var(--text-primary)',
-              boxShadow: 'inset 1px 0 0 rgba(255, 255, 255, 0.08), var(--shadow-float)',
+              boxShadow: 'var(--shadow-float)',
             }}
           >
             <div>
@@ -243,8 +238,8 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
                 style={{ borderColor: 'var(--theme-border)' }}
               >
                 <span
-                  className="font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-[var(--tracking-mono)]"
-                  style={{ color: 'var(--theme-gold)' }}
+                  className="font-[family-name:var(--font-mono)] text-[0.7rem] font-semibold uppercase tracking-[var(--tracking-mono)]"
+                  style={{ color: 'var(--theme-accent)' }}
                 >
                   {activeKit.teamName}
                 </span>
@@ -253,7 +248,7 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Fermer le menu"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:border-[var(--theme-gold)]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:border-[var(--theme-accent)]"
                   style={{
                     borderColor: 'var(--theme-border)',
                     color: 'var(--text-primary)',
@@ -273,17 +268,17 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
                       key={href}
                       href={href}
                       aria-current={active ? 'page' : undefined}
-                      className="group flex min-h-11 items-baseline gap-4 rounded-[var(--radius-sm)] px-3 py-2.5 transition-colors hover:bg-white/[0.04]"
+                      className="group flex min-h-11 items-baseline gap-4 rounded-[var(--radius-sm)] px-3 py-2.5 transition-colors hover:bg-[var(--theme-chip-bg)]"
                     >
                       <span
                         className="font-[family-name:var(--font-mono)] text-[0.7rem] tracking-[0.14em]"
-                        style={{ color: active ? 'var(--theme-gold)' : 'var(--text-faint)' }}
+                        style={{ color: active ? 'var(--theme-accent)' : 'var(--text-faint)' }}
                       >
                         {num}
                       </span>
                       <span
-                        className="font-display text-2xl font-medium transition-colors group-hover:text-[var(--text-primary)] sm:text-3xl"
-                        style={{ color: active ? 'var(--theme-gold)' : 'var(--text-secondary)' }}
+                        className="font-display text-2xl font-bold transition-colors group-hover:text-[var(--text-primary)] sm:text-3xl"
+                        style={{ color: active ? 'var(--theme-accent)' : 'var(--text-secondary)' }}
                       >
                         {label}
                       </span>

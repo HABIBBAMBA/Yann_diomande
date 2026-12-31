@@ -283,43 +283,30 @@ export function AdminConsole({
         <div
           className="relative overflow-hidden rounded-[var(--radius-xl)] border p-7 sm:p-9"
           style={{
-            background:
-              'linear-gradient(180deg, rgba(20, 22, 30, 0.9) 0%, rgba(10, 11, 16, 0.94) 100%)',
-            borderColor: 'rgba(224, 184, 101, 0.24)',
-            boxShadow:
-              '0 28px 80px -28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
+            backgroundColor: 'var(--theme-surface-card)',
+            borderColor: 'var(--theme-border)',
+            boxShadow: 'var(--shadow-card)',
           }}
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(224, 184, 101, 0.16) 0%, transparent 72%)',
-            }}
-          />
-
           <div className="relative z-10 space-y-2 text-center">
             <div
               className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border"
               style={{
-                backgroundColor: 'rgba(224, 184, 101, 0.1)',
-                borderColor: 'rgba(224, 184, 101, 0.34)',
-                color: 'var(--theme-gold)',
+                backgroundColor: '#082E22',
+                borderColor: '#082E22',
+                color: '#F77F00',
               }}
             >
               <Lock className="h-5 w-5" strokeWidth={1.75} />
             </div>
 
             <p
-              className="pt-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.2em]"
-              style={{ color: 'var(--theme-gold)' }}
+              className="pt-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.2em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
               Espace privé
             </p>
-            <h1 className="font-display text-3xl font-medium sm:text-4xl" style={{ color: 'var(--text-primary)' }}>
+            <h1 className="font-display text-3xl font-bold sm:text-4xl" style={{ color: 'var(--text-primary)' }}>
               Connexion
             </h1>
             <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -345,10 +332,10 @@ export function AdminConsole({
                 placeholder="nom@exemple.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="min-h-12 w-full rounded-xl border px-4 text-sm outline-none transition-[border-color,background-color] duration-200 focus:border-[var(--theme-gold)]"
+                className="min-h-12 w-full rounded-xl border px-4 text-sm outline-none transition-[border-color,background-color] duration-200 focus:border-[var(--theme-accent)]"
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                  borderColor: 'rgba(255, 255, 255, 0.12)',
+                  backgroundColor: 'var(--theme-bg)',
+                  borderColor: 'var(--theme-border)',
                   color: 'var(--text-primary)',
                 }}
               />
@@ -370,10 +357,10 @@ export function AdminConsole({
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="min-h-12 w-full rounded-xl border pl-4 pr-12 text-sm outline-none transition-[border-color,background-color] duration-200 focus:border-[var(--theme-gold)]"
+                  className="min-h-12 w-full rounded-xl border pl-4 pr-12 text-sm outline-none transition-[border-color,background-color] duration-200 focus:border-[var(--theme-accent)]"
                   style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    borderColor: 'rgba(255, 255, 255, 0.12)',
+                    backgroundColor: 'var(--theme-bg)',
+                    borderColor: 'var(--theme-border)',
                     color: 'var(--text-primary)',
                   }}
                 />
@@ -381,7 +368,7 @@ export function AdminConsole({
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg transition-colors hover:bg-white/[0.06]"
+                  className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg transition-colors hover:bg-[var(--theme-chip-bg)]"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -408,8 +395,8 @@ export function AdminConsole({
               disabled={busy}
               className="press-scale mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-90 disabled:opacity-50"
               style={{
-                background: 'linear-gradient(135deg, #F5DC93 0%, #E0B865 65%, #C49334 100%)',
-                color: '#0A0B10',
+                backgroundColor: 'var(--theme-gold-fill)',
+                color: 'var(--theme-on-gold)',
               }}
             >
               <span>{busy ? 'Vérification…' : 'Se connecter'}</span>
@@ -695,7 +682,7 @@ export function AdminConsole({
                     <th className="px-4 py-3 text-start">Détail</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06] tabular-nums">
+                <tbody className="divide-y divide-[var(--theme-border)] tabular-nums">
                   {syncJobs.map((job) => (
                     <tr key={job.job_name}>
                       <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs" style={{ color: 'var(--text-primary)' }}>
