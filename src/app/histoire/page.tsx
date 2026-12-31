@@ -1,6 +1,19 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import { getControlStatForTeam, loadSiteData } from '@/lib/stats/queries';
 import { HistoryTimeline } from '@/components/HistoryTimeline';
+
+function findRoxanePhotoUrl(): string | null {
+  const candidates = ['roxane.jpg', 'roxane.jpeg', 'roxane.png', 'roxane.webp'];
+  for (const file of candidates) {
+    const abs = path.join(process.cwd(), 'public', 'images', 'tribute', file);
+    if (fs.existsSync(abs)) {
+      return `/images/tribute/${file}`;
+    }
+  }
+  return null;
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -59,6 +72,8 @@ export default async function HistoirePage() {
     },
   };
 
+  const roxanePhotoUrl = findRoxanePhotoUrl();
+
   return (
     <div
       className="min-h-[calc(100dvh-4rem)] theme-transition"
@@ -72,6 +87,7 @@ export default async function HistoirePage() {
         firstCapAge={firstCapAge}
         realTransferAge={realTransferAge}
         actStats={actStats}
+        roxanePhotoUrl={roxanePhotoUrl}
       />
     </div>
   );

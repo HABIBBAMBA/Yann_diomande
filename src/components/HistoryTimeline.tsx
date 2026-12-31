@@ -2,7 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Compass, Sparkles } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  Compass,
+  Footprints,
+  Heart,
+  PenLine,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
 import { getKitBySlug } from '@/config/kits.config';
 import type { CareerMilestoneRow } from '@/types/database';
 import { LazyJourneyGlobe } from './three/LazyScenes';
@@ -21,6 +30,7 @@ interface HistoryTimelineProps {
   firstCapAge: number | null;
   realTransferAge: number | null;
   actStats: Record<string, ActTeamStats>;
+  roxanePhotoUrl?: string | null;
 }
 
 type ScopeFilter = 'all' | 'origin' | 'national' | 'club';
@@ -130,9 +140,11 @@ export function HistoryTimeline({
   firstCapAge,
   realTransferAge,
   actStats,
+  roxanePhotoUrl = null,
 }: HistoryTimelineProps) {
   const [scope, setScope] = useState<ScopeFilter>('all');
   const [selectedActId, setSelectedActId] = useState<string | null>(null);
+  const tributeSectionRef = useRef<HTMLElement>(null);
   const timelineSectionRef = useRef<HTMLElement>(null);
   const globeSectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -313,9 +325,10 @@ export function HistoryTimeline({
                 className="max-w-xl text-base leading-relaxed sm:text-lg"
                 style={{ color: '#D8E2DC' }}
               >
-                Parti à 15 ans loin de chez lui pour poursuivre son rêve en Floride,
-                révélé en Espagne puis en Allemagne, international ivoirien avant
-                20 ans : voici l’ascension d’un ailier qui n’a jamais cessé d’avancer.
+                Avant les projecteurs de Madrid, il y avait la terre d’Abidjan,
+                des sandales en plastique, une famille qui luttait et la voix de
+                sa petite sœur Roxane — celle qui a cru en lui avant tout le
+                monde. Aujourd’hui, chaque match est une promesse tenue.
               </p>
             </Reveal>
 
@@ -323,15 +336,28 @@ export function HistoryTimeline({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => scrollToSection(timelineSectionRef)}
+                  onClick={() => scrollToSection(tributeSectionRef)}
                   className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-90"
                   style={{
                     backgroundColor: '#F77F00',
                     color: '#082E22',
                   }}
                 >
+                  <Heart className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  <span>Hommage à Roxane</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection(timelineSectionRef)}
+                  className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-[#0E4533]"
+                  style={{
+                    borderColor: '#165842',
+                    backgroundColor: '#051F17',
+                    color: '#F4F1EA',
+                  }}
+                >
+                  <ArrowDown className="h-3.5 w-3.5" style={{ color: '#E6B84C' }} />
                   <span>Lire le récit</span>
-                  <ArrowDown className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
@@ -344,7 +370,7 @@ export function HistoryTimeline({
                   }}
                 >
                   <Compass className="h-3.5 w-3.5" style={{ color: '#E6B84C' }} />
-                  <span>Explorer le trajet</span>
+                  <span>Le trajet</span>
                 </button>
               </div>
             </Reveal>
@@ -398,23 +424,279 @@ export function HistoryTimeline({
         </div>
       </section>
 
+      {/* 1bis. LES DÉBUTS MODESTES À ABIDJAN (récit public The Players' Tribune) */}
+      <section
+        aria-labelledby="roots-heading"
+        className="border-b"
+        style={{
+          backgroundColor: 'var(--theme-bg)',
+          borderColor: 'var(--theme-border)',
+          paddingBlock: 'clamp(48px, 7vw, 88px)',
+        }}
+      >
+        <div className="mx-auto max-w-[1320px] space-y-10 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl space-y-2">
+            <p
+              className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.16em]"
+              style={{ color: 'var(--theme-accent)' }}
+            >
+              Avant la lumière
+            </p>
+            <h2
+              id="roots-heading"
+              className="font-display text-3xl font-bold tracking-tight sm:text-5xl"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Là où le rêve a commencé
+            </h2>
+            <p className="text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+              Ses débuts racontés par lui-même dans sa lettre ouverte publiée dans{' '}
+              <span className="font-semibold">The Players’ Tribune</span> (juin 2026).
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                icon: Footprints,
+                title: 'Les « lêkê » aux pieds',
+                text: 'Sur la terre battue d’Abidjan, il jouait pieds nus ou avec de simples sandales blanches en plastique, animé par la seule joie du ballon.',
+                bg: '#F4F1EA',
+                fg: '#0B0D11',
+                muted: '#595348',
+                border: '#DCD4C4',
+                iconBg: '#082E22',
+                iconFg: '#F4F1EA',
+              },
+              {
+                icon: PenLine,
+                title: 'Un maillot dessiné à la main',
+                text: 'Faute de pouvoir s’offrir un vrai maillot, il écrivait lui-même « Ronaldo 7 » au stylo sur un tee-shirt pour oser rêver des plus grands stades.',
+                bg: '#E7E1D3',
+                fg: '#0B0D11',
+                muted: '#595348',
+                border: '#C9BFA9',
+                iconBg: '#F77F00',
+                iconFg: '#082E22',
+              },
+              {
+                icon: Trophy,
+                title: 'Ses premiers crampons à 10 ans',
+                text: 'À dix ans, il reçoit enfin sa première paire de chaussures de football. Il la chérissait tellement qu’il s’endormait avec.',
+                bg: '#082E22',
+                fg: '#F4F1EA',
+                muted: '#D8E2DC',
+                border: '#165842',
+                iconBg: '#E6B84C',
+                iconFg: '#082E22',
+              },
+            ].map((card, i) => {
+              const Icon = card.icon;
+              return (
+                <Reveal key={card.title} delayMs={i * 75}>
+                  <article
+                    className="flex h-full flex-col gap-4 rounded-[var(--radius-xl)] border p-6 sm:p-7"
+                    style={{
+                      backgroundColor: card.bg,
+                      borderColor: card.border,
+                      color: card.fg,
+                    }}
+                  >
+                    <span
+                      className="flex h-12 w-12 items-center justify-center rounded-2xl"
+                      style={{ backgroundColor: card.iconBg, color: card.iconFg }}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={2} />
+                    </span>
+                    <div className="space-y-2">
+                      <h3 className="font-display text-2xl font-bold leading-tight tracking-tight">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed" style={{ color: card.muted }}>
+                        {card.text}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 1ter. HOMMAGE SOLENNEL À SA SŒUR ROXANE */}
+      <section
+        ref={tributeSectionRef}
+        aria-labelledby="roxane-heading"
+        className="scroll-mt-20 border-y"
+        style={{
+          backgroundColor: '#051F17',
+          borderColor: '#E6B84C',
+          color: '#F4F1EA',
+          paddingBlock: 'clamp(56px, 8vw, 108px)',
+        }}
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-stretch gap-8 overflow-hidden rounded-[var(--radius-xl)] border-2 lg:grid-cols-12 lg:gap-0" style={{ borderColor: '#E6B84C', backgroundColor: '#082E22' }}>
+            {/* Colonne portrait hommage (affiche automatiquement sa vraie photo si fournie) */}
+            <div
+              className="relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden p-8 text-center lg:col-span-5 lg:min-h-[500px]"
+              style={{
+                backgroundColor: '#051F17',
+                borderColor: '#165842',
+              }}
+            >
+              {roxanePhotoUrl ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={roxanePhotoUrl}
+                    alt="Portrait hommage à Roxane, sœur de Yann Diomandé"
+                    className="h-full max-h-[420px] w-full rounded-[var(--radius-lg)] border-2 object-cover object-top"
+                    style={{ borderColor: '#E6B84C' }}
+                  />
+                  <p
+                    className="mt-4 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
+                    style={{ color: '#E6B84C' }}
+                  >
+                    En mémoire de Roxane
+                  </p>
+                </>
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-6">
+                  <div
+                    className="relative flex h-44 w-44 items-center justify-center rounded-full border-2 sm:h-52 sm:w-52"
+                    style={{
+                      borderColor: '#E6B84C',
+                      backgroundColor: '#082E22',
+                    }}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-3 rounded-full border"
+                      style={{ borderColor: 'rgba(230, 184, 76, 0.35)' }}
+                    />
+                    <span
+                      className="font-display text-7xl font-extrabold leading-none sm:text-8xl"
+                      style={{ color: '#E6B84C' }}
+                    >
+                      R
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="inline-flex items-center gap-2" style={{ color: '#F77F00' }}>
+                      <Heart className="h-4 w-4" fill="#F77F00" strokeWidth={1.75} />
+                      <span className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]">
+                        En mémoire de Roxane
+                      </span>
+                    </div>
+                    <p
+                      className="mx-auto max-w-[260px] text-xs leading-relaxed"
+                      style={{ color: '#A9BFB4' }}
+                    >
+                      Partie trop tôt à 15 ans en 2025. À jamais sa première supportrice.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Colonne lettre papier ivoire */}
+            <div
+              className="flex flex-col justify-between gap-6 p-7 sm:p-10 lg:col-span-7 lg:p-12"
+              style={{
+                backgroundColor: '#F4F1EA',
+                color: '#0B0D11',
+              }}
+            >
+              <div className="space-y-5">
+                <p
+                  className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.18em]"
+                  style={{ color: '#8F6512' }}
+                >
+                  À jamais dans son cœur
+                </p>
+
+                <h2
+                  id="roxane-heading"
+                  className="font-display text-3xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl"
+                  style={{ color: '#0B0D11' }}
+                >
+                  Pour Roxane,{' '}
+                  <span style={{ color: '#8F6512' }}>qui a toujours cru en lui.</span>
+                </h2>
+
+                <div className="space-y-4 text-[0.95rem] leading-relaxed sm:text-base" style={{ color: '#2E2B25' }}>
+                  <p>
+                    Bien avant les stades d’Europe et la lumière des caméras, il y avait{' '}
+                    <strong>Roxane</strong>. Sa petite sœur était celle qu’il appelait avec
+                    tendresse son <strong>« agente »</strong> — la première à répéter à qui
+                    voulait l’entendre que son frère deviendrait l’un des meilleurs joueurs du
+                    monde.
+                  </p>
+                  <p>
+                    En 2025, peu après ses débuts professionnels en Espagne, Roxane a quitté ce
+                    monde à seulement <strong>15 ans</strong>. Une épreuve immense, qui aurait
+                    pu briser sa trajectoire, mais qu’il a transformée en force pour avancer et
+                    honorer son nom.
+                  </p>
+                </div>
+
+                {/* Encadré lettre */}
+                <blockquote
+                  className="rounded-r-[var(--radius-md)] border-l-4 px-5 py-4"
+                  style={{
+                    backgroundColor: '#E7E1D3',
+                    borderColor: '#F77F00',
+                    color: '#0B0D11',
+                  }}
+                >
+                  <p className="font-display text-lg font-bold leading-snug sm:text-xl">
+                    « Chère Roxane » — une promesse à ciel ouvert
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: '#3F3A32' }}>
+                    À l’approche de la Coupe du monde 2026, dans une lettre ouverte bouleversante
+                    publiée sur <em>The Players’ Tribune</em>, Yann lui a promis que chacun de ses
+                    matchs, de ses buts et de ses victoires ferait désormais vivre sa mémoire.
+                  </p>
+                </blockquote>
+              </div>
+
+              <div
+                className="flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-xs"
+                style={{ borderColor: '#DCD4C4', color: '#595348' }}
+              >
+                <span>
+                  Source publique : lettre ouverte <em>« Dear Roxane »</em>, The Players’ Tribune (juin 2026)
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#082E22' }}>
+                  <Heart className="h-3.5 w-3.5" fill="#F77F00" color="#F77F00" />
+                  <span>Pour toujours</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="mx-auto max-w-[1320px] space-y-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         {/* 2. LES 4 CHAPITRES VISUELS */}
         <section aria-labelledby="acts-heading" className="space-y-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div className="space-y-2">
               <p
-                className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.16em]"
-                style={{ color: 'var(--theme-gold)' }}
+                className="font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.16em]"
+                style={{ color: 'var(--theme-accent)' }}
               >
                 Les chapitres d’une ascension
               </p>
               <h2
                 id="acts-heading"
-                className="font-display text-3xl font-medium sm:text-4xl"
+                className="font-display text-3xl font-bold tracking-tight sm:text-4xl"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Quatre maillots, <span className="text-grad-gold italic">une même flamme</span>
+                Quatre maillots, <span style={{ color: 'var(--theme-accent)' }}>une même flamme</span>
               </h2>
             </div>
             <p className="text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -775,8 +1057,9 @@ export function HistoryTimeline({
               )}
             </h2>
             <p className="text-sm leading-relaxed sm:text-base" style={{ color: '#D8E2DC' }}>
-              Sous le maillot blanc du Real Madrid et l’orange des Éléphants,
-              chaque match ajoute une nouvelle page à un parcours déjà hors norme.
+              Des sandales blanches d’Abidjan aux nuits du Santiago Bernabéu,
+              il avance avec une promesse gravée dans le cœur : jouer pour
+              que le nom et la lumière de Roxane ne s’éteignent jamais.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
