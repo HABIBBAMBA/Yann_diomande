@@ -230,7 +230,7 @@ export function TrophyShowcase3D({ honors }: TrophyShowcase3DProps) {
                     aria-hidden="true"
                     className="pointer-events-none absolute bottom-[-38px] left-1/2 flex h-12 w-24 -translate-x-1/2 items-start justify-center overflow-hidden opacity-25"
                     style={{
-                      transform: 'translateX(-50%) scaleY(-1)',
+                      transform: 'scaleY(-1)',
                       maskImage: 'linear-gradient(to bottom, white 0%, transparent 90%)',
                       WebkitMaskImage: 'linear-gradient(to bottom, white 0%, transparent 90%)',
                     }}

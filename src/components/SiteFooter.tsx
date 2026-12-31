@@ -30,7 +30,7 @@ export function SiteFooter({ lastSyncAt, dbError }: SiteFooterProps) {
         {/* Filigrane monumental */}
         <p
           aria-hidden="true"
-          className="font-display outline-watermark mb-8 whitespace-nowrap text-[clamp(2.15rem,10.5vw,8.5rem)] font-medium italic sm:mb-12"
+          className="font-display outline-watermark mb-8 whitespace-nowrap text-[clamp(2.15rem,10.5vw,8.5rem)] font-extrabold uppercase tracking-tighter sm:mb-12"
         >
           Yann Diomandé
         </p>

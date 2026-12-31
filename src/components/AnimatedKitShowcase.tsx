@@ -116,23 +116,22 @@ export function AnimatedKitShowcase({
         className={`relative mx-auto flex w-full flex-col items-center justify-end overflow-visible rounded-[var(--radius-xl)] ${heightClass}`}
         style={{ perspective: '1200px' }}
       >
-        {/* Socle lumineux 3D sous les crampons */}
+        {/* Socle 3D centré sous les crampons (sans double translateX Tailwind v4) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 left-1/2 h-10 w-[72%] max-w-[340px] -translate-x-1/2 rounded-[100%] border-2 transition-[border-color] duration-700"
+          className="pointer-events-none absolute bottom-3 left-1/2 h-10 w-[72%] max-w-[340px] -translate-x-1/2 rounded-[100%] border-2 transition-[border-color] duration-500"
           style={{
-            backgroundColor: 'rgba(6, 7, 11, 0.42)',
+            backgroundColor: 'rgba(6, 7, 11, 0.52)',
             borderColor: kit.pageTheme.accent,
-            boxShadow: `0 0 32px -4px ${kit.pageTheme.accent}, inset 0 0 18px -6px ${kit.pageTheme.accent}`,
-            transform: 'translateX(-50%) rotateX(68deg)',
+            transform: 'rotateX(68deg)',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 left-1/2 h-12 w-[82%] max-w-[390px] -translate-x-1/2 rounded-[100%] border opacity-45 transition-[border-color] duration-700"
+          className="pointer-events-none absolute bottom-1 left-1/2 h-12 w-[82%] max-w-[390px] -translate-x-1/2 rounded-[100%] border opacity-40 transition-[border-color] duration-500"
           style={{
             borderColor: kit.pageTheme.gold,
-            transform: 'translateX(-50%) rotateX(68deg)',
+            transform: 'rotateX(68deg)',
           }}
         />
 
@@ -156,7 +155,7 @@ export function AnimatedKitShowcase({
                 className="block h-full w-auto max-w-full select-none object-contain object-bottom transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 style={{
                   transform: zoomed ? 'scale(1.32) translateY(8%)' : 'scale(1)',
-                  filter: 'drop-shadow(0 28px 38px rgba(0, 0, 0, 0.62))',
+                  filter: 'drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55))',
                 }}
                 decoding="async"
                 fetchPriority="high"

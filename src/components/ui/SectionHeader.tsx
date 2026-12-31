@@ -65,7 +65,7 @@ export function SectionHeader({
             {highlight ? (
               <>
                 {' '}
-                <span className="text-grad-gold italic">{highlight}</span>
+                <span style={{ color: 'var(--theme-gold)' }}>{highlight}</span>
               </>
             ) : null}
           </Heading>

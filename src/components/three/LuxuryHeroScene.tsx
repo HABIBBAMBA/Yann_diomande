@@ -115,27 +115,27 @@ export function LuxuryHeroScene({
       }}
       data-active-kit={activeSlug}
     >
-      {/* Filigrane monumental en contour */}
+      {/* Mot d'arrière-plan net et graphique */}
       <div
         aria-hidden="true"
-        className="font-display outline-watermark absolute -end-6 top-6 text-[clamp(5rem,17vw,15rem)] font-medium italic sm:top-10"
+        className="font-display outline-watermark absolute -end-4 top-8 text-[clamp(4.5rem,15vw,13rem)] font-extrabold uppercase tracking-tighter"
       >
         {kit.pageTheme.watermark}
       </div>
 
-      {/* Logo de l'équipe active verrouillé en filigrane discret */}
+      {/* Logo de l'équipe active discret et net */}
       {kit.logoUrl && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-0 flex w-1/2 items-center justify-start overflow-hidden pl-4"
-          style={{ opacity: 0.11 }}
+          style={{ opacity: 0.08 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             key={`logo-${kit.slug}`}
             src={kit.logoUrl}
             alt=""
-            className="h-[78%] w-auto max-w-full select-none object-contain transition-opacity duration-500"
+            className="h-[72%] w-auto max-w-full select-none object-contain transition-opacity duration-500"
           />
         </div>
       )}
@@ -166,12 +166,12 @@ export function LuxuryHeroScene({
           </div>
 
           <h1
-            className="font-display font-bold leading-[0.95] tracking-[var(--tracking-display)]"
+            className="font-display font-extrabold leading-[0.94] tracking-[-0.04em]"
             style={{ fontSize: 'var(--text-display)', color: 'var(--text-primary)' }}
           >
-            <span className="italic">Yann</span>
+            Yann
             <br />
-            <span className="text-grad-gold">Diomandé</span>
+            <span style={{ color: kit.pageTheme.accent }}>Diomandé</span>
           </h1>
 
           {/* Bandeau de chiffres clés séparés par des filets verticaux */}
@@ -272,32 +272,30 @@ export function LuxuryHeroScene({
 
         {/* Colonne droite : silhouette HD + cercle lumineux responsive + carte de note flottante */}
         <div className="relative z-20 mx-auto w-full max-w-[320px] sm:max-w-[440px] lg:col-span-6 lg:max-w-[520px]">
-          {/* Cercle lumineux décoratif portrait de club (adapté 320px sans débordement) */}
+          {/* Anneau géométrique net (sans flou) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-[12%] h-[min(320px,78vw)] w-[min(320px,78vw)] -translate-x-1/2 rounded-full sm:h-[400px] sm:w-[400px] lg:h-[420px] lg:w-[420px]"
             style={{
-              border: '1px solid var(--accent-soft)',
-              filter: 'blur(1.5px)',
-              boxShadow: 'inset 0 0 80px -20px var(--accent-soft)',
+              border: `1.5px solid color-mix(in srgb, ${kit.pageTheme.accent} 32%, transparent)`,
             }}
           />
 
-          {/* Carte de note flottante glass */}
+          {/* Carte de note nette */}
           <div
-            className={`z-30 mb-4 inline-flex items-baseline gap-2.5 rounded-[var(--radius-md)] border px-4 py-3 backdrop-blur-md lg:absolute lg:-right-2 lg:top-8 lg:mb-0 ${isGoldRating ? 'pulse-gold' : ''}`}
+            className={`z-30 mb-4 inline-flex items-baseline gap-2.5 rounded-[var(--radius-md)] border px-4 py-3 lg:absolute lg:-right-2 lg:top-8 lg:mb-0 ${isGoldRating ? 'pulse-gold' : ''}`}
             style={{
               backgroundColor: isLive
                 ? 'var(--rating-red-bg)'
                 : typeof latestRating === 'number'
                   ? ratingStyles.bg
-                  : 'rgba(14, 17, 25, 0.72)',
+                  : '#141821',
               borderColor: isLive
                 ? 'var(--rating-red-border)'
                 : typeof latestRating === 'number'
                   ? ratingStyles.border
-                  : 'rgba(255, 255, 255, 0.14)',
-              boxShadow: 'var(--shadow-float)',
+                  : 'rgba(247, 245, 240, 0.2)',
+              boxShadow: 'var(--shadow-card)',
             }}
           >
             <span

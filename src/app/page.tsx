@@ -56,7 +56,7 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* 1. Héro éditorial luxe + Bandeau après-match Realtime */}
+      {/* 1. Héro éditorial net + Bandeau après-match Realtime */}
       <LivePostMatchHero
         currentClubSlug={currentClubSlug}
         controlStats={controlStats}
@@ -65,7 +65,94 @@ export default async function HomePage() {
         initialLastSyncAt={lastSyncAt}
       />
 
-      {/* 1bis. Compilations vidéo des dribbles de Yann Diomandé */}
+      {/* 1bis. Portail de navigation franc (contraste clair / orange / or / noir) */}
+      <section
+        aria-label="Accès rapide"
+        className="border-b"
+        style={{
+          backgroundColor: 'var(--theme-bg)',
+          borderColor: 'var(--theme-border)',
+          paddingBlock: 'clamp(28px, 4vw, 48px)',
+        }}
+      >
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {[
+              {
+                href: '/performances',
+                num: '01',
+                title: 'Performances',
+                sub: 'Matchs, notes & bilans',
+                bg: '#F4F1EA',
+                fg: '#0B0D11',
+                muted: 'rgba(11, 13, 17, 0.65)',
+                border: '#E0DACB',
+              },
+              {
+                href: '/selection',
+                num: '02',
+                title: 'Côte d’Ivoire',
+                sub: 'Les Éléphants · N° 10',
+                bg: '#F77F00',
+                fg: '#0B0D11',
+                muted: 'rgba(11, 13, 17, 0.72)',
+                border: '#D96F00',
+              },
+              {
+                href: '/trophees',
+                num: '03',
+                title: 'Trophées',
+                sub: 'Palmarès & distinctions',
+                bg: '#E5B64C',
+                fg: '#0B0D11',
+                muted: 'rgba(11, 13, 17, 0.72)',
+                border: '#C89B34',
+              },
+              {
+                href: '/histoire',
+                num: '04',
+                title: 'Histoire',
+                sub: 'D’Abidjan à Madrid',
+                bg: '#141821',
+                fg: '#F7F5F0',
+                muted: 'rgba(247, 245, 240, 0.68)',
+                border: 'rgba(247, 245, 240, 0.18)',
+              },
+            ].map((door) => (
+              <Link
+                key={door.href}
+                href={door.href}
+                className="press-scale group flex min-h-[126px] flex-col justify-between rounded-[var(--radius-lg)] border p-4 transition-transform duration-200 hover:-translate-y-1 sm:min-h-[144px] sm:p-5"
+                style={{
+                  backgroundColor: door.bg,
+                  borderColor: door.border,
+                  color: door.fg,
+                }}
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className="font-[family-name:var(--font-mono)] text-[0.68rem] font-bold uppercase tracking-[0.14em]"
+                    style={{ color: door.muted }}
+                  >
+                    {door.num}
+                  </span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+                <div className="space-y-0.5">
+                  <p className="font-display text-xl font-bold leading-tight tracking-tight sm:text-2xl">
+                    {door.title}
+                  </p>
+                  <p className="text-xs font-medium" style={{ color: door.muted }}>
+                    {door.sub}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 1ter. Compilations vidéo des dribbles de Yann Diomandé */}
       <DribbleVideoShowcase />
 
       {/* 2. Rideau comparatif interactif « Glisser » */}
@@ -112,15 +199,28 @@ export default async function HomePage() {
                 const kit = KITS.find((k) => k.slug === slug)!;
                 const ctrl = getControlStatForTeam(controlStats, slug);
                 const href = slug === 'cote-divoire' ? '/selection' : `/club/${slug}`;
+                const isLightCard = slug === 'real-madrid';
+                const cardBg = isLightCard ? '#F4F1EA' : '#082E22';
+                const cardFg = isLightCard ? '#0B0D11' : '#F7F5F0';
+                const cardMuted = isLightCard ? 'rgba(11, 13, 17, 0.62)' : 'rgba(247, 245, 240, 0.68)';
+                const cardBorder = isLightCard ? '#E0DACB' : '#0E4E39';
+                const accentVal = isLightCard ? '#A67818' : '#FF9626';
                 return (
                   <Reveal key={slug} delayMs={idx * 90}>
                     <Link
                       href={href}
-                      className="card-shine-host surface-card group grid h-full overflow-hidden rounded-[var(--radius-xl)] transition-transform duration-300 hover:-translate-y-1 sm:grid-cols-5"
+                      className="press-scale group grid h-full overflow-hidden rounded-[var(--radius-lg)] border transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-5"
+                      style={{
+                        backgroundColor: cardBg,
+                        borderColor: cardBorder,
+                        color: cardFg,
+                      }}
                     >
                       <div
                         className="relative flex h-64 items-end justify-center overflow-hidden pt-4 sm:col-span-2 sm:h-auto"
-                        style={{ backgroundColor: kit.pageTheme.bg }}
+                        style={{
+                          backgroundColor: isLightCard ? '#E7E1D3' : '#F77F00',
+                        }}
                       >
                         {kit.logoUrl && (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -128,7 +228,7 @@ export default async function HomePage() {
                             src={kit.logoUrl}
                             alt=""
                             aria-hidden="true"
-                            className="pointer-events-none absolute left-1/2 top-1/2 h-[72%] w-auto -translate-x-1/2 -translate-y-1/2 select-none object-contain opacity-[0.14]"
+                            className="pointer-events-none absolute left-1/2 top-1/2 h-[68%] w-auto -translate-x-1/2 -translate-y-1/2 select-none object-contain opacity-[0.14]"
                           />
                         )}
                         {kit.imageUrl && (
@@ -139,43 +239,76 @@ export default async function HomePage() {
                             className="relative z-10 h-full w-auto max-w-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                           />
                         )}
-                        <div className="absolute inset-x-0 bottom-0 z-20 h-0.5" style={{ backgroundColor: kit.pageTheme.accent }} />
                       </div>
 
                       <div className="flex flex-col justify-between p-6 sm:col-span-3">
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.14em]" style={{ color: kit.pageTheme.accent }}>
+                            <span
+                              className="font-[family-name:var(--font-mono)] text-[0.65rem] font-bold uppercase tracking-[0.14em]"
+                              style={{ color: accentVal }}
+                            >
                               {kit.type === 'national' ? 'Sélection nationale' : 'Club actuel'}
                             </span>
-                            <span className="font-[family-name:var(--font-mono)] text-xs tabular-nums" style={{ color: 'var(--text-faint)' }}>
+                            <span
+                              className="font-[family-name:var(--font-mono)] text-xs font-bold tabular-nums"
+                              style={{ color: cardMuted }}
+                            >
                               {kit.shirtNumber !== null ? `N°${kit.shirtNumber}` : 'API'}
                             </span>
                           </div>
-                          <h3 className="font-display mt-2 text-3xl font-medium" style={{ color: 'var(--text-primary)' }}>
+                          <h3 className="font-display mt-2 text-3xl font-bold tracking-tight">
                             {kit.teamName}
                           </h3>
-                          <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                          <p className="mt-1 text-xs" style={{ color: cardMuted }}>
                             {ctrl?.period_label ?? kit.periodLabel}
                           </p>
                         </div>
 
-                        <dl className="mt-6 grid grid-cols-3 gap-3 border-t pt-5 tabular-nums" style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}>
+                        <dl
+                          className="mt-6 grid grid-cols-3 gap-3 border-t pt-5 tabular-nums"
+                          style={{
+                            borderColor: isLightCard
+                              ? 'rgba(11, 13, 17, 0.14)'
+                              : 'rgba(247, 245, 240, 0.16)',
+                          }}
+                        >
                           <div>
-                            <dt className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>Matchs</dt>
-                            <dd className="mt-1 font-[family-name:var(--font-mono)] text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
+                            <dt
+                              className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-wider"
+                              style={{ color: cardMuted }}
+                            >
+                              Matchs
+                            </dt>
+                            <dd className="mt-1 font-[family-name:var(--font-mono)] text-2xl font-bold">
                               {formatNumberOrPending(ctrl?.matches)}
                             </dd>
                           </div>
                           <div>
-                            <dt className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>Buts</dt>
-                            <dd className="mt-1 font-[family-name:var(--font-mono)] text-2xl font-bold" style={{ color: kit.pageTheme.accent }}>
+                            <dt
+                              className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-wider"
+                              style={{ color: cardMuted }}
+                            >
+                              Buts
+                            </dt>
+                            <dd
+                              className="mt-1 font-[family-name:var(--font-mono)] text-2xl font-bold"
+                              style={{ color: accentVal }}
+                            >
                               {formatNumberOrPending(ctrl?.goals)}
                             </dd>
                           </div>
                           <div>
-                            <dt className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>Passes</dt>
-                            <dd className="mt-1 font-[family-name:var(--font-mono)] text-2xl font-bold" style={{ color: ctrl?.assists === null ? 'var(--text-faint)' : 'var(--text-primary)' }}>
+                            <dt
+                              className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-wider"
+                              style={{ color: cardMuted }}
+                            >
+                              Passes
+                            </dt>
+                            <dd
+                              className="mt-1 font-[family-name:var(--font-mono)] text-2xl font-bold"
+                              style={{ color: ctrl?.assists === null ? cardMuted : cardFg }}
+                            >
                               {ctrl?.assists ?? '—'}
                             </dd>
                           </div>
@@ -209,7 +342,16 @@ export default async function HomePage() {
                   <Reveal key={slug} delayMs={idx * 90}>
                     <Link
                       href={`/club/${slug}`}
-                      className="card-shine-host surface-card group flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] p-6 transition-transform duration-300 hover:-translate-y-1"
+                      className="press-scale group flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-lg)] border p-6 transition-transform duration-200 hover:-translate-y-1"
+                      style={{
+                        backgroundColor: slug === 'rb-leipzig' ? '#1A0C12' : '#091930',
+                        borderColor:
+                          slug === 'rb-leipzig'
+                            ? 'rgba(255, 61, 99, 0.36)'
+                            : 'rgba(92, 176, 255, 0.36)',
+                        borderTopWidth: '4px',
+                        borderTopColor: kit.pageTheme.accent,
+                      }}
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="space-y-1">

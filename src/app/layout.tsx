@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { AmbientGlow } from '@/components/AmbientGlow';
 import { ClubBackgroundLayer } from '@/components/ClubBackgroundLayer';
-import { GrainOverlay } from '@/components/GrainOverlay';
 import { KitThemeProvider } from '@/components/KitThemeProvider';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -15,10 +13,9 @@ const inter = Inter({
   display: 'swap',
 });
 
-const cormorant = Cormorant_Garamond({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -85,13 +82,11 @@ export default async function RootLayout({
     <html
       lang="fr"
       data-kit={currentClubSlug}
-      className={`${inter.variable} ${cormorant.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${bricolage.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col font-[family-name:var(--font-inter)] antialiased">
         <KitThemeProvider initialSlug={currentClubSlug}>
           <ClubBackgroundLayer />
-          <AmbientGlow />
-          <GrainOverlay />
           <a href="#main-content" className="skip-link">
             Aller au contenu principal
           </a>
