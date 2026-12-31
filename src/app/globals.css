@@ -229,13 +229,9 @@
     color 380ms ease;
 }
 
-/* ── Grille Blueprint architecturale discrète ──────────────────── */
+/* ── Fond uni propre pour la section parcours (sans quadrillage) ── */
 .blueprint-grid {
   background-color: var(--theme-bg-alt);
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--theme-border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--theme-border) 55%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
   transition: background-color var(--dur-theme) var(--ease-out-quint);
 }
 
