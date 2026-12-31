@@ -3,8 +3,21 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import {
+  BarChart3,
+  Flag,
+  Home,
+  Lock,
+  MapPin,
+  Menu,
+  Newspaper,
+  Shield,
+  Shirt,
+  Trophy,
+  X,
+} from 'lucide-react';
 import { useKitTheme } from './KitThemeProvider';
+import { ScrollProgressBar } from './ScrollProgressBar';
 
 interface SiteHeaderProps {
   currentClubSlug: string;
@@ -82,35 +95,48 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
   }, [drawerOpen]);
 
   const primaryLinks = [
-    { href: '/', label: 'Accueil', match: (p: string) => p === '/' },
+    { href: '/', label: 'Accueil', hint: 'Vue d’ensemble', icon: Home, match: (p: string) => p === '/' },
     {
       href: '/selection',
       label: 'Sélection',
+      hint: 'Côte d’Ivoire · N°10',
+      icon: Flag,
       match: (p: string) => p.startsWith('/selection'),
     },
     {
       href: `/club/${currentClubSlug}`,
       label: 'Club',
+      hint: 'Real Madrid · N°25',
+      icon: Shield,
       match: (p: string) => p.startsWith('/club'),
     },
     {
       href: '/performances',
-      label: 'Performances',
+      label: 'Stats',
+      hint: 'Buts, passes & notes',
+      icon: BarChart3,
       match: (p: string) => p.startsWith('/performances'),
     },
     {
       href: '/trophees',
       label: 'Trophées',
+      hint: 'Coupes & prix',
+      icon: Trophy,
       match: (p: string) => p.startsWith('/trophees'),
     },
   ];
 
   const allDrawerLinks = [
-    ...primaryLinks.map((item) => ({ href: item.href, label: item.label })),
-    { href: '/vestiaire', label: 'Vestiaire' },
-    { href: '/histoire', label: 'Histoire & Origines' },
-    { href: '/actualites', label: 'Actualités' },
-    { href: '/admin', label: 'Espace privé' },
+    ...primaryLinks.map((item) => ({
+      href: item.href,
+      label: item.label,
+      hint: item.hint,
+      icon: item.icon,
+    })),
+    { href: '/vestiaire', label: 'Maillots', hint: 'Changer les couleurs', icon: Shirt },
+    { href: '/histoire', label: 'Histoire', hint: 'D’Abidjan à Madrid', icon: MapPin },
+    { href: '/actualites', label: 'Actualités', hint: 'Dernières infos', icon: Newspaper },
+    { href: '/admin', label: 'Espace privé', hint: 'Gestion du site', icon: Lock },
   ];
 
   return (
@@ -139,32 +165,31 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
             </span>
           </Link>
 
-          {/* Navigation centrale */}
+          {/* Navigation centrale avec icônes nettes */}
           <nav
             aria-label="Navigation principale"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-2 lg:flex"
           >
-            {primaryLinks.map(({ href, label, match }) => {
+            {primaryLinks.map(({ href, label, icon: Icon, match }) => {
               const active = match(pathname);
               return (
                 <Link
                   key={href}
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className="nav-link-underline relative py-2 text-sm tracking-wide transition-colors duration-200 hover:text-[var(--text-primary)]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-sm transition-colors duration-200 hover:bg-[var(--theme-chip-bg)]"
                   style={{
+                    backgroundColor: active ? 'var(--theme-chip-bg)' : 'transparent',
                     color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    fontWeight: active ? 600 : 400,
+                    fontWeight: active ? 700 : 500,
                   }}
                 >
-                  {label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full"
-                      style={{ backgroundColor: 'var(--theme-accent)' }}
-                    />
-                  )}
+                  <Icon
+                    className="h-4 w-4"
+                    strokeWidth={active ? 2.2 : 1.75}
+                    style={{ color: active ? 'var(--theme-accent)' : 'currentColor' }}
+                  />
+                  <span>{label}</span>
                 </Link>
               );
             })}
@@ -174,14 +199,15 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
           <div className="flex shrink-0 items-center gap-3">
             <Link
               href="/vestiaire"
-              className="press-scale hidden min-h-10 items-center rounded-full border px-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:-translate-y-0.5 sm:inline-flex"
+              className="press-scale hidden min-h-10 items-center gap-2 rounded-full border px-5 font-[family-name:var(--font-mono)] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:-translate-y-0.5 sm:inline-flex"
               style={{
                 backgroundColor: 'var(--theme-gold-fill)',
                 borderColor: 'var(--theme-gold-fill)',
                 color: 'var(--theme-on-gold)',
               }}
             >
-              Vestiaire
+              <Shirt className="h-3.5 w-3.5" strokeWidth={2} />
+              <span>Maillots</span>
             </Link>
 
             <button
@@ -202,6 +228,7 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
             </button>
           </div>
         </div>
+        <ScrollProgressBar />
       </header>
 
       {/* Tiroir latéral net avec containment scroll & focus trap */}
@@ -258,30 +285,41 @@ export function SiteHeader({ currentClubSlug }: SiteHeaderProps) {
                 </button>
               </div>
 
-              <nav aria-label="Menu complet" className="mt-8 space-y-1">
-                {allDrawerLinks.map(({ href, label }, index) => {
+              <nav aria-label="Menu complet" className="mt-6 space-y-1.5">
+                {allDrawerLinks.map(({ href, label, hint, icon: Icon }) => {
                   const base = href.split('/').slice(0, 2).join('/');
                   const active = href === '/' ? pathname === '/' : pathname.startsWith(base);
-                  const num = String(index + 1).padStart(2, '0');
                   return (
                     <Link
                       key={href}
                       href={href}
                       aria-current={active ? 'page' : undefined}
-                      className="group flex min-h-11 items-baseline gap-4 rounded-[var(--radius-sm)] px-3 py-2.5 transition-colors hover:bg-[var(--theme-chip-bg)]"
+                      className="group flex min-h-12 items-center gap-3.5 rounded-[var(--radius-md)] border px-3 py-2.5 transition-colors hover:bg-[var(--theme-chip-bg)]"
+                      style={{
+                        backgroundColor: active ? 'var(--theme-chip-bg)' : 'transparent',
+                        borderColor: active ? 'var(--theme-border-strong)' : 'transparent',
+                      }}
                     >
                       <span
-                        className="font-[family-name:var(--font-mono)] text-[0.7rem] tracking-[0.14em]"
-                        style={{ color: active ? 'var(--theme-accent)' : 'var(--text-faint)' }}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                        style={{
+                          backgroundColor: active ? '#F77F00' : 'var(--theme-chip-bg)',
+                          color: active ? '#082E22' : 'var(--text-primary)',
+                        }}
                       >
-                        {num}
+                        <Icon className="h-5 w-5" strokeWidth={2} />
                       </span>
-                      <span
-                        className="font-display text-2xl font-bold transition-colors group-hover:text-[var(--text-primary)] sm:text-3xl"
-                        style={{ color: active ? 'var(--theme-accent)' : 'var(--text-secondary)' }}
-                      >
-                        {label}
-                      </span>
+                      <div className="min-w-0">
+                        <p
+                          className="font-display truncate text-xl font-bold leading-tight"
+                          style={{ color: active ? 'var(--theme-accent)' : 'var(--text-primary)' }}
+                        >
+                          {label}
+                        </p>
+                        <p className="truncate text-xs" style={{ color: 'var(--text-muted)' }}>
+                          {hint}
+                        </p>
+                      </div>
                     </Link>
                   );
                 })}

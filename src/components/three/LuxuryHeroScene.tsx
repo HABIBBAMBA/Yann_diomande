@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Radio } from 'lucide-react';
+import {
+  ArrowRight,
+  Calendar,
+  CircleDot,
+  Radio,
+  Send,
+  Shirt,
+} from 'lucide-react';
 import { getKitBySlug, KITS } from '@/config/kits.config';
 import type { SeasonControlStatsRow } from '@/types/database';
 import { formatNumberOrPending, formatRatingFr, getRatingStyles } from '@/lib/stats/rating';
@@ -97,12 +104,13 @@ export function LuxuryHeroScene({
   ].filter(Boolean);
 
   const keyStats = [
-    { label: 'Matchs', value: formatNumberOrPending(activeControl?.matches) },
-    { label: 'Buts', value: formatNumberOrPending(activeControl?.goals) },
-    { label: 'Passes', value: formatNumberOrPending(activeControl?.assists) },
+    { label: 'Matchs', value: formatNumberOrPending(activeControl?.matches), icon: Calendar },
+    { label: 'Buts', value: formatNumberOrPending(activeControl?.goals), icon: CircleDot },
+    { label: 'Passes', value: formatNumberOrPending(activeControl?.assists), icon: Send },
     {
-      label: 'Numéro',
-      value: kit.shirtNumber !== null ? `#${kit.shirtNumber}` : 'En attente',
+      label: 'Maillot',
+      value: kit.shirtNumber !== null ? `#${kit.shirtNumber}` : '—',
+      icon: Shirt,
     },
   ];
 
@@ -143,13 +151,18 @@ export function LuxuryHeroScene({
       <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-10 px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-24 lg:pt-16">
         {/* Colonne éditoriale gauche */}
         <div className="relative z-20 space-y-7 lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <p
-              className="font-[family-name:var(--font-mono)] text-[0.72rem] font-medium uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--theme-gold)' }}
-            >
-              — Ailier · Real Madrid · Côte d’Ivoire
-            </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logos/real-madrid.png" alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
+              <span>Real Madrid</span>
+            </span>
+            <span aria-hidden="true" style={{ color: 'var(--theme-border-strong)' }}>·</span>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logos/cote-divoire.png" alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
+              <span>Côte d’Ivoire</span>
+            </span>
             {isLive && (
               <span
                 className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-wide"
@@ -174,51 +187,55 @@ export function LuxuryHeroScene({
             <span style={{ color: kit.pageTheme.accent }}>Diomandé</span>
           </h1>
 
-          {/* Bandeau de chiffres clés séparés par des filets verticaux */}
+          {/* Bandeau de chiffres clés avec icônes immédiates */}
           <dl
             className="grid max-w-lg grid-cols-2 gap-y-4 border-y py-5 sm:grid-cols-4 sm:gap-y-0 sm:divide-x"
             style={{
               borderColor: 'var(--theme-border)',
             }}
           >
-            {keyStats.map((item) => (
-              <div
-                key={item.label}
-                className="pr-4 sm:px-4 sm:first:pl-0"
-                style={{ borderColor: 'var(--theme-border)' }}
-              >
-                <dd
-                  className="font-[family-name:var(--font-mono)] font-bold leading-none tabular-nums"
-                  style={{
-                    fontSize:
-                      item.value === 'En attente'
-                        ? '0.85rem'
-                        : 'clamp(1.65rem, 2.8vw, 2.35rem)',
-                    color:
-                      item.value === 'En attente'
-                        ? 'var(--text-muted)'
-                        : 'var(--text-primary)',
-                  }}
+            {keyStats.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="pr-4 sm:px-4 sm:first:pl-0"
+                  style={{ borderColor: 'var(--theme-border)' }}
                 >
-                  {item.value}
-                </dd>
-                <dt
-                  className="mt-1.5 font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.16em]"
-                  style={{ color: 'var(--text-faint)' }}
-                >
-                  {item.label}
-                </dt>
-              </div>
-            ))}
+                  <dt
+                    className="mb-1.5 inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    <Icon className="h-3.5 w-3.5" style={{ color: 'var(--theme-accent)' }} />
+                    <span>{item.label}</span>
+                  </dt>
+                  <dd
+                    className="font-[family-name:var(--font-mono)] font-bold leading-none tabular-nums"
+                    style={{
+                      fontSize:
+                        item.value === 'En attente'
+                          ? '0.85rem'
+                          : 'clamp(1.65rem, 2.8vw, 2.35rem)',
+                      color:
+                        item.value === 'En attente'
+                          ? 'var(--text-muted)'
+                          : 'var(--text-primary)',
+                    }}
+                  >
+                    {item.value}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
 
           {/* Pastilles de maillots / thèmes dynamiques */}
           <div className="space-y-2.5">
             <p
-              className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[var(--tracking-mono)]"
-              style={{ color: 'var(--text-faint)' }}
+              className="text-xs font-medium"
+              style={{ color: 'var(--text-muted)' }}
             >
-              Thème du maillot actif · {kit.teamName}
+              Touche un maillot pour changer les couleurs et les chiffres :
             </p>
             <div className="flex flex-wrap items-center gap-2">
               {orderedKits.map((item) => {
@@ -228,7 +245,7 @@ export function LuxuryHeroScene({
                     key={item.slug}
                     type="button"
                     onClick={() => handleSelectKit(item.slug)}
-                    className="inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-medium transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5"
                     style={{
                       backgroundColor: active
                         ? item.pageTheme.chipActiveBg
@@ -261,11 +278,11 @@ export function LuxuryHeroScene({
               size="lg"
               className="w-full sm:w-auto"
             >
-              <span>Explorer {kit.shortName}</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              <span>Voir {kit.teamName}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </Button>
-            <Button href="/vestiaire" variant="ghost" size="lg" className="w-full sm:w-auto">
-              Ouvrir le vestiaire
+            <Button href="/performances" variant="ghost" size="lg" className="w-full sm:w-auto">
+              Voir ses matchs & notes
             </Button>
           </div>
         </div>

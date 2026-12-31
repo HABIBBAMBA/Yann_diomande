@@ -168,7 +168,7 @@ export function DribbleVideoShowcase() {
                 </span>
 
                 {/* Titre & chaîne en bas de l'affiche */}
-                <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-2 p-4 sm:p-7">
+                <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-3 p-4 sm:p-7">
                   <div className="space-y-1">
                     <span
                       className="inline-block rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.6rem] font-semibold uppercase tracking-[0.14em]"
@@ -187,6 +187,12 @@ export function DribbleVideoShowcase() {
                       {selected.label}
                     </p>
                   </div>
+                  <span
+                    className="rounded-full px-3.5 py-1.5 text-xs font-bold"
+                    style={{ backgroundColor: '#F77F00', color: '#082E22' }}
+                  >
+                    Appuyer pour lire
+                  </span>
                 </div>
               </button>
             )}

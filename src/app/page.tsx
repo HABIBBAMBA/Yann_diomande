@@ -1,5 +1,12 @@
 import Link from 'next/link';
-import { ArrowRight, Calendar } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  Calendar,
+  MapPin,
+  Shirt,
+  Trophy,
+} from 'lucide-react';
 import { getKitBySlug, KITS } from '@/config/kits.config';
 import {
   findUpcomingFixtures,
@@ -65,7 +72,7 @@ export default async function HomePage() {
         initialLastSyncAt={lastSyncAt}
       />
 
-      {/* 1bis. Portail de navigation franc (palette ivoire / émeraude / orange / or) */}
+      {/* 1bis. Portail visuel en 6 cartes claires (icône/logo + 2 mots) */}
       <section
         aria-label="Accès rapide"
         className="border-b"
@@ -75,81 +82,139 @@ export default async function HomePage() {
           paddingBlock: 'clamp(28px, 4vw, 48px)',
         }}
       >
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <div className="mx-auto max-w-[1320px] space-y-5 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2
+              className="font-display text-xl font-bold tracking-tight sm:text-2xl"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Où veux-tu aller ?
+            </h2>
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              Touche une carte pour ouvrir la section
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3.5">
             {[
               {
                 href: '/performances',
-                num: '01',
-                title: 'Performances',
-                sub: 'Matchs, notes & bilans',
+                title: 'Stats',
+                sub: 'Buts & notes',
                 bg: '#F4F1EA',
                 fg: '#0B0D11',
                 muted: '#595348',
                 border: '#DCD4C4',
+                iconBg: '#082E22',
+                iconFg: '#F4F1EA',
+                icon: BarChart3,
               },
               {
                 href: '/selection',
-                num: '02',
-                title: 'Côte d’Ivoire',
-                sub: 'Les Éléphants · N° 10',
+                title: 'Éléphants',
+                sub: 'Pays · N° 10',
                 bg: '#F77F00',
                 fg: '#082E22',
-                muted: 'rgba(8, 46, 34, 0.76)',
+                muted: 'rgba(8, 46, 34, 0.78)',
                 border: '#D96F00',
+                iconBg: '#082E22',
+                iconFg: '#F4F1EA',
+                logoUrl: '/images/logos/cote-divoire.png',
               },
               {
-                href: '/trophees',
-                num: '03',
-                title: 'Trophées',
-                sub: 'Palmarès & distinctions',
+                href: `/club/${currentClubSlug}`,
+                title: currentClubKit.shortName === 'RMA' ? 'Real Madrid' : currentClubKit.teamName,
+                sub: `Club · N° ${currentClubKit.shirtNumber ?? '—'}`,
                 bg: '#E7E1D3',
                 fg: '#0B0D11',
                 muted: '#595348',
                 border: '#C9BFA9',
-                numColor: '#8F6512',
+                iconBg: '#F4F1EA',
+                iconFg: '#0B0D11',
+                logoUrl: currentClubKit.logoUrl ?? undefined,
               },
               {
-                href: '/histoire',
-                num: '04',
-                title: 'Histoire',
-                sub: 'D’Abidjan à Madrid',
+                href: '/vestiaire',
+                title: 'Maillots',
+                sub: 'Changer le look',
                 bg: '#082E22',
                 fg: '#F4F1EA',
                 muted: '#A9BFB4',
                 border: '#165842',
-                numColor: '#F77F00',
+                iconBg: '#F77F00',
+                iconFg: '#082E22',
+                icon: Shirt,
               },
-            ].map((door) => (
-              <Link
-                key={door.href}
-                href={door.href}
-                className="press-scale group flex min-h-[126px] flex-col justify-between rounded-[var(--radius-lg)] border p-4 transition-transform duration-200 hover:-translate-y-1 sm:min-h-[144px] sm:p-5"
-                style={{
-                  backgroundColor: door.bg,
-                  borderColor: door.border,
-                  color: door.fg,
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-[family-name:var(--font-mono)] text-[0.68rem] font-bold uppercase tracking-[0.14em]"
-                    style={{ color: door.numColor ?? door.muted }}
-                  >
-                    {door.num}
-                  </span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
-                <div className="space-y-0.5">
-                  <p className="font-display text-xl font-bold leading-tight tracking-tight sm:text-2xl">
-                    {door.title}
-                  </p>
-                  <p className="text-xs font-medium" style={{ color: door.muted }}>
-                    {door.sub}
-                  </p>
-                </div>
-              </Link>
-            ))}
+              {
+                href: '/trophees',
+                title: 'Trophées',
+                sub: 'Coupes & prix',
+                bg: '#F4F1EA',
+                fg: '#0B0D11',
+                muted: '#595348',
+                border: '#DCD4C4',
+                iconBg: '#E6B84C',
+                iconFg: '#082E22',
+                icon: Trophy,
+              },
+              {
+                href: '/histoire',
+                title: 'Histoire',
+                sub: 'Son parcours',
+                bg: '#082E22',
+                fg: '#F4F1EA',
+                muted: '#A9BFB4',
+                border: '#165842',
+                iconBg: '#E7E1D3',
+                iconFg: '#082E22',
+                icon: MapPin,
+              },
+            ].map((door) => {
+              const Icon = door.icon;
+              return (
+                <Link
+                  key={door.href}
+                  href={door.href}
+                  className="press-scale group flex min-h-[132px] flex-col justify-between rounded-[var(--radius-lg)] border p-4 transition-transform duration-200 hover:-translate-y-1 sm:min-h-[148px]"
+                  style={{
+                    backgroundColor: door.bg,
+                    borderColor: door.border,
+                    color: door.fg,
+                  }}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+                      style={{
+                        backgroundColor: door.iconBg,
+                        color: door.iconFg,
+                      }}
+                    >
+                      {door.logoUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={door.logoUrl}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-7 w-7 object-contain"
+                        />
+                      ) : Icon ? (
+                        <Icon className="h-5 w-5" strokeWidth={2} />
+                      ) : null}
+                    </span>
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 opacity-70 transition-transform duration-200 group-hover:translate-x-1" />
+                  </div>
+                  <div className="space-y-0.5 pt-3">
+                    <p className="font-display text-lg font-bold leading-tight tracking-tight sm:text-xl">
+                      {door.title}
+                    </p>
+                    <p className="text-[0.72rem] font-medium" style={{ color: door.muted }}>
+                      {door.sub}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -184,13 +249,13 @@ export default async function HomePage() {
           {/* A. Club actuel & Sélection */}
           <div className="space-y-10">
             <SectionHeader
-              eyebrow="03 — EN ACTIVITÉ"
-              title="Club actuel"
-              highlight="& sélection"
-              subtitle="Real Madrid & Côte d’Ivoire."
+              eyebrow="Aujourd’hui"
+              title="Son club et"
+              highlight="son pays"
+              subtitle="Touche une équipe pour voir tous ses matchs et ses notes."
               action={
                 <Button href={`/performances?team=${currentClubSlug}`} variant="gold" size="sm">
-                  <span>Performances {currentClubKit.teamName}</span>
+                  <span>Voir toutes les stats</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               }
@@ -326,9 +391,9 @@ export default async function HomePage() {
           {/* B. Anciens clubs — bilans clôturés & isolés (6 métriques) */}
           <div className="space-y-10">
             <SectionHeader
-              eyebrow="04 — ARCHIVES"
+              eyebrow="Avant le Real Madrid"
               title="Anciens clubs"
-              subtitle="Bilan complet de ses passages précédents."
+              subtitle="Ce qu’il a fait dans ses équipes précédentes."
             />
 
             <div className="grid gap-6 md:grid-cols-2">

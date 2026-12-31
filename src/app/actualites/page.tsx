@@ -26,10 +26,10 @@ export default async function ActualitesPage() {
       <div className="mx-auto max-w-[1320px] space-y-12 px-4 sm:px-6 lg:px-8">
         <SectionHeader
           as="h1"
-          eyebrow="05 — REVUE DE PRESSE"
+          eyebrow="Infos récentes"
           title="Dernières"
           highlight="actualités"
-          subtitle="Sélection des derniers articles consacrés à Yann Diomandé, avec liens vers les sources."
+          subtitle="Touche un article pour lire l’information sur le site du média."
         />
 
         {news.length === 0 ? (

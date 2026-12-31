@@ -95,17 +95,17 @@ export function MatchTable({
               }}
             >
               <th className="px-4 py-3 text-start">Date</th>
-              <th className="px-4 py-3 text-start">Équipe & Adversaire</th>
-              <th className="px-4 py-3 text-start">Compétition</th>
+              <th className="px-4 py-3 text-start">Match</th>
+              <th className="px-4 py-3 text-start">Compét.</th>
               <th className="px-3 py-3 text-end">Score</th>
               <th className="px-3 py-3 text-end">Min</th>
               <th className="px-3 py-3 text-end">Buts</th>
-              <th className="px-3 py-3 text-end">PD</th>
-              <th className="px-3 py-3 text-end">TC</th>
-              <th className="px-3 py-3 text-end">PC</th>
-              <th className="px-3 py-3 text-end">Drib.</th>
+              <th className="px-3 py-3 text-end">Passes</th>
+              <th className="px-3 py-3 text-end">Tirs</th>
+              <th className="px-3 py-3 text-end">Clés</th>
+              <th className="px-3 py-3 text-end">Dribbles</th>
               <th className="px-3 py-3 text-end">Duels</th>
-              <th className="px-3 py-3 text-end">Cart.</th>
+              <th className="px-3 py-3 text-end">Cartons</th>
               <th className="px-4 py-3 text-end">Note</th>
             </tr>
           </thead>
@@ -276,14 +276,32 @@ export function MatchTable({
       </ul>
 
       <div
-        className="hidden border-t px-4 py-2 text-[0.7rem] md:block"
+        className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-3 text-[0.72rem]"
         style={{
           backgroundColor: 'var(--surface-base)',
           borderColor: 'var(--border-subtle)',
-          color: 'var(--text-faint)',
+          color: 'var(--text-muted)',
         }}
       >
-        PD : passes déc. · TC : tirs cadrés · PC : passes clés · Drib. : dribbles réussis · Duels : duels gagnés
+        <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+          Notes :
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--rating-red)' }} />
+          Difficile (&lt;6)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--rating-orange)' }} />
+          Moyen (6–6,9)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--rating-green)' }} />
+          Bon (7–7,9)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--rating-gold)' }} />
+          Très fort (8+)
+        </span>
       </div>
     </div>
   );

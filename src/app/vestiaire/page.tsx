@@ -30,10 +30,10 @@ export default async function VestiairePage({
       <div className="mx-auto max-w-[1320px] space-y-12 px-4 sm:px-6 lg:px-8">
         <SectionHeader
           as="h1"
-          eyebrow="01 — VESTIAIRE INTERACTIF"
-          title="Le vestiaire de"
-          highlight="Yann Diomandé"
-          subtitle="Explorez les maillots et le parcours de Yann Diomandé."
+          eyebrow="Maillots"
+          title="Choisis un"
+          highlight="maillot"
+          subtitle="Touche un maillot pour changer les couleurs de tout le site et voir ses chiffres."
         />
 
         <LazyVestiaireExperience

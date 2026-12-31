@@ -1,5 +1,15 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, History } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  CircleDot,
+  Clock,
+  History,
+  Send,
+  Users,
+  UserCheck,
+} from 'lucide-react';
 import { getKitBySlug } from '@/config/kits.config';
 import type { PlayerMatchStatsRow, SeasonControlStatsRow } from '@/types/database';
 import { extractFormerClubSixStats } from '@/lib/stats/former-club';
@@ -39,45 +49,51 @@ export function FormerClubSummaryView({
     {
       number: '01',
       label: 'Matchs du club',
-      sublabel: 'Total disputé durant son passage',
+      sublabel: 'Matchs joués par l’équipe',
       value: six.clubMatches,
       suffix: '',
+      icon: Calendar,
     },
     {
       number: '02',
       label: 'Matchs joués',
-      sublabel: 'Apparitions officielles du joueur',
+      sublabel: 'Fois où il est entré',
       value: six.matches,
       suffix: '',
+      icon: Users,
     },
     {
       number: '03',
-      label: 'Titularisations',
-      sublabel: 'Matchs démarrés dans le onze',
+      label: 'Titulaire',
+      sublabel: 'Débute dans le 11',
       value: six.starts,
       suffix: '',
+      icon: UserCheck,
     },
     {
       number: '04',
-      label: 'Minutes de jeu',
-      sublabel: 'Temps de jeu cumulé au club',
+      label: 'Minutes',
+      sublabel: 'Temps sur le terrain',
       value: six.minutesPlayed,
       suffix: "'",
+      icon: Clock,
     },
     {
       number: '05',
-      label: 'Passes décisives',
-      sublabel: 'Total sur toute la période',
+      label: 'Passes déc.',
+      sublabel: 'Passes avant un but',
       value: six.assists,
       suffix: '',
+      icon: Send,
     },
     {
       number: '06',
-      label: 'Buts inscrits',
-      sublabel: 'Total sur toute la période',
+      label: 'Buts',
+      sublabel: 'Buts marqués au club',
       value: six.goals,
       suffix: '',
       accent: true,
+      icon: CircleDot,
     },
   ];
 
@@ -133,6 +149,7 @@ export function FormerClubSummaryView({
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {cards.map((card) => {
               const isMissing = card.value === null;
+              const Icon = card.icon;
               return (
                 <article
                   key={card.label}
@@ -148,8 +165,17 @@ export function FormerClubSummaryView({
                 >
                   <div className="flex items-center justify-between">
                     <span
+                      className="flex h-9 w-9 items-center justify-center rounded-xl"
+                      style={{
+                        backgroundColor: card.accent ? 'var(--theme-gold-fill)' : 'var(--theme-chip-bg)',
+                        color: card.accent ? 'var(--theme-on-gold)' : 'var(--theme-accent)',
+                      }}
+                    >
+                      <Icon className="h-4 w-4" strokeWidth={2} />
+                    </span>
+                    <span
                       className="font-[family-name:var(--font-mono)] text-[0.65rem] font-medium uppercase tracking-[0.14em]"
-                      style={{ color: card.accent ? 'var(--theme-gold)' : 'var(--text-faint)' }}
+                      style={{ color: card.accent ? 'var(--theme-accent)' : 'var(--text-faint)' }}
                     >
                       {card.number}
                     </span>

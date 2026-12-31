@@ -1,7 +1,16 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Radio, Wifi, WifiOff } from 'lucide-react';
+import {
+  CircleDot,
+  Clock,
+  Radio,
+  Send,
+  Shield,
+  Wifi,
+  WifiOff,
+  Zap,
+} from 'lucide-react';
 import type {
   FixtureRow,
   PlayerMatchStatsRow,
@@ -237,47 +246,54 @@ export function LivePostMatchHero({
                   {[
                     {
                       label: 'Minutes',
+                      icon: Clock,
                       value:
                         typeof featuredMatch.minutes_played === 'number'
                           ? `${featuredMatch.minutes_played}'`
-                          : 'En attente',
+                          : '—',
                     },
-                    { label: 'Buts', value: formatNumberOrPending(featuredMatch.goals) },
-                    { label: 'Passes', value: formatNumberOrPending(featuredMatch.assists) },
+                    { label: 'Buts', icon: CircleDot, value: formatNumberOrPending(featuredMatch.goals) },
+                    { label: 'Passes', icon: Send, value: formatNumberOrPending(featuredMatch.assists) },
                     {
                       label: 'Dribbles',
+                      icon: Zap,
                       value: formatNumberOrPending(featuredMatch.dribbles_success),
                     },
                     {
                       label: 'Duels',
+                      icon: Shield,
                       value: formatNumberOrPending(featuredMatch.duels_won),
                     },
-                  ].map((item, idx) => (
-                    <div
-                      key={item.label}
-                      className={`surface-card rounded-[var(--radius-md)] px-4 py-3.5 ${
-                        idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-                      }`}
-                    >
-                      <dt
-                        className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em]"
-                        style={{ color: 'var(--text-faint)' }}
+                  ].map((item, idx) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.label}
+                        className={`surface-card rounded-[var(--radius-md)] px-4 py-3.5 ${
+                          idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+                        }`}
                       >
-                        {item.label}
-                      </dt>
-                      <dd
-                        className="mt-1.5 font-[family-name:var(--font-mono)] text-lg font-semibold tabular-nums"
-                        style={{
-                          color:
-                            item.value === 'En attente'
-                              ? 'var(--text-muted)'
-                              : 'var(--text-primary)',
-                        }}
-                      >
-                        {item.value}
-                      </dd>
-                    </div>
-                  ))}
+                        <dt
+                          className="inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[0.62rem] font-semibold uppercase tracking-[0.14em]"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          <Icon className="h-3.5 w-3.5" style={{ color: 'var(--theme-accent)' }} />
+                          <span>{item.label}</span>
+                        </dt>
+                        <dd
+                          className="mt-1.5 font-[family-name:var(--font-mono)] text-lg font-bold tabular-nums"
+                          style={{
+                            color:
+                              item.value === 'En attente' || item.value === '—'
+                                ? 'var(--text-muted)'
+                                : 'var(--text-primary)',
+                          }}
+                        >
+                          {item.value === 'En attente' ? '—' : item.value}
+                        </dd>
+                      </div>
+                    );
+                  })}
                 </dl>
 
                 {summarySentence && (

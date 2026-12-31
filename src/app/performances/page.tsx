@@ -51,10 +51,10 @@ export default async function PerformancesPage({
       <div className="mx-auto max-w-[1320px] space-y-10 px-4 sm:px-6 lg:px-8">
         <SectionHeader
           as="h1"
-          eyebrow="02 — ANALYSE STATISTIQUE · AFRICA/ABIDJAN"
-          title="Performances"
-          highlight="par période"
-          subtitle="Bilans détaillés par compétition et par période."
+          eyebrow="Ses matchs · Heure d’Abidjan"
+          title="Stats &"
+          highlight="notes"
+          subtitle="Choisis une équipe et une période pour voir ses buts, passes et notes."
         />
 
         <PerformancesExplorer

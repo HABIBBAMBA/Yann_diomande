@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ClubBackgroundLayer } from '@/components/ClubBackgroundLayer';
 import { KitThemeProvider } from '@/components/KitThemeProvider';
+import { MobileTabBar } from '@/components/MobileTabBar';
+import { NextStepGuide } from '@/components/NextStepGuide';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getKitBySlug } from '@/config/kits.config';
@@ -93,12 +95,14 @@ export default async function RootLayout({
           <a href="#main-content" className="skip-link">
             Aller au contenu principal
           </a>
-          <div className="relative z-10 flex min-h-dvh flex-col">
+          <div className="relative z-10 flex min-h-dvh flex-col pb-16 lg:pb-0">
             <SiteHeader currentClubSlug={currentClubSlug} lastSyncAt={lastSync} />
             <main id="main-content" tabIndex={-1} className="w-full flex-1 outline-none">
               {children}
             </main>
+            <NextStepGuide currentClubSlug={currentClubSlug} />
             <SiteFooter lastSyncAt={lastSync} dbError={bundle.dbError} />
+            <MobileTabBar currentClubSlug={currentClubSlug} />
           </div>
         </KitThemeProvider>
       </body>
