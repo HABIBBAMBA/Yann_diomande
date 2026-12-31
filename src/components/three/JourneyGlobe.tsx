@@ -642,10 +642,9 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
     <section
       className="overflow-hidden rounded-[var(--radius-xl)] border"
       style={{
-        borderColor: 'rgba(224, 184, 101, 0.24)',
-        background:
-          'linear-gradient(135deg, rgba(8, 13, 24, 0.96) 0%, rgba(10, 12, 18, 0.94) 100%)',
-        boxShadow: '0 28px 80px -30px rgba(0, 0, 0, 0.85)',
+        borderColor: 'var(--theme-border)',
+        backgroundColor: 'var(--theme-surface-card)',
+        boxShadow: 'var(--shadow-card)',
       }}
     >
       <div className="grid lg:grid-cols-5">
@@ -653,7 +652,7 @@ export function JourneyGlobe({ milestones, accentColor }: JourneyGlobeProps) {
           className="relative h-[360px] lg:col-span-3 lg:h-[430px]"
           style={{
             background:
-              'radial-gradient(ellipse 70% 70% at 50% 50%, rgba(28, 66, 118, 0.28) 0%, rgba(4, 7, 13, 0.98) 76%)',
+              'radial-gradient(ellipse 70% 70% at 50% 50%, rgba(14, 69, 51, 0.45) 0%, #051F17 78%)',
           }}
         >
           {can3D.ready && can3D.enabled ? (

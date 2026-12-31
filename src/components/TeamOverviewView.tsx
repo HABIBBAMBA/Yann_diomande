@@ -7,7 +7,7 @@ import type {
   PlayerMatchStatsRow,
   SeasonControlStatsRow,
 } from '@/types/database';
-import { LazyJourneyGlobe, LazyKitHeroScene } from './three/LazyScenes';
+import { LazyKitHeroScene } from './three/LazyScenes';
 import { computeAggregates, groupByCompetition } from '@/lib/stats/periods';
 import {
   COMPETITION_LABELS,
@@ -42,6 +42,7 @@ export function TeamOverviewView({
   milestones = [],
   isCurrentClub = false,
 }: TeamOverviewViewProps) {
+  void milestones;
   const kit = getKitBySlug(teamSlug);
   const agg = computeAggregates(teamMatches);
   const byComp = groupByCompetition(teamMatches);
@@ -448,14 +449,6 @@ export function TeamOverviewView({
           </p>
         )}
       </section>
-
-      {/* Globe 3D du parcours (affiché dans la partie Club) */}
-      {kit.type === 'club' && milestones.length > 0 && (
-        <LazyJourneyGlobe
-          milestones={milestones}
-          accentColor="#F77F00"
-        />
-      )}
 
       {/* Moments clés (liste épurée, sans doublon de résumé) */}
       {highlights.length > 0 && (

@@ -28,7 +28,7 @@ export default async function PerformancesPage({
   const { profile, controlStats, matches, fixtures, syncStatus } = await loadSiteData();
 
   const currentClubSlug = profile?.current_club_slug ?? 'real-madrid';
-  const initialTeam = sp.team ?? currentClubSlug;
+  const initialTeam = sp.team ?? 'all';
   const initialView: PeriodView =
     sp.view && VALID_VIEWS.has(sp.view as PeriodView)
       ? (sp.view as PeriodView)
@@ -45,16 +45,16 @@ export default async function PerformancesPage({
       className="min-h-[calc(100dvh-4rem)] theme-transition"
       style={{
         color: 'var(--text-primary)',
-        paddingBlock: 'clamp(56px, 8vw, 110px)',
+        paddingBlock: 'clamp(40px, 6vw, 84px)',
       }}
     >
-      <div className="mx-auto max-w-[1320px] space-y-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1320px] space-y-8 px-4 sm:px-6 lg:px-8">
         <SectionHeader
           as="h1"
-          eyebrow="Ses matchs · Heure d’Abidjan"
+          eyebrow="Heure d’Abidjan"
           title="Stats &"
           highlight="notes"
-          subtitle="Choisis une équipe et une période pour voir ses buts, passes et notes."
+          subtitle="Touche une équipe pour filtrer ses matchs, ses buts et sa courbe de notes."
         />
 
         <PerformancesExplorer

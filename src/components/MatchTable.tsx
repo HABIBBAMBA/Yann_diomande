@@ -1,10 +1,12 @@
 import { CalendarX2 } from 'lucide-react';
+import { getKitBySlug } from '@/config/kits.config';
 import type { FixtureRow, PlayerMatchStatsRow } from '@/types/database';
 import {
   COMPETITION_LABELS,
   formatDateFr,
   formatFixtureKickoffFr,
   formatFixtureMatchup,
+  getRatingStyles,
 } from '@/lib/stats/rating';
 import { RatingBadge } from './RatingBadge';
 
@@ -110,33 +112,44 @@ export function MatchTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
-            {matches.map((m, idx) => (
-              <tr
-                key={m.id}
-                className="h-14 transition-colors hover:bg-[var(--theme-chip-bg)]"
-                style={
-                  idx === 0
-                    ? {
-                        backgroundColor: 'var(--accent-soft)',
-                        boxShadow: 'inset 3px 0 0 var(--theme-accent)',
-                      }
-                    : undefined
-                }
-              >
-                <td
-                  className="whitespace-nowrap px-4 py-3 text-xs"
-                  style={{ color: 'var(--text-secondary)' }}
+            {matches.map((m) => {
+              const kit = getKitBySlug(m.team_slug);
+              const tone = getRatingStyles(m.rating);
+              return (
+                <tr
+                  key={m.id}
+                  className="h-14 transition-colors hover:bg-[var(--theme-chip-bg)]"
+                  style={
+                    typeof m.rating === 'number'
+                      ? { boxShadow: `inset 3px 0 0 ${tone.color}` }
+                      : undefined
+                  }
                 >
-                  {formatDateFr(m.match_date)}
-                </td>
-                <td className="px-4 py-3">
-                  <div
-                    className="font-medium"
-                    style={{ color: 'var(--text-primary)' }}
+                  <td
+                    className="whitespace-nowrap px-4 py-3 text-xs"
+                    style={{ color: 'var(--text-secondary)' }}
                   >
-                    {formatFixtureMatchup(m)}
-                  </div>
-                </td>
+                    {formatDateFr(m.match_date)}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2.5">
+                      {kit.logoUrl && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={kit.logoUrl}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-5 w-5 shrink-0 object-contain"
+                        />
+                      )}
+                      <span
+                        className="font-semibold"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {formatFixtureMatchup(m)}
+                      </span>
+                    </div>
+                  </td>
                 <td
                   className="px-4 py-3 text-xs"
                   style={{ color: 'var(--text-secondary)' }}
@@ -221,7 +234,8 @@ export function MatchTable({
                   )}
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -230,15 +244,36 @@ export function MatchTable({
       <ul className="divide-y divide-[var(--border-subtle)] md:hidden">
         {matches.map((m) => {
           const chips = buildCompactStatChips(m);
+          const kit = getKitBySlug(m.team_slug);
+          const tone = getRatingStyles(m.rating);
           return (
-            <li key={m.id} className="px-4 py-3.5">
+            <li
+              key={m.id}
+              className="px-4 py-3.5"
+              style={
+                typeof m.rating === 'number'
+                  ? { boxShadow: `inset 3px 0 0 ${tone.color}` }
+                  : undefined
+              }
+            >
               <div className="flex items-center justify-between gap-3">
-                <p
-                  className="min-w-0 truncate text-[0.92rem] font-semibold"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {formatFixtureMatchup(m)}
-                </p>
+                <div className="flex min-w-0 items-center gap-2">
+                  {kit.logoUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={kit.logoUrl}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 object-contain"
+                    />
+                  )}
+                  <p
+                    className="min-w-0 truncate text-[0.92rem] font-semibold"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {formatFixtureMatchup(m)}
+                  </p>
+                </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {m.score_display && (
                     <span
