@@ -49,7 +49,7 @@ export default async function ClubPage({
       className="min-h-[calc(100dvh-4rem)] theme-transition"
       style={{
         color: 'var(--text-primary)',
-        paddingBlock: 'clamp(48px, 6vw, 88px)',
+        paddingBlock: 'clamp(28px, 4vw, 56px)',
       }}
     >
       <KitThemeSync slug={slug} />
